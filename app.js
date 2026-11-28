@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=58)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=59)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -49,7 +49,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=58" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=58">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=59" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=59">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -92,7 +92,7 @@
     }).join('') + '</div>';
   }
   function tdpBlock(t) { return '<h3 class="subh">TDP</h3>' + ['NEW-TDP-G39-FT-2630655:tdp-g39-2630655', 'NEW-TDP-G38-FT-2630652:tdp-g38-2630652', 'NEW-TDP-G39-FT-2630653:tdp-g39-2630653', 'NEW-TDP-G63-FT-2634363:tdp-g63-2634363'].map(function (x) { var p = x.split(':'); return docCard(t, p[0], p[1] + '.pdf'); }).join(''); }
-  var DOC_META = {}; /* file name -> { updated: 'DD-MM-YYYY', rev: '01', status: 'approved' | 'superseded' }. Shown only when filled. */
+  var DOC_META = { 'internal-permit-to-work.pdf': { rev: '00', updated: '10-DEC-2025' }, 'tool-box-talk.pdf': { rev: '00', updated: '10-DEC-2025' }, 'starrt-talk.pdf': { updated: '10-DEC-2025' } }; /* file name -> { updated: 'DD-MM-YYYY', rev: '01', status: 'approved' | 'superseded' }. Shown only when filled. */
   var DOCL = { en: { upd: 'Last updated', rev: 'Revision', approved: 'Approved', superseded: 'Superseded', forms: 'Forms', sph: 'Search documents (title, number, type...)', sl: 'Search documents' }, ar: { upd: '\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b', rev: '\u0631\u0642\u0645 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629', approved: '\u0645\u0639\u062a\u0645\u062f', superseded: '\u0645\u0644\u063a\u0649 \u0628\u0646\u0633\u062e\u0629 \u0623\u062d\u062f\u062b', forms: '\u0646\u0645\u0627\u0630\u062c', sph: '\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a (\u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060c \u0627\u0644\u0631\u0642\u0645\u060c \u0627\u0644\u0646\u0648\u0639...)', sl: '\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a' }, hi: { upd: '\u0905\u0902\u0924\u093f\u092e \u0905\u092a\u0921\u0947\u091f', rev: '\u0938\u0902\u0936\u094b\u0927\u0928 \u0938\u0902\u0916\u094d\u092f\u093e', approved: '\u0905\u0928\u0941\u092e\u094b\u0926\u093f\u0924', superseded: '\u092a\u0941\u0930\u093e\u0928\u093e (\u092c\u0926\u0932\u093e \u0917\u092f\u093e)', forms: '\u092b\u093c\u0949\u0930\u094d\u092e', sph: '\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c \u0916\u094b\u091c\u0947\u0902 (\u0936\u0940\u0930\u094d\u0937\u0915, \u0928\u0902\u092c\u0930, \u092a\u094d\u0930\u0915\u093e\u0930...)', sl: '\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c \u0916\u094b\u091c\u0947\u0902' } };
   function docMeta(file) {
     var m = DOC_META[file]; if (!m) return ''; var L = DOCL[lang] || DOCL.en, h = '';
