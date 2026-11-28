@@ -10,6 +10,8 @@ window.SITE={
    "navReport": "Report (open)",
    "navTeam": "Sections",
    "team": "HSE resources",
+   "photosIntro": "Photos from our safety events. Tap a photo to enlarge it.",
+   "photoAlt": "Company photo",
    "sectionsHeading": "Sections",
    "placeholderRow": "Placeholder, content to come",
    "sections": [
@@ -36,7 +38,7 @@ window.SITE={
     [
      "/photos",
      "Company photos",
-     "Company photos are kept in a separate system. The link to open it will be added here."
+     "Photos from our safety events."
     ]
    ],
    "formIntro": "The daily observation form opens in a new tab on Google Forms.",
@@ -116,6 +118,8 @@ window.SITE={
    "navReport": "إبلاغ (مفتوح)",
    "navTeam": "الأقسام",
    "team": "موارد السلامة",
+   "photosIntro": "صور من فعاليات السلامة لدينا. اضغط على الصورة لتكبيرها.",
+   "photoAlt": "صورة الشركة",
    "sectionsHeading": "الأقسام",
    "placeholderRow": "مكان محجوز، المحتوى لاحقًا",
    "sections": [

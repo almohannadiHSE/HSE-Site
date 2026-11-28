@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<div class="logos"><img class="l2" src="assets/logo.png?v=4" alt="' + esc(t.logoAlt) + '"></div>' +
+    return '<div class="logos"><img src="assets/jv.jpg?v=6" alt="MRTC Aktor JV"><img src="assets/ashghal.jpg?v=6" alt="Ashghal"></div>' +
       '<div class="head"><h1>' + esc(t.title) + '</h1><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   function about(t) {
@@ -31,6 +31,8 @@
     var url = S.links[s[0]];
     var btn = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s[0] === '/observations' ? t.formBtn : s[0] === '/policies' ? t.openFolder : t.openLink) + '</a>' : '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.linkSoon) + '</div>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
+    if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
+      [1, 2, 3, 4].map(function (n) { return '<img src="assets/photo-' + n + '.jpg" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg">'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   function tbt(t, s) {
