@@ -94,3 +94,5 @@ ul { padding-inline-start:22px; }
 
 .ro-det { margin:18px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:10px; } .ro-det div { border:1px solid var(--line); border-radius:6px; padding:10px 12px; background:#fff; }
 .ro-det dt { font-size:13px; color:#5b6472; } .ro-det dd { margin:2px 0 0; font-size:20px; font-weight:700; color:#1a3a6b; direction:ltr; text-align:start; }
+
+.ro-doc { margin-top:26px; } .ro-doc h3 { margin:0 0 10px; color:#1a3a6b; font-size:18px; }
