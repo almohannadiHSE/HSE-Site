@@ -91,3 +91,6 @@ ul { padding-inline-start:22px; }
 .logo-mid { text-align:center; line-height:1.1; direction:ltr; } .logo-mid b { display:block; font-size:24px; color:#1a3a6b; letter-spacing:1px; } .logo-mid span { font-size:14px; font-weight:600; color:#444; letter-spacing:.5px; }
 .top-logo { padding:6px 14px 2px !important; }
 @media (min-width:760px) { .top-logo .logos img { height:64px !important; } .logo-mid b { font-size:30px; } .top-logo .logos { max-width:1040px; margin:0 auto; } }
+
+.ro-det { margin:18px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:10px; } .ro-det div { border:1px solid var(--line); border-radius:6px; padding:10px 12px; background:#fff; }
+.ro-det dt { font-size:13px; color:#5b6472; } .ro-det dd { margin:2px 0 0; font-size:20px; font-weight:700; color:#1a3a6b; direction:ltr; text-align:start; }

@@ -89,7 +89,10 @@ window.SITE={
    "close": "Close",
    "roView": "Open the RO permit (PDF)",
    "roDl": "Download the PDF",
-   "roCap": "RO permit, page 1 of 9. Tap to open the full PDF.",
+   "roZone": "Zone No.",
+   "roNo": "RO No.",
+   "roStart": "Start date",
+   "roEnd": "Expiry date",
    "linkedin": "Follow the project on LinkedIn"
   },
   "ar": {
@@ -180,7 +183,10 @@ window.SITE={
    "close": "إغلاق",
    "roView": "افتح تصريح RO (PDF)",
    "roDl": "تحميل ملف PDF",
-   "roCap": "تصريح RO، الصفحة 1 من 9. اضغط لفتح الملف كاملًا.",
+   "roZone": "رقم المنطقة",
+   "roNo": "رقم RO",
+   "roStart": "تاريخ البدء",
+   "roEnd": "تاريخ الانتهاء",
    "linkedin": "تابع المشروع على لينكدإن"
   },
   "hi": {
@@ -272,7 +278,10 @@ window.SITE={
    "close": "बंद करें",
    "roView": "RO परमिट खोलें (PDF)",
    "roDl": "PDF डाउनलोड करें",
-   "roCap": "RO परमिट, पेज 1/9। पूरी PDF खोलने के लिए टैप करें।",
+   "roZone": "ज़ोन नंबर",
+   "roNo": "RO नंबर",
+   "roStart": "प्रारंभ तिथि",
+   "roEnd": "समाप्ति तिथि",
    "linkedin": "LinkedIn पर प्रोजेक्ट को फ़ॉलो करें"
   }
  },
