@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=27)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=29)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   function home(t) {
@@ -29,17 +29,25 @@
     if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + docCard(t, 'STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt-talk.pdf') + docCard(t, 'Tool Box Talk sheet (RF002)', 'tool-box-talk.pdf') + '</section>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
     if (s[0] === '/ro') {
-      var docs = [['853657', '31', '22-Nov-2026', '30-Nov-2026'], ['847651', '38, 39', '21-Oct-2026', '14-Dec-2026'], ['852274', '60, 61, 63, 65, 66', '15-Nov-2026', '14-Jan-2027']];
-      return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docs.map(function (d) {
-        var f = 'assets/ro-permit-' + d[0] + '.pdf';
-        return '<div class="ro-doc"><h3>' + esc(t.roNo) + ' ' + d[0] + '</h3>' +
-          '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.roView) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.roDl) + '</a>' +
-          '<dl class="ro-det"><div><dt>' + esc(t.roZone) + '</dt><dd>' + d[1] + '</dd></div><div><dt>' + esc(t.roNo) + '</dt><dd>' + d[0] + '</dd></div><div><dt>' + esc(t.roStart) + '</dt><dd>' + d[2] + '</dd></div><div><dt>' + esc(t.roEnd) + '</dt><dd>' + d[3] + '</dd></div></dl></div>';
-      }).join('') + '</section>';
+      return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' +
+        '<label class="zsrch"><span>' + esc(SL[lang].zlabel) + '</span><input type="search" id="ro-zone" inputmode="numeric" autocomplete="off" placeholder="' + esc(SL[lang].zph) + '"></label>' +
+        '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=27" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=27">'; }).join('') + '</div></section>';
+      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=29" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=29">'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
+  }
+  var ROD = [['853657', [31], '30-Nov-2026'], ['847651', [38, 39], '14-Dec-2026'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
+  function roCards(t, q) {
+    var z = (String(q).match(/\d+/g) || []).map(Number);
+    var list = ROD.filter(function (d) { return !z.length || z.every(function (n) { return d[1].indexOf(n) > -1; }); });
+    if (!list.length) return '<p class="srch-none">' + esc(SL[lang].znone) + '</p>';
+    return list.map(function (d) {
+      var f = 'assets/ro-permit-' + d[0] + '.pdf';
+      return '<div class="ro-doc"><h3>' + esc(t.roNo) + ' ' + d[0] + '</h3>' +
+        '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.roView) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.roDl) + '</a>' +
+        '<dl class="ro-det"><div><dt>' + esc(t.roNo) + '</dt><dd>' + d[0] + '</dd></div><div><dt>' + esc(t.roEnd) + '</dt><dd>' + d[2] + '</dd></div><div class="wide"><dt>' + esc(t.roZone) + '</dt><dd>' + d[1].join(', ') + '</dd></div></dl></div>';
+    }).join('');
   }
   function docCard(t, title, file) {
     return '<div class="ro-doc"><h3>' + esc(title) + '</h3><a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a></div>';
@@ -49,11 +57,57 @@
       S.tbt.map(function (x) { var ti = x[lang] || x.en; return '<div class="tbt"><p class="label">' + esc(t.tbtSheet) + ' ' + x.id + '</p><h3 style="text-transform:none;font-size:18px;color:var(--navy)">' + esc(ti) + '</h3><img src="' + x.src + '" alt="' + esc(ti) + '" data-zoom="' + x.src + '"><p class="cap">' + esc(t.tbtTap) + ' <a class="dl" href="' + x.src + '" download>' + esc(t.dl) + '</a></p></div>'; }).join('') +
       '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(s[2]) + '</div></section>';
   }
+
+  var SL = {
+    en: { search: 'Search', ph: 'Search the site (RO number, zone, form, topic...)', none: 'No results. Try another word.', go: 'Open', close: 'Close search', zlabel: 'Find the RO by zone number', zph: 'Zone number, e.g. 65', znone: 'No RO covers this zone.' },
+    ar: { search: 'بحث', ph: 'ابحث في الموقع (رقم RO، المنطقة، نموذج، موضوع...)', none: 'لا توجد نتائج. جرّب كلمة أخرى.', go: 'فتح', close: 'إغلاق البحث', zlabel: 'ابحث عن RO برقم المنطقة', zph: 'رقم المنطقة، مثال 65', znone: 'لا يوجد RO يغطي هذه المنطقة.' },
+    hi: { search: 'खोजें', ph: 'साइट में खोजें (RO नंबर, ज़ोन, फ़ॉर्म, विषय...)', none: 'कोई परिणाम नहीं। दूसरा शब्द आज़माएँ।', go: 'खोलें', close: 'खोज बंद करें', zlabel: 'ज़ोन नंबर से RO खोजें', zph: 'ज़ोन नंबर, जैसे 65', znone: 'इस ज़ोन को कोई RO कवर नहीं करता।' }
+  };
+  var SRO = [['853657', '31', '22-Nov-2026', '30-Nov-2026', 'Resurfacing repair works at Khafji Street'], ['847651', '38, 39', '21-Oct-2026', '14-Dec-2026', 'G-09 Local Roads Maintenance Works'], ['852274', '60, 61, 63, 65, 66', '15-Nov-2026', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
+  function norm(x) { return String(x).toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647'); }
+  function allT(key) { return ['en', 'ar', 'hi'].map(function (l) { return S.T[l][key] || ''; }).join(' '); }
+  function buildIndex(t) {
+    var idx = [], i;
+    function add(route, title, sub, extra) { idx.push({ route: route, title: title, sub: sub || '', hay: norm([title, sub, extra].join(' ')) }); }
+    add('/', t.navAbout, '', 'home ' + allT('navAbout'));
+    add('/report', t.navReportShort, '', 'hazard report ' + allT('navReportShort'));
+    t.sections.forEach(function (s, n) {
+      var all = ['en', 'ar', 'hi'].map(function (l) { return S.T[l].sections[n] ? S.T[l].sections[n].join(' ') : ''; }).join(' ');
+      add(s[0], s[1], s[2], all + ' ' + s[0].replace('/', ''));
+    });
+    SRO.forEach(function (d) {
+      add('/ro', t.roNo + ' ' + d[0], t.roZone + ' ' + d[1] + ' | ' + t.roEnd + ' ' + d[3], 'RO permit zone ' + d[1] + ' ' + d[0] + ' ' + d[3] + ' ' + d[4] + ' ' + allT('roZone') + ' ' + allT('roEnd'));
+    });
+    [['Internal Permit to Work', 'permit to work PTW'], ['STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt task analysis risk reduction'], ['Tool Box Talk sheet (RF002)', 'toolbox talk attendance TBT form']].forEach(function (d) {
+      add('/documents', d[0], t.docOpen, d[1] + ' pdf form document ' + allT('docOpen'));
+    });
+    S.tbt.forEach(function (x) { add('/tbt', x[lang] || x.en, t.tbtSheet + ' ' + x.id, x.en + ' ' + x.ar + ' ' + x.hi + ' TBT toolbox'); });
+    add('/photos', t.photoAlt || 'Photos', '', 'photos gallery pictures events ' + allT('photoAlt'));
+    add('/contact', t.navContact, '', 'contact LinkedIn ' + allT('navContact'));
+    return idx;
+  }
+  var srchEl = document.getElementById('srch'), srchIn = document.getElementById('srch-in'), srchRes = document.getElementById('srch-res'), srchBtn = document.getElementById('srch-btn');
+  function doSearch() {
+    var t = S.T[lang], q = norm(srchIn.value).split(/\s+/).filter(Boolean);
+    if (!q.length) { srchRes.innerHTML = ''; return; }
+    var hits = buildIndex(t).filter(function (e) { return q.every(function (w) { return e.hay.indexOf(w) > -1; }); });
+    srchRes.innerHTML = hits.length ? hits.map(function (e) { return '<a href="#' + e.route + '"><b>' + esc(e.title) + '</b>' + (e.sub ? '<span>' + esc(e.sub) + '</span>' : '') + '</a>'; }).join('') : '<p class="srch-none">' + esc(SL[lang].none) + '</p>';
+  }
+  function srchOpen(o) {
+    srchEl.hidden = !o; srchBtn.setAttribute('aria-expanded', o);
+    if (o) { menu.classList.remove('open'); srchIn.focus(); doSearch(); } else { srchIn.blur(); }
+  }
+  function srchLabels() { srchIn.placeholder = SL[lang].ph; srchBtn.setAttribute('aria-label', SL[lang].search); srchIn.setAttribute('aria-label', SL[lang].search); }
+  srchBtn.addEventListener('click', function () { srchOpen(srchEl.hidden); });
+  srchIn.addEventListener('input', doSearch);
+  srchIn.addEventListener('keydown', function (e) { if (e.key === 'Escape') srchOpen(false); });
+  srchRes.addEventListener('click', function (e) { if (e.target.closest('a')) { srchEl.hidden = true; srchBtn.setAttribute('aria-expanded', false); } });
   function render() {
     var t = S.T[lang], r = route();
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('brand-text').textContent = t.brand;
     document.getElementById('burger-label').textContent = t.menu;
+    srchLabels(); if (!srchEl.hidden) doSearch();
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
     var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
     menu.setAttribute('aria-label', t.navLabel);
@@ -65,13 +119,14 @@
     else body = home(t);
     app.innerHTML = ((r === '/report' || r === '/contact' || sec) ? '' : head(t)) + body;
     document.getElementById('foot').textContent = t.closing;
+    var rz = document.getElementById('ro-zone'); if (rz) rz.addEventListener('input', function () { document.getElementById('ro-list').innerHTML = roCards(t, rz.value); });
     app.querySelectorAll('img[data-zoom]').forEach(function (im) { im.addEventListener('click', function () {
       var lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<img src="' + im.dataset.zoom + '" alt="' + esc(im.alt) + '"><button type="button">' + esc(t.close) + '</button>';
       lb.addEventListener('click', function () { lb.remove(); }); document.body.appendChild(lb);
     }); });
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.dataset.lang; localStorage.setItem('hse-lang', lang); render(); }); });
-  document.getElementById('burger').addEventListener('click', function () { var o = menu.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+  document.getElementById('burger').addEventListener('click', function () { srchEl.hidden = true; var o = menu.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.classList.remove('open'); });
   window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
   render();
