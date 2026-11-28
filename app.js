@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=31)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=32)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   function home(t) {
@@ -34,7 +34,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=31" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=31">'; }).join('') + '</div></section>';
+      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=32" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=32">'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -106,7 +106,7 @@
   function render() {
     var t = S.T[lang], r = route();
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.getElementById('brand-text').textContent = t.brand;
+    document.getElementById('brand-text').textContent = t.navAbout;
     document.getElementById('burger-label').textContent = t.menu;
     srchLabels(); if (!srchEl.hidden) doSearch();
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });

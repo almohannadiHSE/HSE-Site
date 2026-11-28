@@ -113,3 +113,6 @@ ul { padding-inline-start:22px; }
 .zsrch { display:block; margin:16px 0 6px; } .zsrch span { display:block; font-size:14px; color:#5b6472; margin-bottom:6px; }
 .zsrch input { width:100%; box-sizing:border-box; font-size:16px; padding:11px 12px; border:2px solid #1a3a6b; border-radius:8px; }
 @media (max-width:520px) { .bar-in { padding:0 8px; gap:4px 6px; } .lang button { min-width:34px; padding-inline:6px; } .srch-btn, .burger { min-width:36px; } .brand { font-size:13px; } }
+
+.home-btn { flex:0 0 auto !important; display:inline-flex !important; align-items:center; gap:6px !important; background:#1a3a6b; color:#fff !important; padding:0 14px; min-height:38px; border-radius:20px; font-size:15px !important; font-weight:700; white-space:nowrap; }
+@media (max-width:520px) { .home-btn { padding:0 10px; font-size:14px !important; } .bar-in { justify-content:space-between; } }
