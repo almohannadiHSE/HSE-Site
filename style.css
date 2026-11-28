@@ -174,3 +174,17 @@ body.is-home .foot { margin-top:auto; }
 .dmeta { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 8px; font-size:13px; color:var(--ink2); }
 .dst { font-weight:700; padding:1px 8px; border-radius:10px; } .dst.app { background:#e3f4e8; color:#1b6b34; } .dst.sup { background:#fdecea; color:#a32a1f; }
 [hidden] { display:none !important; }
+/* v60 tablet/desktop tile menu + press effect */
+.menu a { transition:transform .12s ease, background .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color:transparent; }
+.menu a:active { transform:scale(.96); background:#dce8f8; }
+@media (min-width:760px) {
+  .burger { display:inline-block; }
+  .bar, .bar-in { position:relative; }
+  .menu { display:none; position:absolute; top:100%; right:0; left:auto; width:min(720px,100%); z-index:70; background:#fff; padding:14px; box-shadow:0 10px 24px rgba(15,23,34,.18); border:1px solid var(--line); border-radius:0 0 14px 14px; max-height:calc(100dvh - 120px); overflow:auto; }
+  .menu.open { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; flex-basis:auto; }
+  html[dir=rtl] .menu { right:auto; left:0; }
+  .menu a { flex-direction:column; justify-content:center; gap:8px; min-height:96px; padding:12px 8px; text-align:center; border:1px solid var(--line); border-radius:14px; background:#f4f7fb; color:var(--navy); font-size:16px; font-weight:600; line-height:1.2; }
+  .menu a .mi { display:block; color:#1a5fb4; width:30px; height:30px; }
+  .menu a:hover { background:#e8f0fb; box-shadow:0 2px 8px rgba(26,58,107,.15); }
+  .menu a.cur { border-color:var(--navy); background:#e8f0fb; }
+}
