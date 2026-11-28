@@ -50,3 +50,6 @@ ul { padding-inline-start:22px; }
   .brand { flex:0 0 auto; margin-inline-end:auto; }
 }
 
+
+.brand img { height:38px; width:auto; display:block; }
+@media (max-width:520px) { .brand span { display:none; } }
