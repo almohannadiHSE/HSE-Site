@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=35)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=36)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -34,7 +34,7 @@
       '<p>' + esc(t.reportBody) + '</p><a class="btn" href="' + esc(S.reportUrl) + '" target="_blank" rel="noopener">' + esc(t.reportBtn) + '</a></section>';
   }
   function contact(t) {
-    return '<section class="blk"><p class="label">' + esc(t.contactLabel) + '</p><h2>' + esc(t.contactHeading) + '</h2><p>' + esc(t.contactBody) + '</p><div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.contactPh) + '<br>' + esc(t.contactPh2) + '</div><p><a class="btn" href="' + esc(S.linkedinUrl) + '" target="_blank" rel="noopener">' + esc(t.linkedin) + '</a></p></section>';
+    return '<section class="blk"><p class="label">' + esc(t.contactLabel) + '</p><h2>' + esc(t.contactHeading) + '</h2><p>' + esc(t.contactBody) + '</p><div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.contactPh) + '<br>' + esc(t.contactPh2) + '</div></section>';
   }
   function section(t, s) {
     var url = S.links[s[0]];
@@ -47,7 +47,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<img src="' + src + '?v=35" alt="' + esc(t.photoAlt) + ' ' + (n + 1) + '" loading="lazy" data-zoom="' + src + '?v=35">'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<img src="' + src + '?v=36" alt="' + esc(t.photoAlt) + ' ' + (n + 1) + '" loading="lazy" data-zoom="' + src + '?v=36">'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -132,7 +132,7 @@
     else if (sec) body = (r === '/tbt' ? tbt(t, sec) : section(t, sec));
     else body = home(t);
     app.innerHTML = body; startShow();
-    document.getElementById('foot').textContent = t.closing;
+    var ft = document.getElementById('foot'); ft.textContent = t.closing + ' \u00b7 '; var la = document.createElement('a'); la.href = S.linkedinUrl; la.target = '_blank'; la.rel = 'noopener'; la.textContent = t.linkedin; la.className = 'foot-li'; ft.appendChild(la);
     var rz = document.getElementById('ro-zone'); if (rz) rz.addEventListener('input', function () { document.getElementById('ro-list').innerHTML = roCards(t, rz.value); });
     app.querySelectorAll('img[data-zoom]').forEach(function (im) { im.addEventListener('click', function () {
       var lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<img src="' + im.dataset.zoom + '" alt="' + esc(im.alt) + '"><button type="button">' + esc(t.close) + '</button>';

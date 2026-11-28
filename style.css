@@ -124,3 +124,5 @@ ul { padding-inline-start:22px; }
 .show-dots { display:flex; justify-content:center; gap:8px; padding:12px 0; flex-wrap:wrap; }
 .show-dots button { width:11px; height:11px; border-radius:50%; border:0; background:#c3cad6; padding:0; cursor:pointer; } .show-dots button.on { background:#1a3a6b; }
 @media (prefers-reduced-motion:reduce) { .show-box img { transition:none; } }
+
+.foot-li { color:#1a3a6b; font-size:13px; white-space:nowrap; }
