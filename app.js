@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=52)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=53)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -49,7 +49,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=52" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=52">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=53" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=53">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -119,6 +119,14 @@
     });
     [['Internal Permit to Work', 'permit to work PTW'], ['STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt task analysis risk reduction'], ['Tool Box Talk sheet (RF002)', 'toolbox talk attendance TBT form']].forEach(function (d) {
       add('/documents', d[0], t.docOpen, d[1] + ' pdf form document ' + allT('docOpen'));
+    });
+    var PX = ['Husqvarna LFV100 hand plate compactor serial 202527100345 compactors \u0645\u062f\u0643 \u0645\u0636\u063a\u0637\u0629 \u0631\u0635', 'Honda EZ 6500CXS gasoline petrol generator 5.5 kW generators \u0645\u0648\u0644\u062f \u0643\u0647\u0631\u0628\u0627\u0621', 'mini excavator istimara insurance fitness photo equipment \u062d\u0641\u0627\u0631 \u0645\u0639\u062f\u0627\u062a \u0627\u0633\u062a\u0645\u0627\u0631\u0629 \u062a\u0623\u0645\u064a\u0646'];
+    PLANT_FILES.forEach(function (g, gi) {
+      g.files.forEach(function (f) {
+        var ti = g.pre ? (g.pre[lang] || g.pre.en) + f[1] : (f[1][lang] || f[1].en);
+        var all = ['en', 'ar', 'hi'].map(function (l) { return (g.h[l] || '') + ' ' + (g.pre ? g.pre[l] + f[1] : f[1][l]); }).join(' ');
+        add('/documents', ti, g.h[lang] || g.h.en, all + ' ' + PX[gi] + ' ' + (g.pre ? f[1] : '') + ' ' + (g.pre ? f[1].replace(/.*-/, '') : '') + ' plant equipment certificate pdf ' + allT('docOpen') + ' ' + PLANT.en[0] + ' ' + PLANT.ar[0] + ' ' + PLANT.hi[0]);
+      });
     });
     S.tbt.forEach(function (x) { add('/tbt', x[lang] || x.en, t.tbtSheet + ' ' + x.id, x.en + ' ' + x.ar + ' ' + x.hi + ' TBT toolbox'); });
     add('/photos', t.photoAlt || 'Photos', '', 'photos gallery pictures events ' + allT('photoAlt'));
