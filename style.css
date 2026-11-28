@@ -158,3 +158,15 @@ body.is-home .show-box { flex:none; height:min(38dvh,320px); }
 body.is-home .foot { margin-top:auto; }
 @media (min-width:760px) { body.is-home .show-box { height:min(52dvh,520px); } .show-title { font-size:26px; } }
 .show-title{display:none}body.is-home .show-title{display:block}
+
+/* v55 tile menu */
+.menu .mi { display:none; }
+@media (max-width:759px) {
+  .bar, .bar-in { position:relative; }
+  .menu { position:absolute; top:100%; left:0; right:0; z-index:70; background:#fff; padding:12px 12px 14px; box-shadow:0 10px 24px rgba(15,23,34,.18); border-bottom:1px solid var(--line); max-height:calc(100dvh - 110px); overflow:auto; }
+  .menu.open { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .menu a { flex-direction:column; justify-content:center; gap:6px; min-height:78px; padding:10px 6px; text-align:center; border:1px solid var(--line); border-radius:14px; background:#f4f7fb; color:var(--navy); font-size:15px; font-weight:600; line-height:1.2; }
+  .menu a .mi { display:block; color:#1a5fb4; }
+  .menu a.cur { border-color:var(--navy); background:#e8f0fb; }
+  html[dir=ltr] .menu a[href="#/contact"] { grid-column:2; }
+}
