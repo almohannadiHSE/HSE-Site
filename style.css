@@ -64,3 +64,6 @@ ul { padding-inline-start:22px; }
 .hero-in { padding:20px 18px; } .hero h1 { color:#fff; font-size:34px; line-height:1.15; margin:0 0 8px; } .hero p { margin:0; font-size:18px; font-weight:600; }
 .logos { justify-content:center; } .logos img { height:clamp(60px,20vw,90px); }
 @media (min-width:760px) { .hero { min-height:380px; } .hero h1 { font-size:48px; } .hero p { font-size:22px; } .top-logo img { height:80px; } }
+
+.top-logo .logos { margin:0; } .top-logo .logos img { height:clamp(96px,32vw,150px); }
+@media (min-width:760px) { .top-logo .logos img { height:160px; } }
