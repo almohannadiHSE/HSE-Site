@@ -52,11 +52,6 @@ window.SITE={
      "Files will be added here soon."
     ],
     [
-     "/plant",
-     "Plant and equipment certificates",
-     "Files will be added here soon."
-    ],
-    [
      "/photos",
      "Company photos",
      "Photos from our safety events."
@@ -161,11 +156,6 @@ window.SITE={
     [
      "/tdp",
      "TDP",
-     "ستُضاف الملفات هنا قريبًا."
-    ],
-    [
-     "/plant",
-     "شهادات المعدات والآليات",
      "ستُضاف الملفات هنا قريبًا."
     ],
     [
@@ -275,11 +265,6 @@ window.SITE={
      "फ़ाइलें जल्द ही यहाँ जोड़ी जाएँगी।"
     ],
     [
-     "/plant",
-     "प्लांट और उपकरण प्रमाणपत्र",
-     "फ़ाइलें जल्द ही यहाँ जोड़ी जाएँगी।"
-    ],
-    [
      "/photos",
      "कंपनी की तस्वीरें",
      "हमारे सुरक्षा कार्यक्रमों की तस्वीरें।"
@@ -365,7 +350,6 @@ window.SITE={
   "/permits": null,
   "/photos": null,
   "/tdp": null,
-  "/plant": null,
   "/ro": null
  },
  "slides": [

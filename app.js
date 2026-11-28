@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=48)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=49)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -39,9 +39,8 @@
   function section(t, s) {
     var url = S.links[s[0]];
     var btn = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s[0] === '/observations' ? t.formBtn : s[0] === '/policies' ? t.openFolder : t.openLink) + '</a>' : '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.linkSoon) + '</div>';
-    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + docCard(t, 'STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt-talk.pdf') + docCard(t, 'Tool Box Talk sheet (RF002)', 'tool-box-talk.pdf') + '</section>';
+    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + docCard(t, 'STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt-talk.pdf') + docCard(t, 'Tool Box Talk sheet (RF002)', 'tool-box-talk.pdf') + plantBlock() + '</section>';
     if (s[0] === '/policies') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + letterCards(t) + '</section>';
-    if (s[0] === '/plant') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><div class="note">' + esc(s[2]) + '</div></section>';
     if (s[0] === '/tdp') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>TDP</h2>' + docCard(t, 'NEW-TDP-G39-FT-2630655', 'tdp-g39-2630655.pdf') + docCard(t, 'NEW-TDP-G38-FT-2630652', 'tdp-g38-2630652.pdf') + docCard(t, 'NEW-TDP-G39-FT-2630653', 'tdp-g39-2630653.pdf') + docCard(t, 'NEW-TDP-G63-FT-2634363', 'tdp-g63-2634363.pdf') + '</section>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
     if (s[0] === '/ro') {
@@ -50,7 +49,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=48" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=48">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=49" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=49">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -73,6 +72,8 @@
     ['letter-pwa-0039606.pdf', 'PWA-PVT/0039606/2026', { en: 'Submission of the Health and Safety Management Plan', ar: 'تقديم خطة إدارة الصحة والسلامة', hi: 'स्वास्थ्य और सुरक्षा प्रबंधन योजना जमा करना' }]
   ];
   function letterCards(t) { return LETTERS.map(function (l) { return docCard(t, l[1] + ': ' + (l[2][lang] || l[2].en), l[0]); }).join(''); }
+  var PLANT = { en: ['Plant and equipment certificates', 'Files will be added here soon.'], ar: ['\u0634\u0647\u0627\u062f\u0627\u062a \u0627\u0644\u0645\u0639\u062f\u0627\u062a \u0648\u0627\u0644\u0622\u0644\u064a\u0627\u062a', '\u0633\u062a\u064f\u0636\u0627\u0641 \u0627\u0644\u0645\u0644\u0641\u0627\u062a \u0647\u0646\u0627 \u0642\u0631\u064a\u0628\u064b\u0627.'], hi: ['\u092a\u094d\u0932\u093e\u0902\u091f \u0914\u0930 \u0909\u092a\u0915\u0930\u0923 \u092a\u094d\u0930\u092e\u093e\u0923\u092a\u0924\u094d\u0930', '\u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091c\u0932\u094d\u0926 \u0939\u0940 \u092f\u0939\u093e\u0901 \u091c\u094b\u0921\u093c\u0940 \u091c\u093e\u090f\u0901\u0917\u0940\u0964'] };
+  function plantBlock() { var p = PLANT[lang] || PLANT.en; return '<h3 class="subh">' + esc(p[0]) + '</h3><div class="note">' + esc(p[1]) + '</div>'; }
   function docCard(t, title, file) {
     return '<div class="ro-doc"><h3>' + esc(title) + '</h3><a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a></div>';
   }
@@ -128,13 +129,14 @@
   srchRes.addEventListener('click', function (e) { if (e.target.closest('a')) { srchEl.hidden = true; srchBtn.setAttribute('aria-expanded', false); } });
   function render() {
     var t = S.T[lang], r = route();
+    if (r === '/plant') { location.replace('#/documents'); return; }
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('brand-text').textContent = t.navAbout;
     document.getElementById('burger-label').textContent = t.menu;
     srchLabels(); if (!srchEl.hidden) doSearch();
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
     var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
-    var ord = ['/policies', '/ro', '/tdp', '/documents', '/plant', '/report', '/observations', '/permits', '/tbt', '/photos', '/contact'];
+    var ord = ['/policies', '/ro', '/tdp', '/documents', '/report', '/observations', '/permits', '/tbt', '/photos', '/contact'];
     items = items.filter(function (i) { return i[0] !== '/'; }).sort(function (x, y) { return ord.indexOf(x[0]) - ord.indexOf(y[0]); });
     menu.setAttribute('aria-label', t.navLabel);
     menu.innerHTML = items.map(function (i) { return '<a href="#' + i[0] + '"' + (i[0] === r ? ' class="cur"' : '') + '>' + esc(i[1]) + '</a>'; }).join('');
