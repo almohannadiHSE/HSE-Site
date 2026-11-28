@@ -285,3 +285,17 @@ html.dark .vid-in button { background:#e8ecf3; color:#1a3a6b; }
 .theme-btn { position:fixed; inset-inline-end:8px; bottom:calc(6px + env(safe-area-inset-bottom)); z-index:56; width:36px; height:36px; min-width:0; padding:0; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:50%; background:#fff; color:#1a3a6b; cursor:pointer; }
 @media (min-width:621px) { .theme-btn { bottom:calc(5px + env(safe-area-inset-bottom)); } }
 html.dark .theme-btn { background:#1d2636; border-color:#3a4760; color:#cfe0f5; }
+
+/* v80 photo viewer */
+.lbv { flex-direction:column; align-items:stretch; justify-content:flex-start; padding:0; background:#05080d; }
+.lbv-top { flex:none; text-align:center; padding:10px 8px 4px; min-height:34px; }
+.lbv-n { color:#fff; font-weight:700; font-size:16px; background:rgba(255,255,255,.14); padding:3px 12px; border-radius:14px; }
+.lbv-stage { flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 6px; }
+.lbv .lbv-stage img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; background:transparent; }
+.lbv-bar { flex:none; display:flex; gap:12px; justify-content:center; padding:10px 12px calc(12px + env(safe-area-inset-bottom)); }
+.lbv .lbv-x, .lbv .lbv-dl { margin:0; min-height:44px; min-width:120px; border:0; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; padding:0 18px; }
+.lbv .lbv-x { background:#fff; color:#1a3a6b; } .lbv .lbv-dl { background:#2a5a96; color:#fff; }
+.lbv .lbv-nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; min-width:0; margin:0; padding:0; border-radius:50%; border:0; background:rgba(0,0,0,.5); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.lbv-l { left:6px; } .lbv-r { right:6px; }
+@media (min-width:760px) { .lbv .lbv-nav { width:52px; height:52px; } .lbv-l { left:20px; } .lbv-r { right:20px; } }
+html.dark .lbv .lbv-x { background:#e8ecf3; }
