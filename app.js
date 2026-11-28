@@ -8,16 +8,12 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=10)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=11)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
-  function about(t) {
-    return '<section class="blk"><p class="label">' + esc(t.aboutLabel) + '</p><h2>' + esc(t.aboutHeading) + '</h2>' +
-      t.about.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
-      '<h3>' + esc(t.visionTitle) + '</h3><p>' + esc(t.vision) + '</p><h3>' + esc(t.missionTitle) + '</h3><p>' + esc(t.mission) + '</p>' +
-      '<h3>' + esc(t.servicesHeading) + '</h3><ul>' + t.services.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-      '<h3>' + esc(t.certHeading) + '</h3><ul>' + t.certs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-      '<p class="label">' + esc(t.sourceNote) + ' <a href="https://mlp-qa.com/about-us/" target="_blank" rel="noopener">' + esc(t.srcAbout) + '</a> &middot; <a href="https://mlp-qa.com/services/" target="_blank" rel="noopener">' + esc(t.srcServices) + '</a></p></section>';
+  function home(t) {
+    return '<section class="blk"><div class="tiles">' + t.sections.map(function (s) { return '<a class="btn" href="#' + s[0] + '">' + esc(s[1]) + '</a>'; }).join('') +
+      '<a class="btn" href="#/report">' + esc(t.navReportShort) + '</a><a class="btn" href="#/contact">' + esc(t.navContact) + '</a></div></section>';
   }
   function report(t) {
     return '<section class="blk"><p class="label">' + esc(t.reportLabel) + '</p><h2>' + esc(t.reportHeading) + '</h2>' +
@@ -53,7 +49,7 @@
     if (r === '/report') body = report(t);
     else if (r === '/contact') body = contact(t);
     else if (sec) body = (r === '/tbt' ? tbt(t, sec) : section(t, sec));
-    else body = about(t);
+    else body = home(t);
     app.innerHTML = ((r === '/report' || r === '/contact' || sec) ? '' : head(t)) + body;
     document.getElementById('foot').textContent = t.closing;
     app.querySelectorAll('img[data-zoom]').forEach(function (im) { im.addEventListener('click', function () {

@@ -67,3 +67,6 @@ ul { padding-inline-start:22px; }
 
 .top-logo .logos { margin:0; } .top-logo .logos img { height:clamp(96px,32vw,150px); }
 @media (min-width:760px) { .top-logo .logos img { height:160px; } }
+
+.tiles { display:grid; grid-template-columns:1fr; gap:12px; margin-top:8px; } .tiles .btn { text-align:center; }
+@media (min-width:600px) { .tiles { grid-template-columns:1fr 1fr; } }

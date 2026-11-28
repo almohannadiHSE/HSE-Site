@@ -4,7 +4,7 @@ window.SITE={
    "title": "HSE Department",
    "heroTag": "Safe work. Safe people. Every job, every day.",
    "fact": "RF002 - MRTC AKTOR JV",
-   "intro": "Health, safety and environment resources for the Al Mohannadi team. Everything here is open to everyone.",
+   "intro": "Health, safety and environment resources for the RF002 - MRTC AKTOR JV HSE team. Everything here is open to everyone.",
    "logoAlt2": "Al Mohannadi for Roads, Trading & Contracting (MRTC) logo",
    "logoAlt": "MRTC Aktor JV and Ashghal logos",
    "navLabel": "Sections",
@@ -67,35 +67,9 @@ window.SITE={
    "reportBtn": "Open the report form",
    "menu": "Menu",
    "brand": "HSE Department",
-   "navAbout": "About",
+   "navAbout": "Home",
    "navContact": "Contact Us",
    "navReportShort": "Report a hazard",
-   "aboutLabel": "Company overview",
-   "aboutHeading": "About Al Mohannadi (MRTC)",
-   "about": [
-    "Almohannadi for Roads & Trading & Contracting (MRTC) is a roads and infrastructure contracting company in Qatar, established in 2015. It says it has built its reputation on professional, high-quality infrastructure projects.",
-    "Its website describes it as delivering roads, utilities and traffic solutions across Qatar, Kuwait and Syria, with a commitment to transparency, integrity, safety, economic sustainability and social and environmental responsibility."
-   ],
-   "visionTitle": "Vision",
-   "vision": "To become the industry pioneer, providing innovative and cost-effective solutions based on delivering unsurpassed safe and quality service.",
-   "missionTitle": "Mission",
-   "mission": "To grow and operate in a transparent and ethical manner, ensuring activities are safe, economically sustainable, socially and environmentally responsible, while respecting the community.",
-   "servicesHeading": "Services",
-   "services": [
-    "Roads operation and maintenance (routine maintenance, emergency response)",
-    "Roads construction and traffic (asphalt paving, road marking, traffic signals, gantries)",
-    "Wet utilities (TSE, foul sewer and potable water networks)",
-    "Dry utilities (telecommunication, street lighting, electrical networks)"
-   ],
-   "certHeading": "Certifications",
-   "certs": [
-    "ISO 9001:2015 Quality Management Systems",
-    "ISO 14001:2015 Environmental Management Systems",
-    "ISO 45001:2015 Occupational Health and Safety Management Systems"
-   ],
-   "sourceNote": "Source: the company website, checked 28 Nov 2026.",
-   "srcAbout": "About us",
-   "srcServices": "Services",
    "contactLabel": "Get in touch",
    "contactHeading": "Contact Us",
    "contactBody": "HSE department contact numbers will be added here.",
@@ -113,7 +87,7 @@ window.SITE={
    "title": "قسم السلامة والصحة والبيئة",
    "heroTag": "عمل آمن. أشخاص آمنون. في كل مهمة وكل يوم.",
    "fact": "RF002 - MRTC AKTOR JV",
-   "intro": "موارد الصحة والسلامة والبيئة لفريق المهندي. كل المحتوى هنا مفتوح للجميع.",
+   "intro": "موارد الصحة والسلامة والبيئة لفريق السلامة في مشروع RF002 - MRTC AKTOR JV. كل المحتوى هنا مفتوح للجميع.",
    "logoAlt2": "شعار المهندي للطرق والتجارة والمقاولات MRTC",
    "logoAlt": "شعارا MRTC أكتور JV وأشغال",
    "navLabel": "الأقسام",
@@ -175,35 +149,9 @@ window.SITE={
    "reportBtn": "افتح نموذج البلاغ",
    "menu": "القائمة",
    "brand": "قسم السلامة",
-   "navAbout": "من نحن",
+   "navAbout": "الرئيسية",
    "navContact": "اتصل بنا",
    "navReportShort": "إبلاغ عن خطر",
-   "aboutLabel": "نبذة عن الشركة",
-   "aboutHeading": "عن المهندي (MRTC)",
-   "about": [
-    "المهندي للطرق والتجارة والمقاولات (MRTC) شركة مقاولات في مجال الطرق والبنية التحتية في قطر، تأسست عام 2015. وتذكر الشركة أنها بنت سمعتها على تنفيذ مشاريع بنية تحتية احترافية وعالية الجودة.",
-    "يصفها موقعها بأنها تقدم حلول الطرق والمرافق وحلول المرور في قطر والكويت وسوريا، مع التزام بالشفافية والنزاهة والسلامة والاستدامة الاقتصادية والمسؤولية الاجتماعية والبيئية."
-   ],
-   "visionTitle": "الرؤية",
-   "vision": "أن نكون رواد الصناعة بتقديم حلول مبتكرة وفعالة من حيث التكلفة، قائمة على خدمة آمنة وعالية الجودة.",
-   "missionTitle": "الرسالة",
-   "mission": "أن ننمو ونعمل بشفافية وأخلاق، بما يضمن أن تكون أنشطتنا آمنة ومستدامة اقتصاديًا ومسؤولة اجتماعيًا وبيئيًا، مع احترام المجتمع.",
-   "servicesHeading": "الخدمات",
-   "services": [
-    "تشغيل الطرق وصيانتها (الصيانة الدورية والاستجابة للطوارئ)",
-    "إنشاء الطرق والمرور (السفلتة وخطوط الطرق وإشارات المرور والجسور المعلقة للافتات)",
-    "الأعمال الرطبة (شبكات TSE والصرف الصحي ومياه الشرب)",
-    "الأعمال الجافة (الاتصالات وإنارة الشوارع وشبكات الكهرباء)"
-   ],
-   "certHeading": "الشهادات",
-   "certs": [
-    "ISO 9001:2015 أنظمة إدارة الجودة",
-    "ISO 14001:2015 أنظمة الإدارة البيئية",
-    "ISO 45001:2015 أنظمة إدارة الصحة والسلامة المهنية"
-   ],
-   "sourceNote": "المصدر: موقع الشركة، تمت المراجعة في 28 نوفمبر 2026. الترجمة العربية من إعدادنا.",
-   "srcAbout": "من نحن",
-   "srcServices": "الخدمات",
    "contactLabel": "تواصل معنا",
    "contactHeading": "اتصل بنا",
    "contactBody": "ستُضاف هنا أرقام التواصل مع قسم السلامة.",
@@ -238,7 +186,6 @@ window.SITE={
    "ar": "لحظة سلامة: اهتزاز الأدوات الكهربائية"
   }
  ],
- 
  "links": {
   "/policies": "https://drive.google.com/drive/folders/15tib_GyaQcG7_n_wrtUxIUYsgCqggBzw",
   "/observations": "https://docs.google.com/forms/d/e/1FAIpQLSerqlf236kZ5wlkB7bqkwUQ-lmP1TjngB4XyI3kZXBCyYXhYQ/viewform",
