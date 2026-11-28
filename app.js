@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=70)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=71)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -39,7 +39,7 @@
   function section(t, s) {
     var url = S.links[s[0]];
     var btn = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s[0] === '/observations' ? t.formBtn : s[0] === '/policies' ? t.openFolder : t.openLink) + '</a>' : '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.linkSoon) + '</div>';
-    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docSearchBox() + '<div id="doc-groups">' + formsBlock(t) + plantBlock(t) + '</div><p class="srch-none" id="doc-none" hidden>' + esc(SL[lang].none) + '</p></section>';
+    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docSearchBox() + '<div id="doc-groups">' + formsBlock(t) + guidesBlock(t) + plantBlock(t) + '</div><p class="srch-none" id="doc-none" hidden>' + esc(SL[lang].none) + '</p></section>';
     if (s[0] === '/policies') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + letterCards(t) + '</section>';
     if (s[0] === '/tdp') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>TDP</h2>' + docCard(t, 'NEW-TDP-G39-FT-2630655', 'tdp-g39-2630655.pdf') + docCard(t, 'NEW-TDP-G38-FT-2630652', 'tdp-g38-2630652.pdf') + docCard(t, 'NEW-TDP-G39-FT-2630653', 'tdp-g39-2630653.pdf') + docCard(t, 'NEW-TDP-G63-FT-2634363', 'tdp-g63-2634363.pdf') + '</section>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
@@ -49,7 +49,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=70" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=70">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=71" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=71">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -80,6 +80,10 @@
     { h: { en: 'Equipment', ar: 'المعدات', hi: 'उपकरण' }, files: [['equipment-certificates.pdf', { en: 'Equipment certificates', ar: 'شهادات المعدات', hi: 'उपकरण प्रमाणपत्र' }]] }
   ];
   var PLANT_KW = { Compactors: 'Husqvarna LFV100 hand plate compactor', Generators: 'Honda EZ 6500CXS gasoline petrol generator', Equipment: 'mini excavator istimara insurance' };
+  function guidesBlock(t) {
+    var kw = ['en', 'ar', 'hi'].map(function (l) { return GUIDES[l] + ' ' + WZ[l]; }).join(' ');
+    return '<div class="dgrp"><h3 class="subh">' + esc(GUIDES[lang] || GUIDES.en) + '</h3>' + docCard(t, WZ[lang] || WZ.en, 'work-zone-traffic-management-guide.pdf', kw + ' guide manual traffic management temporary traffic work zone TTM AECOM signs pdf') + '</div>';
+  }
   function plantBlock(t) {
     var p = PLANT[lang] || PLANT.en, top = ['en', 'ar', 'hi'].map(function (l) { return PLANT[l][0]; }).join(' ');
     return '<div class="dgrp dgrp-top"><h3 class="subh">' + esc(p[0]) + '</h3>' + PLANT_FILES.map(function (g) {
@@ -92,7 +96,10 @@
     }).join('') + '</div>';
   }
   function tdpBlock(t) { return '<h3 class="subh">TDP</h3>' + ['NEW-TDP-G39-FT-2630655:tdp-g39-2630655', 'NEW-TDP-G38-FT-2630652:tdp-g38-2630652', 'NEW-TDP-G39-FT-2630653:tdp-g39-2630653', 'NEW-TDP-G63-FT-2634363:tdp-g63-2634363'].map(function (x) { var p = x.split(':'); return docCard(t, p[0], p[1] + '.pdf'); }).join(''); }
-  var DOC_META = { 'internal-permit-to-work.pdf': { rev: '00', updated: '10-DEC-2025' }, 'tool-box-talk.pdf': { rev: '00', updated: '10-DEC-2025' }, 'starrt-talk.pdf': { updated: '10-DEC-2025' }, 'disciplinary-action-form.pdf': { rev: '1', updated: '01-04-2024' } };
+  var DOC_META = { 'internal-permit-to-work.pdf': { rev: '00', updated: '10-DEC-2025' }, 'tool-box-talk.pdf': { rev: '00', updated: '10-DEC-2025' }, 'starrt-talk.pdf': { updated: '10-DEC-2025' }, 'disciplinary-action-form.pdf': { rev: '1', updated: '01-04-2024' }, 'work-zone-traffic-management-guide.pdf': { rev: '1.2', updated: 'November 2015', pages: 365, size: '47 MB' } };
+  var PGL = { en: function (p, s) { return p + ' pages, ' + s; }, ar: function (p, s) { return p + ' \u0635\u0641\u062d\u0629\u060c ' + s; }, hi: function (p, s) { return p + ' \u092a\u0943\u0937\u094d\u0920, ' + s; } };
+  var WZ = { en: 'Work Zone Traffic Management Guide', ar: '\u062f\u0644\u064a\u0644 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0641\u064a \u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0645\u0644', hi: '\u0935\u0930\u094d\u0915 \u091c\u093c\u094b\u0928 \u091f\u094d\u0930\u0948\u092b\u093c\u093f\u0915 \u092a\u094d\u0930\u092c\u0902\u0927\u0928 \u0917\u093e\u0907\u0921' };
+  var GUIDES = { en: 'Guides and manuals', ar: '\u0623\u062f\u0644\u0629 \u0648\u0643\u062a\u064a\u0628\u0627\u062a', hi: '\u0917\u093e\u0907\u0921 \u0914\u0930 \u092e\u0948\u0928\u0941\u0905\u0932' };
   var DOC_WORD = { 'disciplinary-action-form.pdf': 'disciplinary-action-form.docx' };
   var WORDL = { en: 'Download Word file (.docx)', ar: '\u062a\u062d\u0645\u064a\u0644 \u0645\u0644\u0641 Word (.docx)', hi: 'Word \u092b\u093c\u093e\u0907\u0932 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902 (.docx)' };
   var DISC = { en: 'Disciplinary Action Form', ar: '\u0646\u0645\u0648\u0630\u062c \u0625\u062c\u0631\u0627\u0621 \u062a\u0623\u062f\u064a\u0628\u064a', hi: '\u0905\u0928\u0941\u0936\u093e\u0938\u0928\u093e\u0924\u094d\u092e\u0915 \u0915\u093e\u0930\u094d\u0930\u0935\u093e\u0908 \u092b\u093c\u0949\u0930\u094d\u092e' }; /* file name -> { updated: 'DD-MM-YYYY', rev: '01', status: 'approved' | 'superseded' }. Shown only when filled. */
@@ -101,6 +108,7 @@
     var m = DOC_META[file]; if (!m) return ''; var L = DOCL[lang] || DOCL.en, h = '';
     if (m.status) h += '<span class="dst ' + (m.status === 'superseded' ? 'sup' : 'app') + '">' + esc(L[m.status] || m.status) + '</span>';
     if (m.rev) h += '<span>' + esc(L.rev) + ': ' + esc(m.rev) + '</span>';
+    if (m.pages) h += '<span>' + esc((PGL[lang] || PGL.en)(m.pages, m.size)) + '</span>';
     if (m.updated) h += '<span>' + esc(L.upd) + ': ' + esc(m.updated) + '</span>';
     return h ? '<p class="dmeta">' + h + '</p>' : '';
   }
@@ -138,7 +146,7 @@
     SRO.forEach(function (d) {
       add('/ro', t.roNo + ' ' + d[0], t.roZone + ' ' + d[1] + ' | ' + t.roEnd + ' ' + d[3], 'RO permit zone ' + d[1] + ' ' + d[0] + ' ' + d[3] + ' ' + d[4] + ' ' + allT('roZone') + ' ' + allT('roEnd'));
     });
-    [['Internal Permit to Work', 'permit to work PTW'], ['STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt task analysis risk reduction'], ['Tool Box Talk sheet (RF002)', 'toolbox talk attendance TBT form'], [DISC[lang] || DISC.en, 'disciplinary action form warning ' + DISC.en + ' ' + DISC.ar + ' ' + DISC.hi + ' word docx']].forEach(function (d) {
+    [['Internal Permit to Work', 'permit to work PTW'], ['STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt task analysis risk reduction'], ['Tool Box Talk sheet (RF002)', 'toolbox talk attendance TBT form'], [WZ[lang] || WZ.en, 'work zone traffic management guide manual temporary traffic TTM ' + WZ.en + ' ' + WZ.ar + ' ' + WZ.hi], [DISC[lang] || DISC.en, 'disciplinary action form warning ' + DISC.en + ' ' + DISC.ar + ' ' + DISC.hi + ' word docx']].forEach(function (d) {
       add('/documents', d[0], t.docOpen, d[1] + ' pdf form document ' + allT('docOpen'));
     });
     var PX = ['Husqvarna LFV100 hand plate compactor serial 202527100345 compactors \u0645\u062f\u0643 \u0645\u0636\u063a\u0637\u0629 \u0631\u0635', 'Honda EZ 6500CXS gasoline petrol generator 5.5 kW generators \u0645\u0648\u0644\u062f \u0643\u0647\u0631\u0628\u0627\u0621', 'mini excavator istimara insurance fitness photo equipment \u062d\u0641\u0627\u0631 \u0645\u0639\u062f\u0627\u062a \u0627\u0633\u062a\u0645\u0627\u0631\u0629 \u062a\u0623\u0645\u064a\u0646'];
