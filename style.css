@@ -242,3 +242,4 @@ body, body.is-home { padding-bottom:calc(66px + env(safe-area-inset-bottom)); }
 .vid-in video { max-width:100%; max-height:calc(100dvh - 130px); background:#000; border-radius:8px; }
 .vid-in button { min-height:44px; min-width:110px; border:0; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; background:#fff; color:#1a3a6b; }
 @media (max-width:520px) { .vid-btn { min-width:36px; } }
+@media (max-width:380px) { .bar-in { gap:2px 2px; padding:0 6px; } .home-btn { padding:0 8px !important; font-size:13px !important; } .lang button { min-width:28px; padding-inline:4px; font-size:14px; } .srch-btn, .burger, .vid-btn { min-width:32px; } }
