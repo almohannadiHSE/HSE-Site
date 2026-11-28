@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=44)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=45)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -40,6 +40,7 @@
     var url = S.links[s[0]];
     var btn = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s[0] === '/observations' ? t.formBtn : s[0] === '/policies' ? t.openFolder : t.openLink) + '</a>' : '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.linkSoon) + '</div>';
     if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + docCard(t, 'STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt-talk.pdf') + docCard(t, 'Tool Box Talk sheet (RF002)', 'tool-box-talk.pdf') + '</section>';
+    if (s[0] === '/policies') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + letterCards(t) + '</section>';
     if (s[0] === '/tdp') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>TDP</h2>' + docCard(t, 'NEW-TDP-G39-FT-2630655', 'tdp-g39-2630655.pdf') + docCard(t, 'NEW-TDP-G38-FT-2630652', 'tdp-g38-2630652.pdf') + docCard(t, 'NEW-TDP-G39-FT-2630653', 'tdp-g39-2630653.pdf') + docCard(t, 'NEW-TDP-G63-FT-2634363', 'tdp-g63-2634363.pdf') + '</section>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
     if (s[0] === '/ro') {
@@ -48,7 +49,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=44" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=44">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=45" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=45">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -64,6 +65,13 @@
         '<dl class="ro-det"><div><dt>' + esc(t.roNo) + '</dt><dd>' + d[0] + '</dd></div><div><dt>' + esc(t.roEnd) + '</dt><dd>' + d[2] + '</dd></div><div class="wide"><dt>' + esc(t.roZone) + '</dt><dd>' + d[1].join(', ') + '</dd></div></dl></div>';
     }).join('');
   }
+  var LETTERS = [
+    ['letter-qsd-0087627.pdf', 'QSD-ROMD/0087627/2026', { en: 'Quality and Safety Department letter on the contractor safety plan, project C/2025/49', ar: 'كتاب قسم الجودة والسلامة بشأن خطة السلامة للمقاول، المشروع C/2025/49', hi: 'गुणवत्ता और सुरक्षा विभाग का पत्र: ठेकेदार की सुरक्षा योजना, प्रोजेक्ट C/2025/49' }],
+    ['letter-pwa-0085439.pdf', 'PWA-PVT/0085439/2026', { en: 'Submission of the Emergency Response Plan, Revision 01', ar: 'تقديم خطة الاستجابة للطوارئ، المراجعة 01', hi: 'आपातकालीन प्रतिक्रिया योजना जमा करना, संशोधन 01' }],
+    ['letter-pwa-0049273.pdf', 'PWA-PVT/0049273/2026', { en: 'Submission of the Hazard Identification, Assessment and Control Plan', ar: 'تقديم خطة تحديد وتقييم واحتواء المخاطر', hi: 'खतरा पहचान, मूल्यांकन और नियंत्रण योजना जमा करना' }],
+    ['letter-pwa-0039606.pdf', 'PWA-PVT/0039606/2026', { en: 'Submission of the Health and Safety Management Plan', ar: 'تقديم خطة إدارة الصحة والسلامة', hi: 'स्वास्थ्य और सुरक्षा प्रबंधन योजना जमा करना' }]
+  ];
+  function letterCards(t) { return LETTERS.map(function (l) { return docCard(t, l[1] + ': ' + (l[2][lang] || l[2].en), l[0]); }).join(''); }
   function docCard(t, title, file) {
     return '<div class="ro-doc"><h3>' + esc(title) + '</h3><a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a></div>';
   }
