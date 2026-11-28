@@ -47,6 +47,11 @@ window.SITE={
      "Forms you can open or download."
     ],
     [
+     "/tdp",
+     "TDP",
+     "Files will be added here soon."
+    ],
+    [
      "/photos",
      "Company photos",
      "Photos from our safety events."
@@ -147,6 +152,11 @@ window.SITE={
      "/documents",
      "مستندات",
      "نماذج يمكنك فتحها أو تحميلها."
+    ],
+    [
+     "/tdp",
+     "TDP",
+     "ستُضاف الملفات هنا قريبًا."
     ],
     [
      "/photos",
@@ -250,6 +260,11 @@ window.SITE={
      "फ़ॉर्म जिन्हें आप खोल या डाउनलोड कर सकते हैं।"
     ],
     [
+     "/tdp",
+     "TDP",
+     "फ़ाइलें जल्द ही यहाँ जोड़ी जाएँगी।"
+    ],
+    [
      "/photos",
      "कंपनी की तस्वीरें",
      "हमारे सुरक्षा कार्यक्रमों की तस्वीरें।"
@@ -334,6 +349,7 @@ window.SITE={
   "/observations": "https://docs.google.com/forms/d/e/1FAIpQLSerqlf236kZ5wlkB7bqkwUQ-lmP1TjngB4XyI3kZXBCyYXhYQ/viewform",
   "/permits": null,
   "/photos": null,
+  "/tdp": null,
   "/ro": null
  },
  "slides": [
