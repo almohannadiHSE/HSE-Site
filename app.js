@@ -8,12 +8,25 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=33)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=34)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
+  var slideTimer = null;
   function home(t) {
-    return '<section class="blk"><div class="tiles">' + t.sections.map(function (s) { return '<a class="btn" href="#' + s[0] + '">' + esc(s[1]) + '</a>'; }).join('') +
-      '<a class="btn" href="#/report">' + esc(t.navReportShort) + '</a><a class="btn" href="#/contact">' + esc(t.navContact) + '</a><a class="btn alt" href="' + esc(S.linkedinUrl) + '" target="_blank" rel="noopener">' + esc(t.linkedin) + '</a></div></section>';
+    return '<section class="show" aria-roledescription="carousel" aria-label="' + esc(t.title) + '"><div class="show-box" id="show-box">' +
+      S.slides.map(function (src, n) { return '<img src="' + src + '" alt="' + esc(t.photoAlt) + ' ' + (n + 1) + '"' + (n ? ' loading="lazy"' : '') + ' class="' + (n ? '' : 'on') + '">'; }).join('') +
+      '</div><div class="show-dots" id="show-dots">' + S.slides.map(function (s, n) { return '<button type="button" data-n="' + n + '" aria-label="' + (n + 1) + '"' + (n ? '' : ' class="on"') + '></button>'; }).join('') + '</div></section>';
+  }
+  function startShow() {
+    if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+    var box = document.getElementById('show-box'); if (!box) return;
+    var imgs = box.querySelectorAll('img'), dots = document.querySelectorAll('#show-dots button'), cur = 0, x0 = null;
+    function go(n) { cur = (n + imgs.length) % imgs.length; imgs.forEach(function (im, k) { im.classList.toggle('on', k === cur); if (k === cur) im.loading = 'eager'; }); dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); }); }
+    function restart() { clearInterval(slideTimer); slideTimer = setInterval(function () { go(cur + 1); }, 5000); }
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.n); restart(); }); });
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); } });
+    restart();
   }
   function report(t) {
     return '<section class="blk"><p class="label">' + esc(t.reportLabel) + '</p><h2>' + esc(t.reportHeading) + '</h2>' +
@@ -34,7 +47,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=33" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=33">'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<img src="' + src + '?v=34" alt="' + esc(t.photoAlt) + ' ' + (n + 1) + '" loading="lazy" data-zoom="' + src + '?v=34">'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -118,7 +131,7 @@
     else if (r === '/contact') body = contact(t);
     else if (sec) body = (r === '/tbt' ? tbt(t, sec) : section(t, sec));
     else body = home(t);
-    app.innerHTML = ((r === '/report' || r === '/contact' || sec) ? '' : head(t)) + body;
+    app.innerHTML = body; startShow();
     document.getElementById('foot').textContent = t.closing;
     var rz = document.getElementById('ro-zone'); if (rz) rz.addEventListener('input', function () { document.getElementById('ro-list').innerHTML = roCards(t, rz.value); });
     app.querySelectorAll('img[data-zoom]').forEach(function (im) { im.addEventListener('click', function () {

@@ -336,6 +336,15 @@ window.SITE={
   "/photos": null,
   "/ro": null
  },
+ "slides": [
+  "assets/photo-4.jpg",
+  "assets/photo-1.jpg",
+  "assets/photo-2.jpg",
+  "assets/photo-3.jpg",
+  "assets/photo-5.jpg",
+  "assets/photo-6.jpg",
+  "assets/photo-7.jpg"
+ ],
  "reportUrl": "https://q.me-qr.com/amh3yfhh",
  "linkedinUrl": "https://www.linkedin.com/company/majv/"
 };
