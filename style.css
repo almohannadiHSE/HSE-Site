@@ -197,3 +197,12 @@ body.is-home .show-cap:empty { display:none; }
 body.is-home .show-dots { padding:8px 0 8px; }
 body.is-home .foot { margin-top:0; }
 @media (min-width:760px) { body.is-home .show-box { aspect-ratio:16/9; max-height:60dvh; } }
+/* v62 home fills the viewport: header, title, slider (grows), dots, footer */
+body.is-home { display:flex; flex-direction:column; height:100vh; height:100dvh; min-height:0; overflow:hidden; }
+body.is-home .page { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; width:100%; padding:0; }
+body.is-home .show { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; width:100%; padding:0; }
+body.is-home .show-title { flex:none; }
+body.is-home .show-box { flex:1 1 auto; min-height:120px; height:auto; max-height:none; aspect-ratio:auto; }
+body.is-home .show-dots { flex:none; }
+body.is-home .foot { flex:none; margin-top:0; }
+@media (min-width:760px) { body.is-home .show-box { aspect-ratio:auto; max-height:none; } }
