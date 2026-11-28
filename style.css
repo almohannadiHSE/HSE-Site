@@ -202,3 +202,14 @@ body.is-home .foot { margin-top:0; }
 .top-logo .logos { gap:6px; }
 body.is-home .logo-mid b { font-size:22px; }
 @media (min-width:760px) { .top-logo .logos img, body.is-home .top-logo .logos img { height:96px !important; } .logo-mid b { font-size:34px; } body.is-home .logo-mid b { font-size:34px; } }
+/* v64 home polish */
+body.is-home .show-box { aspect-ratio:4/3; max-height:46dvh; min-height:200px; }
+body.is-home .show-cap { display:block; height:20px; min-height:20px; margin:3px 12px 0; font-size:13px; line-height:20px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+body.is-home .show-cap:empty { display:block; }
+.show-title { font-size:clamp(15px,4.6vw,18px); line-height:1.25; padding:7px 12px 5px; text-wrap:balance; }
+@media (min-width:760px) { .show-title { font-size:24px; } }
+body.is-home .show-dots { gap:5px; padding:4px 0 6px; flex-wrap:nowrap; }
+.show-dots button { width:7px; height:7px; }
+body.is-home .foot { flex-direction:column; gap:3px; padding:6px 12px 8px; font-size:12px; line-height:1.3; }
+body.is-home .foot-li { margin:0; gap:6px; font-size:12px; } body.is-home .foot-li svg { width:20px; height:20px; }
+@media (min-width:760px) { body.is-home .show-box { aspect-ratio:16/9; max-height:60dvh; } }
