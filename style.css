@@ -1,0 +1,51 @@
+:root { --ink:#1d2433; --ink2:#5a6372; --line:#e3e6ec; --bg:#fff; --soft:#f5f7fa; --navy:#1b3f6e; --accent:#e0702b; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 80px; }
+body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Naskh Arabic", sans-serif; color:var(--ink); background:var(--bg); }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.bar { position:fixed; top:0; left:0; right:0; z-index:50; background:#fff; border-bottom:1px solid var(--line); }
+.bar-in { max-width:1040px; margin:0 auto; padding:0 16px; display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; min-height:60px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:600; flex:1; }
+.brand img { height:44px; width:auto; display:block; }
+.lang { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.lang button { min-height:36px; min-width:44px; border:0; background:none; font:inherit; color:var(--ink2); cursor:pointer; }
+.lang button.on { background:var(--navy); color:#fff; }
+.burger { min-width:44px; min-height:44px; border:0; background:none; font-size:24px; cursor:pointer; color:var(--ink); }
+.menu { display:none; flex-direction:column; width:100%; padding-bottom:10px; }
+.menu.open { display:flex; }
+.menu a { display:flex; align-items:center; gap:6px; min-height:44px; text-decoration:none; color:var(--ink2); }
+.menu a.cur { color:var(--ink); font-weight:600; }
+.menu small { color:#98a0ad; }
+.page { max-width:1040px; margin:0 auto; padding:84px 16px 32px; }
+.head h1 { font-size:30px; line-height:1.2; margin:16px 0 6px; color:var(--navy); }
+.head .fact { color:var(--ink2); margin:0 0 12px; }
+.logos { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:16px 0; }
+.logos img { max-width:100%; height:auto; }
+.logos .l1 { width:240px; } .logos .l2 { width:300px; }
+section.blk { margin:28px 0; }
+.label { color:var(--ink2); font-size:14px; margin:0; }
+h2 { font-size:24px; margin:2px 0 12px; color:var(--navy); }
+h3 { font-size:15px; margin:20px 0 4px; color:var(--ink2); text-transform:uppercase; letter-spacing:.03em; }
+ul { padding-inline-start:22px; }
+.btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--navy); border-radius:6px; background:var(--navy); color:#fff; text-decoration:none; font:inherit; cursor:pointer; }
+.btn.off { background:#fff; color:#9aa2af; border-color:var(--line); cursor:default; }
+.note { background:var(--soft); border-inline-start:3px solid var(--accent); padding:12px 14px; border-radius:4px; margin:16px 0; }
+.note b { display:block; }
+.note.danger { border-color:#c62828; }
+.field { margin:12px 0; } .field label { display:block; font-size:14px; color:var(--ink2); margin-bottom:4px; }
+.field input { width:100%; max-width:360px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+.tbt { margin:24px 0; } .tbt img { width:100%; height:auto; border:1px solid var(--line); border-radius:6px; display:block; cursor:zoom-in; }
+.tbt .cap { color:var(--ink2); font-size:14px; }
+.tbt a.dl { font-size:14px; }
+.foot { max-width:1040px; margin:0 auto; padding:16px; color:var(--ink2); font-size:14px; border-top:1px solid var(--line); }
+.lb { position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; }
+.lb img { max-width:100%; max-height:calc(100% - 60px); object-fit:contain; background:#fff; }
+.lb button { margin-top:10px; min-height:44px; min-width:100px; border:0; border-radius:6px; font:inherit; cursor:pointer; }
+@media (min-width:900px) {
+  .burger { display:none; }
+  .menu, .menu.open { display:flex; flex-direction:row; flex-wrap:wrap; width:auto; padding:0; gap:0 18px; flex-basis:100%; }
+  .menu a { min-height:38px; font-size:15px; }
+  .page { padding-top:130px; }
+  .brand { flex:0 0 auto; margin-inline-end:auto; }
+}
+@media (max-width:520px) { .brand span { display:none; } .brand img { height:40px; } }
