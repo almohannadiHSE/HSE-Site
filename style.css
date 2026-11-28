@@ -140,3 +140,6 @@ body.is-home .show-box { flex:1 1 auto; height:auto; min-height:0; max-height:no
 body.is-home .show-cap { margin:4px 12px 0; min-height:20px; font-size:14px; line-height:20px; }
 body.is-home .show-dots { padding:6px 0; }
 body.is-home .foot { flex:none; width:100%; box-sizing:border-box; padding:8px 12px; font-size:13px; line-height:1.35; text-align:center; }
+
+.foot-li { display:inline-flex; vertical-align:middle; margin-inline-start:10px; line-height:0; } .foot-li svg { display:block; }
+.foot { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 0; }
