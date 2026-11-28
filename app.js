@@ -8,20 +8,21 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=75)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=76)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
+  function welcomeSlide() { return '<div class="sl on sl-welcome" dir="ltr" lang="en"><div class="wel-in"><span class="wel-bar"></span><h2 class="wel-h">Welcome to the HSE Department website \u2013 MRTC AKTOR JV</h2><p class="wel-s">Project No. RF002</p></div></div>'; }
   function home(t) {
     return '<section class="show" aria-roledescription="carousel" aria-label="' + esc(t.title) + '"><h1 class="show-title">' + esc(({ en: 'HSE \u2013 Safety First, Everyone\u2019s Responsibility', ar: 'HSE \u2013 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0623\u0648\u0644\u0627\u064b\u060c \u0645\u0633\u0624\u0648\u0644\u064a\u0629 \u0627\u0644\u062c\u0645\u064a\u0639', hi: 'HSE \u2013 \u0938\u0941\u0930\u0915\u094d\u0937\u093e \u092a\u0939\u0932\u0947, \u0939\u0930 \u0915\u093f\u0938\u0940 \u0915\u0940 \u091c\u093c\u093f\u092e\u094d\u092e\u0947\u0926\u093e\u0930\u0940' })[lang]) + '</h1><div class="show-box" id="show-box">' +
-      S.slides.map(function (src, n) { return '<div class="sl' + (n ? '' : ' on') + '" style="--bg:url(' + src + ')"><img src="' + src + '" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '"' + (n ? ' loading="lazy"' : '') + '></div>'; }).join('') +
-      '</div><p class="show-cap" id="show-cap">' + esc((S.captions && S.captions[S.slides[0]]) || '') + '</p><div class="show-dots" id="show-dots">' + S.slides.map(function (s, n) { return '<button type="button" data-n="' + n + '" aria-label="' + (n + 1) + '"' + (n ? '' : ' class="on"') + '></button>'; }).join('') + '</div></section>';
+      welcomeSlide() + S.slides.map(function (src, n) { return '<div class="sl" style="--bg:url(' + src + ')"><img src="' + src + '" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '"' + (n ? ' loading="lazy"' : '') + '></div>'; }).join('') +
+      '</div><p class="show-cap" id="show-cap">' + '' + '</p><div class="show-dots" id="show-dots">' + [0].concat(S.slides.map(function (x, i) { return i + 1; })).map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + (n + 1) + '"' + (n ? '' : ' class="on"') + '></button>'; }).join('') + '</div></section>';
   }
   function startShow() {
     if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
     var box = document.getElementById('show-box'); if (!box) return;
     var imgs = box.querySelectorAll('.sl'), dots = document.querySelectorAll('#show-dots button'), cur = 0, x0 = null;
-    function go(n) { cur = (n + imgs.length) % imgs.length; imgs.forEach(function (im, k) { im.classList.toggle('on', k === cur); if (k === cur) im.firstChild.loading = 'eager'; }); dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); }); var cp = document.getElementById('show-cap'); if (cp) cp.textContent = (S.captions && S.captions[S.slides[cur]]) || ''; }
+    function go(n) { cur = (n + imgs.length) % imgs.length; imgs.forEach(function (im, k) { im.classList.toggle('on', k === cur); if (k === cur) im.firstChild.loading = 'eager'; }); dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); }); var cp = document.getElementById('show-cap'); if (cp) cp.textContent = (cur ? (S.captions && S.captions[S.slides[cur - 1]]) : '') || ''; }
     function restart() { clearInterval(slideTimer); slideTimer = setInterval(function () { go(cur + 1); }, 5000); }
     dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.n); restart(); }); });
     box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
@@ -49,7 +50,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=75" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=75">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=76" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=76">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];

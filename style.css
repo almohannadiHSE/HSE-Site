@@ -248,3 +248,11 @@ body, body.is-home { padding-bottom:calc(66px + env(safe-area-inset-bottom)); }
 @keyframes vidPulse { 0%,100% { box-shadow:0 0 0 0 rgba(46,204,113,0); opacity:.78; } 50% { box-shadow:0 0 12px 4px rgba(46,204,113,.7); opacity:1; } }
 .vid-btn { animation:vidPulse 2.8s ease-in-out infinite; border-radius:50%; }
 @media (prefers-reduced-motion:reduce) { .vid-btn { animation:none; opacity:1; } }
+
+/* v76 welcome slide */
+.show-box .sl.sl-welcome::before { display:none; }
+.sl-welcome { background:linear-gradient(135deg,#12305a 0%,#1b3f6e 55%,#2a5a96 100%); display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; }
+.wel-in { padding:20px 22px; max-width:760px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.wel-bar { width:64px; height:4px; border-radius:2px; background:var(--accent); }
+.wel-h { margin:0; font-size:clamp(20px,5.6vw,34px); line-height:1.35; font-weight:700; color:#fff; text-transform:none; }
+.wel-s { margin:0; font-size:clamp(16px,4.4vw,24px); color:#ffd9bd; font-weight:600; }
