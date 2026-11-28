@@ -31,7 +31,7 @@
       '<a class="btn" href="assets/ro-permit-853657.pdf" target="_blank" rel="noopener">' + esc(t.roView) + '</a> <a class="btn alt" href="assets/ro-permit-853657.pdf" download>' + esc(t.roDl) + '</a>' +
       '<p class="cap" style="margin-top:18px">' + esc(t.roCap) + '</p><a href="assets/ro-permit-853657.pdf" target="_blank" rel="noopener"><img class="ro-prev" src="assets/ro-permit-p1.jpg" alt="RO permit page 1"></a></section>';
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg">'; }).join('') + '</div></section>';
+      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=17" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=17">'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   function tbt(t, s) {
