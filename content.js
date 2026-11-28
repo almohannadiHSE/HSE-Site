@@ -55,7 +55,7 @@ window.SITE={
    "submit": "Submit report (not active yet)",
    "draft": "Note",
    "reportNote": "The link to the report form has not been added yet.",
-   "closing": "Al Mohannadi for Roads, Trading & Contracting - HSE Department",
+   "closing": "RF002 - MRTC AKTOR JV - HSE Department",
    "langLabel": "Language",
    "tbtIntro": "Open a sheet to brief the team. Tap the image to enlarge it.",
    "tbtSheet": "Sheet",
@@ -137,7 +137,7 @@ window.SITE={
    "submit": "إرسال البلاغ (غير مفعّل بعد)",
    "draft": "ملاحظة",
    "reportNote": "لم يُضَف بعد رابط نموذج البلاغ.",
-   "closing": "المهندي للطرق والتجارة والمقاولات - قسم السلامة والصحة والبيئة",
+   "closing": "RF002 - MRTC AKTOR JV - قسم السلامة والصحة والبيئة",
    "langLabel": "اللغة",
    "tbtIntro": "افتح أي ورقة لإحاطة الفريق. اضغط على الصورة لتكبيرها.",
    "tbtSheet": "ورقة",
@@ -164,6 +164,89 @@ window.SITE={
    ],
    "dl": "تنزيل الصورة",
    "close": "إغلاق"
+  },
+  "hi": {
+   "title": "HSE विभाग",
+   "heroTag": "सुरक्षित काम। सुरक्षित लोग। हर काम, हर दिन।",
+   "fact": "RF002 - MRTC AKTOR JV",
+   "intro": "RF002 - MRTC AKTOR JV HSE टीम के लिए स्वास्थ्य, सुरक्षा और पर्यावरण संसाधन। यहाँ सब कुछ सभी के लिए खुला है।",
+   "logoAlt2": "Al Mohannadi for Roads, Trading & Contracting (MRTC) logo",
+   "logoAlt": "MRTC Aktor JV and Ashghal logos",
+   "navLabel": "अनुभाग",
+   "navReport": "Report (open)",
+   "navTeam": "Sections",
+   "team": "HSE संसाधन",
+   "photosIntro": "हमारे सुरक्षा कार्यक्रमों की तस्वीरें। बड़ा करने के लिए तस्वीर पर टैप करें।",
+   "photoAlt": "कंपनी की तस्वीर",
+   "sectionsHeading": "Sections",
+   "placeholderRow": "Placeholder, content to come",
+   "sections": [
+    [
+     "/policies",
+     "कंपनी की फ़ाइलें और नीतियाँ",
+     "कंपनी की नीतियाँ और प्रक्रियाएँ एक साझा Google Drive फ़ोल्डर में रखी हैं, इस साइट पर नहीं।"
+    ],
+    [
+     "/observations",
+     "दैनिक सुरक्षा निरीक्षण",
+     "दैनिक निरीक्षण ऑब्ज़र्वेशन फ़ॉर्म में दर्ज किए जाते हैं, इस साइट पर नहीं।"
+    ],
+    [
+     "/permits",
+     "परमिट की प्रतियाँ",
+     "परमिट की प्रतियाँ एक अलग सिस्टम में रखी हैं। उसे खोलने का लिंक यहाँ जोड़ा जाएगा।"
+    ],
+    [
+     "/tbt",
+     "टूलबॉक्स टॉक (TBT)",
+     "और TBT शीट यहाँ जोड़ी जाएँगी।"
+    ],
+    [
+     "/photos",
+     "कंपनी की तस्वीरें",
+     "हमारे सुरक्षा कार्यक्रमों की तस्वीरें।"
+    ]
+   ],
+   "formIntro": "दैनिक ऑब्ज़र्वेशन फ़ॉर्म Google Forms पर नए टैब में खुलता है।",
+   "formBtn": "दैनिक ऑब्ज़र्वेशन फ़ॉर्म खोलें",
+   "formIntro2": "",
+   "formNoteTitle": "ध्यान दें",
+   "formNote": "फ़ॉर्म के लिए Google साइन-इन ज़रूरी है। जिसके पास फ़ॉर्म का लिंक है वह इस साइट से गुज़रे बिना भी उसे खोल सकता है।",
+   "placeholder": "प्लेसहोल्डर",
+   "reportLabel": "सभी के लिए खुला",
+   "reportHeading": "कुछ असुरक्षित दिखा? आवाज़ उठाएँ!",
+   "loc": "स्थान",
+   "what": "आपने क्या देखा?",
+   "submit": "रिपोर्ट भेजें (अभी चालू नहीं)",
+   "draft": "ध्यान दें",
+   "reportNote": "रिपोर्ट फ़ॉर्म का लिंक अभी नहीं जोड़ा गया है।",
+   "closing": "RF002 - MRTC AKTOR JV - HSE विभाग",
+   "langLabel": "भाषा",
+   "tbtIntro": "टीम को जानकारी देने के लिए शीट खोलें। बड़ा करने के लिए तस्वीर पर टैप करें।",
+   "tbtSheet": "शीट",
+   "tbtTap": "पूरी स्क्रीन पर देखने के लिए तस्वीर पर टैप करें।",
+   "openLink": "खोलें",
+   "openFolder": "कंपनी फ़ाइलों का फ़ोल्डर खोलें",
+   "linkSoon": "लिंक जल्द जोड़ा जाएगा।",
+   "reportBody": "रिपोर्ट एक अलग फ़ॉर्म में की जाती हैं। यह साइट उन्हें इकट्ठा या सेव नहीं करती।",
+   "reportBtn": "रिपोर्ट फ़ॉर्म खोलें",
+   "menu": "मेनू",
+   "brand": "HSE विभाग",
+   "navAbout": "होम",
+   "navContact": "संपर्क करें",
+   "navReportShort": "खतरे की रिपोर्ट करें",
+   "contactLabel": "संपर्क",
+   "contactHeading": "संपर्क करें",
+   "contactBody": "HSE विभाग के संपर्क नंबर यहाँ जोड़े जाएँगे।",
+   "contactPh": "फ़ोन: जल्द जोड़ा जाएगा",
+   "contactPh2": "ईमेल: जल्द जोड़ा जाएगा",
+   "others": [
+    "شفت حاجة مش آمنة؟ بلّغ!",
+    "कुछ असुरक्षित दिखा? आवाज़ उठाएँ!",
+    "অনিরাপদ কিছু দেখছেন? জানান!"
+   ],
+   "dl": "तस्वीर डाउनलोड करें",
+   "close": "बंद करें"
   }
  },
  "tbt": [
@@ -171,19 +254,22 @@ window.SITE={
    "id": 1,
    "src": "assets/tbt-comfortable.jpg",
    "en": "Safety moment: Don’t get too comfortable",
-   "ar": "لحظة سلامة: لا تفرط في الراحة"
+   "ar": "لحظة سلامة: لا تفرط في الراحة",
+   "hi": "सुरक्षा पल: ज़्यादा आरामदेह न हों"
   },
   {
    "id": 2,
    "src": "assets/tbt-flu.jpg",
    "en": "Safety moment: Seasonal flu vaccine",
-   "ar": "لحظة سلامة: لقاح الإنفلونزا الموسمي"
+   "ar": "لحظة سلامة: لقاح الإنفلونزا الموسمي",
+   "hi": "सुरक्षा पल: मौसमी फ़्लू का टीका"
   },
   {
    "id": 3,
    "src": "assets/tbt-vibration.jpg",
    "en": "Safety moment: Power tool vibration",
-   "ar": "لحظة سلامة: اهتزاز الأدوات الكهربائية"
+   "ar": "لحظة سلامة: اهتزاز الأدوات الكهربائية",
+   "hi": "सुरक्षा पल: पावर टूल का कंपन"
   }
  ],
  "links": {
