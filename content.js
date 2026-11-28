@@ -42,6 +42,11 @@ window.SITE={
      "More TBT sheets will be added here."
     ],
     [
+     "/documents",
+     "Documents",
+     "Forms you can open or download."
+    ],
+    [
      "/photos",
      "Company photos",
      "Photos from our safety events."
@@ -139,6 +144,11 @@ window.SITE={
      "ستُضاف هنا أوراق TBT أخرى."
     ],
     [
+     "/documents",
+     "مستندات",
+     "نماذج يمكنك فتحها أو تحميلها."
+    ],
+    [
      "/photos",
      "صور الشركة",
      "تُحفظ صور الشركة في نظام منفصل. سيُضاف هنا رابط فتحه."
@@ -233,6 +243,11 @@ window.SITE={
      "/tbt",
      "टूलबॉक्स टॉक (TBT)",
      "और TBT शीट यहाँ जोड़ी जाएँगी।"
+    ],
+    [
+     "/documents",
+     "दस्तावेज़",
+     "फ़ॉर्म जिन्हें आप खोल या डाउनलोड कर सकते हैं।"
     ],
     [
      "/photos",
