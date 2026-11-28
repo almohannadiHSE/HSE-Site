@@ -170,3 +170,7 @@ body.is-home .foot { margin-top:auto; }
   .menu a.cur { border-color:var(--navy); background:#e8f0fb; }
   html[dir=ltr] .menu a[href="#/contact"] { grid-column:2; }
 }
+
+.dmeta { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 8px; font-size:13px; color:var(--ink2); }
+.dst { font-weight:700; padding:1px 8px; border-radius:10px; } .dst.app { background:#e3f4e8; color:#1b6b34; } .dst.sup { background:#fdecea; color:#a32a1f; }
+[hidden] { display:none !important; }

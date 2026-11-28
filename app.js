@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=57)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=58)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -39,7 +39,7 @@
   function section(t, s) {
     var url = S.links[s[0]];
     var btn = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s[0] === '/observations' ? t.formBtn : s[0] === '/policies' ? t.openFolder : t.openLink) + '</a>' : '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.linkSoon) + '</div>';
-    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + docCard(t, 'STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt-talk.pdf') + docCard(t, 'Tool Box Talk sheet (RF002)', 'tool-box-talk.pdf') + plantBlock(t) + '</section>';
+    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docSearchBox() + '<div id="doc-groups">' + formsBlock(t) + plantBlock(t) + '</div><p class="srch-none" id="doc-none" hidden>' + esc(SL[lang].none) + '</p></section>';
     if (s[0] === '/policies') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + letterCards(t) + '</section>';
     if (s[0] === '/tdp') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>TDP</h2>' + docCard(t, 'NEW-TDP-G39-FT-2630655', 'tdp-g39-2630655.pdf') + docCard(t, 'NEW-TDP-G38-FT-2630652', 'tdp-g38-2630652.pdf') + docCard(t, 'NEW-TDP-G39-FT-2630653', 'tdp-g39-2630653.pdf') + docCard(t, 'NEW-TDP-G63-FT-2634363', 'tdp-g63-2634363.pdf') + '</section>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
@@ -49,7 +49,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=57" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=57">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=58" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=58">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -79,18 +79,35 @@
     { h: { en: 'Generators', ar: 'المولدات', hi: 'जनरेटर' }, pre: GENPRE, files: [['fitness-gen-c5.pdf', 'HIM 29786-26-C5'], ['fitness-gen-c6.pdf', 'HIM 29786-26-C6'], ['fitness-gen-c7.pdf', 'HIM 29786-26-C7'], ['fitness-gen-c8.pdf', 'HIM 29786-26-C8'], ['fitness-gen-c12.pdf', 'HIM 29786-26-C12'], ['fitness-gen-c13.pdf', 'HIM 29786-26-C13']] },
     { h: { en: 'Equipment', ar: 'المعدات', hi: 'उपकरण' }, files: [['equipment-certificates.pdf', { en: 'Equipment certificates', ar: 'شهادات المعدات', hi: 'उपकरण प्रमाणपत्र' }]] }
   ];
+  var PLANT_KW = { Compactors: 'Husqvarna LFV100 hand plate compactor', Generators: 'Honda EZ 6500CXS gasoline petrol generator', Equipment: 'mini excavator istimara insurance' };
   function plantBlock(t) {
-    var p = PLANT[lang] || PLANT.en;
-    return '<h3 class="subh">' + esc(p[0]) + '</h3>' + PLANT_FILES.map(function (g) {
-      return '<h4 class="subh2">' + esc(g.h[lang] || g.h.en) + '</h4>' + g.files.map(function (f) {
+    var p = PLANT[lang] || PLANT.en, top = ['en', 'ar', 'hi'].map(function (l) { return PLANT[l][0]; }).join(' ');
+    return '<div class="dgrp dgrp-top"><h3 class="subh">' + esc(p[0]) + '</h3>' + PLANT_FILES.map(function (g) {
+      var gh = ['en', 'ar', 'hi'].map(function (l) { return g.h[l]; }).join(' ');
+      return '<div class="dgrp"><h4 class="subh2">' + esc(g.h[lang] || g.h.en) + '</h4>' + g.files.map(function (f) {
         var ti = g.pre ? (g.pre[lang] || g.pre.en) + f[1] : (f[1][lang] || f[1].en);
-        return docCard(t, ti, f[0]);
-      }).join('');
-    }).join('');
+        var all = ['en', 'ar', 'hi'].map(function (l) { return g.pre ? g.pre[l] + f[1] : f[1][l]; }).join(' ');
+        return docCard(t, ti, f[0], top + ' ' + gh + ' ' + all + ' ' + (g.pre ? f[1] : '') + ' ' + (PLANT_KW[g.h.en] || ''));
+      }).join('') + '</div>';
+    }).join('') + '</div>';
   }
   function tdpBlock(t) { return '<h3 class="subh">TDP</h3>' + ['NEW-TDP-G39-FT-2630655:tdp-g39-2630655', 'NEW-TDP-G38-FT-2630652:tdp-g38-2630652', 'NEW-TDP-G39-FT-2630653:tdp-g39-2630653', 'NEW-TDP-G63-FT-2634363:tdp-g63-2634363'].map(function (x) { var p = x.split(':'); return docCard(t, p[0], p[1] + '.pdf'); }).join(''); }
-  function docCard(t, title, file) {
-    return '<div class="ro-doc"><h3>' + esc(title) + '</h3><a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a></div>';
+  var DOC_META = {}; /* file name -> { updated: 'DD-MM-YYYY', rev: '01', status: 'approved' | 'superseded' }. Shown only when filled. */
+  var DOCL = { en: { upd: 'Last updated', rev: 'Revision', approved: 'Approved', superseded: 'Superseded', forms: 'Forms', sph: 'Search documents (title, number, type...)', sl: 'Search documents' }, ar: { upd: '\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b', rev: '\u0631\u0642\u0645 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629', approved: '\u0645\u0639\u062a\u0645\u062f', superseded: '\u0645\u0644\u063a\u0649 \u0628\u0646\u0633\u062e\u0629 \u0623\u062d\u062f\u062b', forms: '\u0646\u0645\u0627\u0630\u062c', sph: '\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a (\u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060c \u0627\u0644\u0631\u0642\u0645\u060c \u0627\u0644\u0646\u0648\u0639...)', sl: '\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a' }, hi: { upd: '\u0905\u0902\u0924\u093f\u092e \u0905\u092a\u0921\u0947\u091f', rev: '\u0938\u0902\u0936\u094b\u0927\u0928 \u0938\u0902\u0916\u094d\u092f\u093e', approved: '\u0905\u0928\u0941\u092e\u094b\u0926\u093f\u0924', superseded: '\u092a\u0941\u0930\u093e\u0928\u093e (\u092c\u0926\u0932\u093e \u0917\u092f\u093e)', forms: '\u092b\u093c\u0949\u0930\u094d\u092e', sph: '\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c \u0916\u094b\u091c\u0947\u0902 (\u0936\u0940\u0930\u094d\u0937\u0915, \u0928\u0902\u092c\u0930, \u092a\u094d\u0930\u0915\u093e\u0930...)', sl: '\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c \u0916\u094b\u091c\u0947\u0902' } };
+  function docMeta(file) {
+    var m = DOC_META[file]; if (!m) return ''; var L = DOCL[lang] || DOCL.en, h = '';
+    if (m.status) h += '<span class="dst ' + (m.status === 'superseded' ? 'sup' : 'app') + '">' + esc(L[m.status] || m.status) + '</span>';
+    if (m.rev) h += '<span>' + esc(L.rev) + ': ' + esc(m.rev) + '</span>';
+    if (m.updated) h += '<span>' + esc(L.upd) + ': ' + esc(m.updated) + '</span>';
+    return h ? '<p class="dmeta">' + h + '</p>' : '';
+  }
+  function docCard(t, title, file, hay) {
+    return '<div class="ro-doc" data-hay="' + esc(norm([title, file, hay || ''].join(' '))) + '"><h3>' + esc(title) + '</h3>' + docMeta(file) + '<a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a></div>';
+  }
+  function docSearchBox() { var L = DOCL[lang] || DOCL.en; return '<label class="zsrch"><span>' + esc(L.sl) + '</span><input type="search" id="doc-q" autocomplete="off" placeholder="' + esc(L.sph) + '"></label>'; }
+  function formsBlock(t) {
+    var L = DOCL[lang] || DOCL.en, kw = 'forms form pdf ' + L.forms + ' ' + DOCL.ar.forms + ' ' + DOCL.hi.forms;
+    return '<div class="dgrp"><h3 class="subh">' + esc(L.forms) + '</h3>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf', kw + ' permit to work PTW') + docCard(t, 'STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt-talk.pdf', kw + ' starrt task analysis risk reduction') + docCard(t, 'Tool Box Talk sheet (RF002)', 'tbt-sheet.pdf'.replace('tbt-sheet.pdf', 'tool-box-talk.pdf'), kw + ' toolbox talk attendance TBT') + '</div>';
   }
   function tbt(t, s) {
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.tbtIntro) + '</p>' +
@@ -186,6 +203,12 @@
     else body = home(t);
     document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/contact' || sec))); app.innerHTML = body; startShow();
     var ft = document.getElementById('foot'); ft.textContent = t.closing; var la = document.createElement('a'); la.href = S.linkedinUrl; la.target = '_blank'; la.rel = 'noopener'; la.setAttribute('aria-label', t.linkedin); la.title = t.linkedin; la.innerHTML = '<span class="fu">' + esc({ en: 'Follow us', ar: '\u062a\u0627\u0628\u0639\u0646\u0627', hi: '\u0939\u092e\u0947\u0902 \u092b\u093c\u0949\u0932\u094b \u0915\u0930\u0947\u0902' }[lang] || 'Follow us') + '</span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM11 9.6h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-3.9c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.2V18H11z"/></svg>'; la.className = 'foot-li'; ft.appendChild(la);
+    var dq = document.getElementById('doc-q'); if (dq) dq.addEventListener('input', function () {
+      var q = norm(dq.value).split(/\s+/).filter(Boolean), any = false;
+      app.querySelectorAll('#doc-groups .ro-doc').forEach(function (c) { var ok = q.every(function (w) { return c.dataset.hay.indexOf(w) > -1; }); c.hidden = !ok; if (ok) any = true; });
+      app.querySelectorAll('#doc-groups .dgrp').forEach(function (g) { g.hidden = !g.querySelector('.ro-doc:not([hidden])'); });
+      document.getElementById('doc-none').hidden = any;
+    });
     var rz = document.getElementById('ro-zone'); if (rz) rz.addEventListener('input', function () { document.getElementById('ro-list').innerHTML = roCards(t, rz.value); });
     app.querySelectorAll('img[data-zoom]').forEach(function (im) { im.addEventListener('click', function () {
       var lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<img src="' + im.dataset.zoom + '" alt="' + esc(im.alt) + '"><button type="button">' + esc(t.close) + '</button>';
