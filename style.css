@@ -143,3 +143,5 @@ body.is-home .foot { flex:none; width:100%; box-sizing:border-box; padding:8px 1
 
 .foot-li { display:inline-flex; vertical-align:middle; margin-inline-start:10px; line-height:0; } .foot-li svg { display:block; }
 .foot { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 0; }
+
+.foot-li { align-items:center; gap:6px; color:#1a3a6b; font-weight:600; font-size:13px; line-height:1; text-decoration:none; } .foot-li .fu { line-height:1.2; }
