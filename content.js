@@ -3,7 +3,7 @@ window.SITE={
   "en": {
    "title": "HSE Department",
    "heroTag": "Safe work. Safe people. Every job, every day.",
-   "fact": "RF002 – Operation and Maintenance of Qatar North",
+   "fact": "RF002 - MRTC AKTOR JV",
    "intro": "Health, safety and environment resources for the Al Mohannadi team. Everything here is open to everyone.",
    "logoAlt2": "Al Mohannadi for Roads, Trading & Contracting (MRTC) logo",
    "logoAlt": "MRTC Aktor JV and Ashghal logos",
@@ -112,7 +112,7 @@ window.SITE={
   "ar": {
    "title": "قسم السلامة والصحة والبيئة",
    "heroTag": "عمل آمن. أشخاص آمنون. في كل مهمة وكل يوم.",
-   "fact": "RF002 – تشغيل وصيانة قطر الشمال (Operation and Maintenance of Qatar North)",
+   "fact": "RF002 - MRTC AKTOR JV",
    "intro": "موارد الصحة والسلامة والبيئة لفريق المهندي. كل المحتوى هنا مفتوح للجميع.",
    "logoAlt2": "شعار المهندي للطرق والتجارة والمقاولات MRTC",
    "logoAlt": "شعارا MRTC أكتور JV وأشغال",
