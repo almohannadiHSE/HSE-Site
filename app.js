@@ -8,12 +8,12 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=14)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=15)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   function home(t) {
     return '<section class="blk"><div class="tiles">' + t.sections.map(function (s) { return '<a class="btn" href="#' + s[0] + '">' + esc(s[1]) + '</a>'; }).join('') +
-      '<a class="btn" href="#/report">' + esc(t.navReportShort) + '</a><a class="btn" href="#/contact">' + esc(t.navContact) + '</a></div></section>';
+      '<a class="btn" href="#/report">' + esc(t.navReportShort) + '</a><a class="btn" href="#/contact">' + esc(t.navContact) + '</a><a class="btn alt" href="' + esc(S.linkedinUrl) + '" target="_blank" rel="noopener">' + esc(t.linkedin) + '</a></div></section>';
   }
   function report(t) {
     return '<section class="blk"><p class="label">' + esc(t.reportLabel) + '</p><h2>' + esc(t.reportHeading) + '</h2>' +
@@ -21,7 +21,7 @@
       '<p>' + esc(t.reportBody) + '</p><a class="btn" href="' + esc(S.reportUrl) + '" target="_blank" rel="noopener">' + esc(t.reportBtn) + '</a></section>';
   }
   function contact(t) {
-    return '<section class="blk"><p class="label">' + esc(t.contactLabel) + '</p><h2>' + esc(t.contactHeading) + '</h2><p>' + esc(t.contactBody) + '</p><div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.contactPh) + '<br>' + esc(t.contactPh2) + '</div></section>';
+    return '<section class="blk"><p class="label">' + esc(t.contactLabel) + '</p><h2>' + esc(t.contactHeading) + '</h2><p>' + esc(t.contactBody) + '</p><div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.contactPh) + '<br>' + esc(t.contactPh2) + '</div><p><a class="btn" href="' + esc(S.linkedinUrl) + '" target="_blank" rel="noopener">' + esc(t.linkedin) + '</a></p></section>';
   }
   function section(t, s) {
     var url = S.links[s[0]];

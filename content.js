@@ -89,7 +89,8 @@ window.SITE={
    "close": "Close",
    "roView": "Open the RO permit (PDF)",
    "roDl": "Download the PDF",
-   "roCap": "RO permit, page 1 of 9. Tap to open the full PDF."
+   "roCap": "RO permit, page 1 of 9. Tap to open the full PDF.",
+   "linkedin": "Follow the project on LinkedIn"
   },
   "ar": {
    "title": "قسم السلامة والصحة والبيئة",
@@ -179,7 +180,8 @@ window.SITE={
    "close": "إغلاق",
    "roView": "افتح تصريح RO (PDF)",
    "roDl": "تحميل ملف PDF",
-   "roCap": "تصريح RO، الصفحة 1 من 9. اضغط لفتح الملف كاملًا."
+   "roCap": "تصريح RO، الصفحة 1 من 9. اضغط لفتح الملف كاملًا.",
+   "linkedin": "تابع المشروع على لينكدإن"
   },
   "hi": {
    "title": "HSE विभाग",
@@ -270,7 +272,8 @@ window.SITE={
    "close": "बंद करें",
    "roView": "RO परमिट खोलें (PDF)",
    "roDl": "PDF डाउनलोड करें",
-   "roCap": "RO परमिट, पेज 1/9। पूरी PDF खोलने के लिए टैप करें।"
+   "roCap": "RO परमिट, पेज 1/9। पूरी PDF खोलने के लिए टैप करें।",
+   "linkedin": "LinkedIn पर प्रोजेक्ट को फ़ॉलो करें"
   }
  },
  "tbt": [
@@ -303,5 +306,6 @@ window.SITE={
   "/photos": null,
   "/ro": null
  },
- "reportUrl": "https://q.me-qr.com/amh3yfhh"
+ "reportUrl": "https://q.me-qr.com/amh3yfhh",
+ "linkedinUrl": "https://www.linkedin.com/company/majv/"
 };

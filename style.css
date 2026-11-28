@@ -73,3 +73,5 @@ ul { padding-inline-start:22px; }
 @media (max-width:520px) { .brand { font-size:14px; white-space:nowrap; } .lang button { padding-inline:9px; } }
 
 .btn.alt { background:#fff; color:var(--navy); border:2px solid var(--navy); margin-inline-start:8px; margin-top:8px; } .ro-prev { width:100%; max-width:520px; height:auto; border:1px solid var(--line); border-radius:6px; display:block; }
+
+.tiles .btn.alt { margin:0; }
