@@ -19,7 +19,7 @@ window.SITE={
     [
      "/policies",
      "Company files and policies",
-     "Company policies and procedures are kept in a shared Google Drive folder, not on this site."
+     "Official letters and approved plans."
     ],
     [
      "/observations",
@@ -126,7 +126,7 @@ window.SITE={
     [
      "/policies",
      "ملفات وسياسات الشركة",
-     "تُحفظ السياسات والإجراءات في مجلد Google Drive مشترك وليس على هذا الموقع."
+     "كتب رسمية وخطط معتمدة."
     ],
     [
      "/observations",
@@ -232,7 +232,7 @@ window.SITE={
     [
      "/policies",
      "कंपनी की फ़ाइलें और नीतियाँ",
-     "कंपनी की नीतियाँ और प्रक्रियाएँ एक साझा Google Drive फ़ोल्डर में रखी हैं, इस साइट पर नहीं।"
+     "आधिकारिक पत्र और स्वीकृत योजनाएँ।"
     ],
     [
      "/observations",
@@ -345,7 +345,7 @@ window.SITE={
   }
  ],
  "links": {
-  "/policies": "https://drive.google.com/drive/folders/15tib_GyaQcG7_n_wrtUxIUYsgCqggBzw",
+  "/policies": null,
   "/observations": "https://docs.google.com/forms/d/e/1FAIpQLSerqlf236kZ5wlkB7bqkwUQ-lmP1TjngB4XyI3kZXBCyYXhYQ/viewform",
   "/permits": null,
   "/photos": null,
