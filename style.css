@@ -81,3 +81,5 @@ ul { padding-inline-start:22px; }
 .bar-in { min-height:48px; }
 @media (min-width:760px) { .top-logo .logos img { height:60px !important; } }
 .gal { justify-items:center; } .gal img { width:auto !important; max-width:100%; max-height:78vh; height:auto; object-fit:contain; background:#f3f4f6; }
+.top-logo .logos img { height:58px !important; max-width:46%; }
+@media (min-width:760px) { .top-logo .logos img { height:72px !important; } }
