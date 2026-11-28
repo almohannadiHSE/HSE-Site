@@ -8,8 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<div class="logos"><img src="assets/jv.jpg?v=6" alt="MRTC Aktor JV"><img src="assets/ashghal.jpg?v=6" alt="Ashghal"></div>' +
-      '<div class="head"><h1>' + esc(t.title) + '</h1><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
+    return '<div class="head"><h1>' + esc(t.title) + '</h1><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   function about(t) {
     return '<section class="blk"><p class="label">' + esc(t.aboutLabel) + '</p><h2>' + esc(t.aboutHeading) + '</h2>' +
