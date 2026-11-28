@@ -8,8 +8,8 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<div class="head"><h1>' + esc(t.title) + '</h1><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>' +
-      '<div class="logos"><img class="l1" src="assets/mrtc.png" alt="' + esc(t.logoAlt2) + '"><img class="l2" src="assets/logo.png" alt="' + esc(t.logoAlt) + '"></div>';
+    return '<div class="logos"><img class="l2" src="assets/logo.png" alt="' + esc(t.logoAlt) + '"><img class="l1" src="assets/mrtc.png" alt="' + esc(t.logoAlt2) + '"></div>' +
+      '<div class="head"><h1>' + esc(t.title) + '</h1><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   function about(t) {
     return '<section class="blk"><p class="label">' + esc(t.aboutLabel) + '</p><h2>' + esc(t.aboutHeading) + '</h2>' +

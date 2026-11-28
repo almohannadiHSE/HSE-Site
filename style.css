@@ -21,7 +21,8 @@ body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "N
 .head .fact { color:var(--ink2); margin:0 0 12px; }
 .logos { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:16px 0; }
 .logos img { max-width:100%; height:auto; }
-.logos .l1 { width:240px; } .logos .l2 { width:300px; }
+.logos { flex-direction:column; align-items:flex-start; gap:14px; }
+.logos .l2 { width:100%; max-width:640px; } .logos .l1 { width:100%; max-width:200px; }
 section.blk { margin:28px 0; }
 .label { color:var(--ink2); font-size:14px; margin:0; }
 h2 { font-size:24px; margin:2px 0 12px; color:var(--navy); }
@@ -48,4 +49,4 @@ ul { padding-inline-start:22px; }
   .page { padding-top:130px; }
   .brand { flex:0 0 auto; margin-inline-end:auto; }
 }
-@media (max-width:520px) { .brand span { display:none; } .brand img { height:40px; } }
+
