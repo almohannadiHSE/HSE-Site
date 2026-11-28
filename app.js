@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=25)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=26)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   function home(t) {
@@ -26,6 +26,7 @@
   function section(t, s) {
     var url = S.links[s[0]];
     var btn = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s[0] === '/observations' ? t.formBtn : s[0] === '/policies' ? t.openFolder : t.openLink) + '</a>' : '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.linkSoon) + '</div>';
+    if (s[0] === '/permits') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + '<div class="note" style="margin-top:18px"><b>' + esc(t.placeholder) + '</b>' + esc(s[2]) + '</div></section>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
     if (s[0] === '/ro') {
       var docs = [['853657', '31', '22-Nov-2026', '30-Nov-2026'], ['847651', '38, 39', '21-Oct-2026', '14-Dec-2026'], ['852274', '60, 61, 63, 65, 66', '15-Nov-2026', '14-Jan-2027']];
@@ -37,12 +38,15 @@
       }).join('') + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=25" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=25">'; }).join('') + '</div></section>';
+      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=26" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=26">'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
+  }
+  function docCard(t, title, file) {
+    return '<div class="ro-doc"><h3>' + esc(title) + '</h3><a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a></div>';
   }
   function tbt(t, s) {
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.tbtIntro) + '</p>' +
-      S.tbt.map(function (x) { var ti = x[lang] || x.en; return '<div class="tbt"><p class="label">' + esc(t.tbtSheet) + ' ' + x.id + '</p><h3 style="text-transform:none;font-size:18px;color:var(--navy)">' + esc(ti) + '</h3><img src="' + x.src + '" alt="' + esc(ti) + '" data-zoom="' + x.src + '"><p class="cap">' + esc(t.tbtTap) + ' <a class="dl" href="' + x.src + '" download>' + esc(t.dl) + '</a></p></div>'; }).join('') +
+      S.tbt.map(function (x) { var ti = x[lang] || x.en; return '<div class="tbt"><p class="label">' + esc(t.tbtSheet) + ' ' + x.id + '</p><h3 style="text-transform:none;font-size:18px;color:var(--navy)">' + esc(ti) + '</h3><img src="' + x.src + '" alt="' + esc(ti) + '" data-zoom="' + x.src + '"><p class="cap">' + esc(t.tbtTap) + ' <a class="dl" href="' + x.src + '" download>' + esc(t.dl) + '</a></p></div>'; }).join('') + docCard(t, 'STARRT Talk (Safety Task Analysis Risk Reduction Talk)', 'starrt-talk.pdf') + docCard(t, 'Tool Box Talk sheet (RF002)', 'tool-box-talk.pdf') +
       '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(s[2]) + '</div></section>';
   }
   function render() {
