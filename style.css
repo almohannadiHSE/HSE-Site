@@ -147,3 +147,4 @@ body.is-home .foot { flex:none; width:100%; box-sizing:border-box; padding:8px 1
 .foot-li { align-items:center; gap:6px; color:#1a3a6b; font-weight:600; font-size:13px; line-height:1; text-decoration:none; } .foot-li .fu { line-height:1.2; }
 
 .subh { margin:30px 0 12px; font-size:20px; color:var(--navy); }
+.subh2{font-size:15px;color:var(--navy);margin:18px 0 8px;padding-left:8px;border-left:3px solid var(--navy)}[dir=rtl] .subh2{padding-left:0;padding-right:8px;border-left:0;border-right:3px solid var(--navy)}

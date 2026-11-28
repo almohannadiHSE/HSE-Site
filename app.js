@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=51)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=52)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -49,7 +49,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=51" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=51">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=52" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=52">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -75,9 +75,19 @@
   var PLANT = { en: ['Plant and equipment certificates', 'Files will be added here soon.'], ar: ['\u0634\u0647\u0627\u062f\u0627\u062a \u0627\u0644\u0645\u0639\u062f\u0627\u062a \u0648\u0627\u0644\u0622\u0644\u064a\u0627\u062a', '\u0633\u062a\u064f\u0636\u0627\u0641 \u0627\u0644\u0645\u0644\u0641\u0627\u062a \u0647\u0646\u0627 \u0642\u0631\u064a\u0628\u064b\u0627.'], hi: ['\u092a\u094d\u0932\u093e\u0902\u091f \u0914\u0930 \u0909\u092a\u0915\u0930\u0923 \u092a\u094d\u0930\u092e\u093e\u0923\u092a\u0924\u094d\u0930', '\u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091c\u0932\u094d\u0926 \u0939\u0940 \u092f\u0939\u093e\u0901 \u091c\u094b\u0921\u093c\u0940 \u091c\u093e\u090f\u0901\u0917\u0940\u0964'] };
   var GENPRE = { en: 'Fitness report: Gasoline generator, certificate ', ar: '\u062a\u0642\u0631\u064a\u0631 \u0644\u064a\u0627\u0642\u0629: \u0645\u0648\u0644\u062f \u0628\u0646\u0632\u064a\u0646\u060c \u0634\u0647\u0627\u062f\u0629 \u0631\u0642\u0645 ', hi: '\u092b\u093f\u091f\u0928\u0947\u0938 \u0930\u093f\u092a\u094b\u0930\u094d\u091f: \u092a\u0947\u091f\u094d\u0930\u094b\u0932 \u091c\u0928\u0930\u0947\u091f\u0930, \u092a\u094d\u0930\u092e\u093e\u0923\u092a\u0924\u094d\u0930 ' };
   var PLANT_FILES = [
-    ['equipment-certificates.pdf', { en: 'Equipment certificates', ar: '\u0634\u0647\u0627\u062f\u0627\u062a \u0627\u0644\u0645\u0639\u062f\u0627\u062a', hi: '\u0909\u092a\u0915\u0930\u0923 \u092a\u094d\u0930\u092e\u093e\u0923\u092a\u0924\u094d\u0930' }]
-  ].concat(['C5', 'C6', 'C7', 'C8', 'C12', 'C13'].map(function (c) { var n = 'HIM 29786-26-' + c, o = {}; ['en', 'ar', 'hi'].forEach(function (l) { o[l] = GENPRE[l] + n; }); return ['fitness-gen-' + c.toLowerCase() + '.pdf', o]; }));
-  function plantBlock(t) { var p = PLANT[lang] || PLANT.en; return '<h3 class="subh">' + esc(p[0]) + '</h3>' + (PLANT_FILES.length ? PLANT_FILES.map(function (f) { return docCard(t, f[1][lang] || f[1].en, f[0]); }).join('') : '<div class="note">' + esc(p[1]) + '</div>'); }
+    { h: { en: 'Compactors', ar: 'المدكّات', hi: 'कॉम्पैक्टर' }, pre: { en: 'Fitness report: Hand plate compactor, certificate ', ar: 'تقرير لياقة: مدكّ لوحي يدوي، شهادة رقم ', hi: 'फिटनेस रिपोर्ट: हैंड प्लेट कॉम्पैक्टर, प्रमाणपत्र ' }, files: [['fitness-compactor-c4.pdf', 'HIM 29786-26-C4']] },
+    { h: { en: 'Generators', ar: 'المولدات', hi: 'जनरेटर' }, pre: GENPRE, files: [['fitness-gen-c5.pdf', 'HIM 29786-26-C5'], ['fitness-gen-c6.pdf', 'HIM 29786-26-C6'], ['fitness-gen-c7.pdf', 'HIM 29786-26-C7'], ['fitness-gen-c8.pdf', 'HIM 29786-26-C8'], ['fitness-gen-c12.pdf', 'HIM 29786-26-C12'], ['fitness-gen-c13.pdf', 'HIM 29786-26-C13']] },
+    { h: { en: 'Equipment', ar: 'المعدات', hi: 'उपकरण' }, files: [['equipment-certificates.pdf', { en: 'Equipment certificates', ar: 'شهادات المعدات', hi: 'उपकरण प्रमाणपत्र' }]] }
+  ];
+  function plantBlock(t) {
+    var p = PLANT[lang] || PLANT.en;
+    return '<h3 class="subh">' + esc(p[0]) + '</h3>' + PLANT_FILES.map(function (g) {
+      return '<h4 class="subh2">' + esc(g.h[lang] || g.h.en) + '</h4>' + g.files.map(function (f) {
+        var ti = g.pre ? (g.pre[lang] || g.pre.en) + f[1] : (f[1][lang] || f[1].en);
+        return docCard(t, ti, f[0]);
+      }).join('');
+    }).join('');
+  }
   function docCard(t, title, file) {
     return '<div class="ro-doc"><h3>' + esc(title) + '</h3><a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a></div>';
   }
