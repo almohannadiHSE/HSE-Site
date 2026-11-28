@@ -188,3 +188,12 @@ body.is-home .foot { margin-top:auto; }
   .menu a:hover { background:#e8f0fb; box-shadow:0 2px 8px rgba(26,58,107,.15); }
   .menu a.cur { border-color:var(--navy); background:#e8f0fb; }
 }
+/* v61 home: no forced full-height layout; footer follows content */
+body.is-home { display:block; height:auto; min-height:0; overflow:visible; }
+body.is-home .page, body.is-home .show { flex:none; display:block; min-height:0; }
+body.is-home .show-box { height:auto; aspect-ratio:4/3; max-height:46dvh; min-height:200px; }
+body.is-home .show-cap { min-height:0; margin:2px 12px 0; }
+body.is-home .show-cap:empty { display:none; }
+body.is-home .show-dots { padding:8px 0 8px; }
+body.is-home .foot { margin-top:0; }
+@media (min-width:760px) { body.is-home .show-box { aspect-ratio:16/9; max-height:60dvh; } }
