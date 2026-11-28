@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=29)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=30)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   function home(t) {
@@ -34,13 +34,14 @@
         '<div id="ro-list">' + roCards(t, '') + '</div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=29" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=29">'; }).join('') + '</div></section>';
+      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<img src="assets/photo-' + n + '.jpg?v=30" alt="' + esc(t.photoAlt) + ' ' + n + '" loading="lazy" data-zoom="assets/photo-' + n + '.jpg?v=30">'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['853657', [31], '30-Nov-2026'], ['847651', [38, 39], '14-Dec-2026'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
   function roCards(t, q) {
     var z = (String(q).match(/\d+/g) || []).map(Number);
-    var list = ROD.filter(function (d) { return !z.length || z.every(function (n) { return d[1].indexOf(n) > -1; }); });
+    if (!z.length) return '<p class="srch-none">' + esc(SL[lang].zhint) + '</p>';
+    var list = ROD.filter(function (d) { return z.every(function (n) { return d[1].indexOf(n) > -1; }); });
     if (!list.length) return '<p class="srch-none">' + esc(SL[lang].znone) + '</p>';
     return list.map(function (d) {
       var f = 'assets/ro-permit-' + d[0] + '.pdf';
@@ -59,9 +60,9 @@
   }
 
   var SL = {
-    en: { search: 'Search', ph: 'Search the site (RO number, zone, form, topic...)', none: 'No results. Try another word.', go: 'Open', close: 'Close search', zlabel: 'Find the RO by zone number', zph: 'Zone number, e.g. 65', znone: 'No RO covers this zone.' },
-    ar: { search: 'بحث', ph: 'ابحث في الموقع (رقم RO، المنطقة، نموذج، موضوع...)', none: 'لا توجد نتائج. جرّب كلمة أخرى.', go: 'فتح', close: 'إغلاق البحث', zlabel: 'ابحث عن RO برقم المنطقة', zph: 'رقم المنطقة، مثال 65', znone: 'لا يوجد RO يغطي هذه المنطقة.' },
-    hi: { search: 'खोजें', ph: 'साइट में खोजें (RO नंबर, ज़ोन, फ़ॉर्म, विषय...)', none: 'कोई परिणाम नहीं। दूसरा शब्द आज़माएँ।', go: 'खोलें', close: 'खोज बंद करें', zlabel: 'ज़ोन नंबर से RO खोजें', zph: 'ज़ोन नंबर, जैसे 65', znone: 'इस ज़ोन को कोई RO कवर नहीं करता।' }
+    en: { search: 'Search', ph: 'Search the site (RO number, zone, form, topic...)', none: 'No results. Try another word.', go: 'Open', close: 'Close search', zlabel: 'Find the RO by zone number', zph: 'Zone number, e.g. 65', znone: 'No RO covers this zone.', zhint: 'Type a zone number above to see the RO that covers it.' },
+    ar: { search: 'بحث', ph: 'ابحث في الموقع (رقم RO، المنطقة، نموذج، موضوع...)', none: 'لا توجد نتائج. جرّب كلمة أخرى.', go: 'فتح', close: 'إغلاق البحث', zlabel: 'ابحث عن RO برقم المنطقة', zph: 'رقم المنطقة، مثال 65', znone: 'لا يوجد RO يغطي هذه المنطقة.', zhint: 'اكتب رقم المنطقة أعلاه لعرض الـ RO الذي يغطيها.' },
+    hi: { search: 'खोजें', ph: 'साइट में खोजें (RO नंबर, ज़ोन, फ़ॉर्म, विषय...)', none: 'कोई परिणाम नहीं। दूसरा शब्द आज़माएँ।', go: 'खोलें', close: 'खोज बंद करें', zlabel: 'ज़ोन नंबर से RO खोजें', zph: 'ज़ोन नंबर, जैसे 65', znone: 'इस ज़ोन को कोई RO कवर नहीं करता।', zhint: 'ऊपर ज़ोन नंबर लिखें, उसे कवर करने वाला RO दिखेगा।' }
   };
   var SRO = [['853657', '31', '22-Nov-2026', '30-Nov-2026', 'Resurfacing repair works at Khafji Street'], ['847651', '38, 39', '21-Oct-2026', '14-Dec-2026', 'G-09 Local Roads Maintenance Works'], ['852274', '60, 61, 63, 65, 66', '15-Nov-2026', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
   function norm(x) { return String(x).toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647'); }
