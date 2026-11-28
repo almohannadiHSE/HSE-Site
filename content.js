@@ -34,7 +34,7 @@ window.SITE={
     [
      "/ro",
      "RO",
-     "Content will be added here."
+     "RO permit copy."
     ],
     [
      "/tbt",
@@ -86,7 +86,10 @@ window.SITE={
     "অনিরাপদ কিছু দেখছেন? জানান!"
    ],
    "dl": "Download image",
-   "close": "Close"
+   "close": "Close",
+   "roView": "Open the RO permit (PDF)",
+   "roDl": "Download the PDF",
+   "roCap": "RO permit, page 1 of 9. Tap to open the full PDF."
   },
   "ar": {
    "title": "قسم السلامة والصحة والبيئة",
@@ -122,7 +125,7 @@ window.SITE={
     [
      "/ro",
      "RO",
-     "سيُضاف المحتوى هنا."
+     "نسخة تصريح RO."
     ],
     [
      "/tbt",
@@ -173,7 +176,10 @@ window.SITE={
     "অনিরাপদ কিছু দেখছেন? জানান!"
    ],
    "dl": "تنزيل الصورة",
-   "close": "إغلاق"
+   "close": "إغلاق",
+   "roView": "افتح تصريح RO (PDF)",
+   "roDl": "تحميل ملف PDF",
+   "roCap": "تصريح RO، الصفحة 1 من 9. اضغط لفتح الملف كاملًا."
   },
   "hi": {
    "title": "HSE विभाग",
@@ -209,7 +215,7 @@ window.SITE={
     [
      "/ro",
      "RO",
-     "सामग्री यहाँ जोड़ी जाएगी।"
+     "RO परमिट की प्रति।"
     ],
     [
      "/tbt",
@@ -261,7 +267,10 @@ window.SITE={
     "অনিরাপদ কিছু দেখছেন? জানান!"
    ],
    "dl": "तस्वीर डाउनलोड करें",
-   "close": "बंद करें"
+   "close": "बंद करें",
+   "roView": "RO परमिट खोलें (PDF)",
+   "roDl": "PDF डाउनलोड करें",
+   "roCap": "RO परमिट, पेज 1/9। पूरी PDF खोलने के लिए टैप करें।"
   }
  },
  "tbt": [
