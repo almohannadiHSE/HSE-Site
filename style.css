@@ -17,7 +17,7 @@ body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "N
 .menu a.cur { color:var(--ink); font-weight:600; }
 .menu small { color:#98a0ad; }
 .page { max-width:1040px; margin:0 auto; padding:20px 16px 32px; }
-.head h1 { font-size:30px; line-height:1.2; margin:16px 0 6px; color:var(--navy); }
+
 .head .fact { color:var(--ink2); margin:0 0 12px; }
 .logos { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:16px 0; }
 .logos img { max-width:100%; height:auto; }
@@ -57,4 +57,10 @@ ul { padding-inline-start:22px; }
 
 .logos { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; gap:14px; margin:16px 0; } .logos img { height:clamp(96px,32vw,150px); width:auto; max-width:48%; object-fit:contain; }
 
-.logos-top { max-width:1040px; margin:0 auto; padding:8px 16px 0; } .logos-top .logos { margin:8px 0 12px; }
+
+
+.top-logo { text-align:center; padding:10px 16px 8px; background:#fff; } .top-logo img { height:64px; width:auto; display:inline-block; }
+.hero { background-size:cover; background-position:center; border-radius:8px; color:#fff; min-height:250px; display:flex; align-items:flex-end; margin:0 0 6px; }
+.hero-in { padding:20px 18px; } .hero h1 { color:#fff; font-size:34px; line-height:1.15; margin:0 0 8px; } .hero p { margin:0; font-size:18px; font-weight:600; }
+.logos { justify-content:center; } .logos img { height:clamp(60px,20vw,90px); }
+@media (min-width:760px) { .hero { min-height:380px; } .hero h1 { font-size:48px; } .hero p { font-size:22px; } .top-logo img { height:80px; } }

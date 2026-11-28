@@ -2,6 +2,7 @@ window.SITE={
  "T": {
   "en": {
    "title": "HSE Department",
+   "heroTag": "Safe work. Safe people. Every job, every day.",
    "fact": "Al Mohannadi for Roads, Trading & Contracting (المهندي للطرق والتجارة والمقاولات)",
    "intro": "Health, safety and environment resources for the Al Mohannadi team. Everything here is open to everyone.",
    "logoAlt2": "Al Mohannadi for Roads, Trading & Contracting (MRTC) logo",
@@ -110,6 +111,7 @@ window.SITE={
   },
   "ar": {
    "title": "قسم السلامة والصحة والبيئة",
+   "heroTag": "عمل آمن. أشخاص آمنون. في كل مهمة وكل يوم.",
    "fact": "المهندي للطرق والتجارة والمقاولات (Al Mohannadi for Roads, Trading & Contracting)",
    "intro": "موارد الصحة والسلامة والبيئة لفريق المهندي. كل المحتوى هنا مفتوح للجميع.",
    "logoAlt2": "شعار المهندي للطرق والتجارة والمقاولات MRTC",
