@@ -8,7 +8,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=71)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=72)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -49,7 +49,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=71" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=71">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=72" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=72">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -233,4 +233,25 @@
   document.getElementById('home-btn').addEventListener('click', function () { closeMenu(); srchEl.hidden = true; window.scrollTo(0, 0); });
   window.addEventListener('hashchange', function () { closeMenu(); render(); window.scrollTo(0, 0); });
   render();
+})();
+
+/* Intro video: swap the file assets/intro-video.mp4 to replace it */
+(function () {
+  var VT = { en: ['Intro video', 'Close'], ar: ['\u0641\u064a\u062f\u064a\u0648 \u062a\u0639\u0631\u064a\u0641\u064a', '\u0625\u063a\u0644\u0627\u0642'], hi: ['\u092a\u0930\u093f\u091a\u092f \u0935\u0940\u0921\u093f\u092f\u094b', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902'] };
+  var btn = document.getElementById('vid-btn'), box = null;
+  function L() { return VT[document.documentElement.lang] || VT.en; }
+  function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
+  function close() { if (!box) return; var v = box.querySelector('video'); v.pause(); box.remove(); box = null; btn.focus(); }
+  btn.addEventListener('click', function () {
+    if (box) return; var l = L();
+    box = document.createElement('div'); box.className = 'vid-modal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<div class="vid-in"><h2></h2><video controls playsinline preload="metadata" src="assets/intro-video.mp4"></video><button type="button"></button></div>';
+    document.body.appendChild(box); labels();
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    box.querySelector('button').addEventListener('click', close);
+    box.querySelector('video').play().catch(function () {});
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  labels();
 })();

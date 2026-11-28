@@ -234,3 +234,11 @@ body, body.is-home { padding-bottom:calc(66px + env(safe-area-inset-bottom)); }
 @media (max-width:620px) { body .foot, body.is-home .foot { flex-direction:column; gap:3px; padding-top:5px; } }
 @media (min-width:621px) { body, body.is-home { padding-bottom:calc(46px + env(safe-area-inset-bottom)); } body .foot, body.is-home .foot { font-size:15px; } body .foot-li, body.is-home .foot-li { font-size:15px; } }
 @media (max-width:620px) { body .foot, body.is-home .foot { white-space:normal; text-align:center; font-size:14px; } body .foot-li, body.is-home .foot-li { font-size:14px; } body, body.is-home { padding-bottom:calc(74px + env(safe-area-inset-bottom)); } }
+
+/* v72 intro video */
+.vid-modal { position:fixed; inset:0; z-index:120; background:rgba(0,0,0,.85); display:flex; align-items:center; justify-content:center; padding:12px; }
+.vid-in { display:flex; flex-direction:column; align-items:center; gap:10px; max-width:100%; max-height:100%; }
+.vid-in h2 { margin:0; color:#fff; font-size:17px; text-transform:none; }
+.vid-in video { max-width:100%; max-height:calc(100dvh - 130px); background:#000; border-radius:8px; }
+.vid-in button { min-height:44px; min-width:110px; border:0; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; background:#fff; color:#1a3a6b; }
+@media (max-width:520px) { .vid-btn { min-width:36px; } }
