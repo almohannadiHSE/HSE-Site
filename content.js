@@ -32,6 +32,11 @@ window.SITE={
      "Permit copies are kept in a separate system. The link to open it will be added here."
     ],
     [
+     "/ro",
+     "RO",
+     "Content will be added here."
+    ],
+    [
      "/tbt",
      "Toolbox talks (TBT)",
      "More TBT sheets will be added here."
@@ -113,6 +118,11 @@ window.SITE={
      "/permits",
      "نسخ التصاريح",
      "تُحفظ نسخ التصاريح في نظام منفصل. سيُضاف هنا رابط فتحه."
+    ],
+    [
+     "/ro",
+     "RO",
+     "سيُضاف المحتوى هنا."
     ],
     [
      "/tbt",
@@ -197,6 +207,11 @@ window.SITE={
      "परमिट की प्रतियाँ एक अलग सिस्टम में रखी हैं। उसे खोलने का लिंक यहाँ जोड़ा जाएगा।"
     ],
     [
+     "/ro",
+     "RO",
+     "सामग्री यहाँ जोड़ी जाएगी।"
+    ],
+    [
      "/tbt",
      "टूलबॉक्स टॉक (TBT)",
      "और TBT शीट यहाँ जोड़ी जाएँगी।"
@@ -276,7 +291,8 @@ window.SITE={
   "/policies": "https://drive.google.com/drive/folders/15tib_GyaQcG7_n_wrtUxIUYsgCqggBzw",
   "/observations": "https://docs.google.com/forms/d/e/1FAIpQLSerqlf236kZ5wlkB7bqkwUQ-lmP1TjngB4XyI3kZXBCyYXhYQ/viewform",
   "/permits": null,
-  "/photos": null
+  "/photos": null,
+  "/ro": null
  },
  "reportUrl": "https://q.me-qr.com/amh3yfhh"
 };

@@ -70,3 +70,4 @@ ul { padding-inline-start:22px; }
 
 .tiles { display:grid; grid-template-columns:1fr; gap:12px; margin-top:8px; } .tiles .btn { text-align:center; }
 @media (min-width:600px) { .tiles { grid-template-columns:1fr 1fr; } }
+@media (max-width:520px) { .brand { font-size:14px; white-space:nowrap; } .lang button { padding-inline:9px; } }
