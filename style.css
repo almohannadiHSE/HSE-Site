@@ -197,12 +197,8 @@ body.is-home .show-cap:empty { display:none; }
 body.is-home .show-dots { padding:8px 0 8px; }
 body.is-home .foot { margin-top:0; }
 @media (min-width:760px) { body.is-home .show-box { aspect-ratio:16/9; max-height:60dvh; } }
-/* v62 home fills the viewport: header, title, slider (grows), dots, footer */
-body.is-home { display:flex; flex-direction:column; height:100vh; height:100dvh; min-height:0; overflow:hidden; }
-body.is-home .page { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; width:100%; padding:0; }
-body.is-home .show { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; width:100%; padding:0; }
-body.is-home .show-title { flex:none; }
-body.is-home .show-box { flex:1 1 auto; min-height:120px; height:auto; max-height:none; aspect-ratio:auto; }
-body.is-home .show-dots { flex:none; }
-body.is-home .foot { flex:none; margin-top:0; }
-@media (min-width:760px) { body.is-home .show-box { aspect-ratio:auto; max-height:none; } }
+/* v63 larger header logos */
+.top-logo .logos img, body.is-home .top-logo .logos img { height:68px !important; max-width:100%; object-fit:contain; }
+.top-logo .logos { gap:6px; }
+body.is-home .logo-mid b { font-size:22px; }
+@media (min-width:760px) { .top-logo .logos img, body.is-home .top-logo .logos img { height:96px !important; } .logo-mid b { font-size:34px; } body.is-home .logo-mid b { font-size:34px; } }
