@@ -343,8 +343,18 @@ window.SITE={
   "assets/photo-3.jpg",
   "assets/photo-5.jpg",
   "assets/photo-6.jpg",
-  "assets/photo-7.jpg"
+  "assets/photo-7.jpg",
+  "assets/photo-8.jpg",
+  "assets/photo-9.jpg",
+  "assets/photo-10.jpg",
+  "assets/photo-11.jpg",
+  "assets/photo-12.jpg",
+  "assets/photo-13.jpg",
+  "assets/photo-14.jpg",
+  "assets/photo-15.jpg",
+  "assets/photo-16.jpg"
  ],
+ "captions": {"assets/photo-11.jpg": "Traffic safety Awareness Session"},
  "reportUrl": "https://q.me-qr.com/amh3yfhh",
  "linkedinUrl": "https://www.linkedin.com/company/majv/"
 };

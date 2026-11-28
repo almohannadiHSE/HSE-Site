@@ -126,3 +126,6 @@ ul { padding-inline-start:22px; }
 @media (prefers-reduced-motion:reduce) { .show-box img { transition:none; } }
 
 .foot-li { color:#1a3a6b; font-size:13px; white-space:nowrap; }
+
+.show-cap { text-align:center; min-height:22px; margin:8px 12px 0; font-weight:600; color:#1a3a6b; }
+.gal figure { margin:0; text-align:center; } .gal figcaption { margin-top:6px; font-weight:600; color:#1a3a6b; }
