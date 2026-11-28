@@ -222,3 +222,8 @@ body.is-home .show-title, body.is-home .show-cap, body.is-home .show-dots, body.
 body.is-home .foot { margin-top:0; }
 @media (min-width:760px) { body.is-home .show-box { aspect-ratio:16/9; max-height:none; } }
 @media (min-width:760px) { body.is-home .show-box { aspect-ratio:auto; min-height:300px; } }
+/* v67 fixed slim footer on every page */
+body, body.is-home { padding-bottom:calc(36px + env(safe-area-inset-bottom)); box-sizing:border-box; }
+body .foot, body.is-home .foot { position:fixed; left:0; right:0; bottom:0; width:100%; max-width:none; margin:0; box-sizing:border-box; z-index:55; background:#fff; border-top:1px solid var(--line); display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:center; gap:10px; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); font-size:11px; line-height:1.2; white-space:nowrap; }
+body .foot-li, body.is-home .foot-li { margin:0; gap:5px; font-size:11px; flex:none; } body .foot-li svg, body.is-home .foot-li svg { width:18px; height:18px; }
+@media (min-width:760px) { body .foot, body.is-home .foot { font-size:13px; } body .foot-li, body.is-home .foot-li { font-size:13px; } }
