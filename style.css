@@ -96,3 +96,5 @@ ul { padding-inline-start:22px; }
 .ro-det dt { font-size:13px; color:#5b6472; } .ro-det dd { margin:2px 0 0; font-size:20px; font-weight:700; color:#1a3a6b; direction:ltr; text-align:start; }
 
 .ro-doc { margin-top:26px; } .ro-doc h3 { margin:0 0 10px; color:#1a3a6b; font-size:18px; }
+.ro-doc { border:1px solid var(--line); border-radius:10px; padding:14px; background:#f8fafc; } .ro-doc h3 { text-transform:none; }
+.ro-det div:first-child dd { font-size:17px; }
