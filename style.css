@@ -366,3 +366,13 @@ html.sp-on, html.sp-on body { overflow:hidden; }
 .sl { transition:opacity .6s ease; }
 @media (prefers-reduced-motion:reduce) { #app > *, .menu.open, .lbv, .lbv-stage img { animation:none !important; } }
 #splash h2 { color:#fff !important; } #splash p { color:#cfe3ff !important; }
+/* v91 section banners */
+.ban { position:relative; overflow:hidden; border-radius:14px; padding:20px 18px 22px; margin:0 0 16px; color:#fff;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1'/%3E%3Cpath d='M24 0V48M0 24H48' fill='none' stroke='%23ffffff' stroke-opacity='.035' stroke-width='1'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23ffffff' fill-opacity='.08'/%3E%3C/svg%3E"),
+    radial-gradient(120% 140% at 85% 0%,#2a5a96 0%,#1b3f6e 50%,#0f2748 100%); }
+.ban .label { color:#a9c8ef !important; letter-spacing:.06em; text-transform:uppercase; font-size:12.5px; }
+.ban h2 { color:#fff !important; margin:6px 0 0; padding-bottom:12px; position:relative; }
+.ban h2::after { content:""; position:absolute; bottom:0; inset-inline-start:0; width:56px; height:4px; border-radius:2px; background:linear-gradient(90deg,#ff9a3c,#ffc83d); }
+html.dark .ban { background-color:#0c1a30; }
+html.dark .ban .label { color:#8fb3e0 !important; }
