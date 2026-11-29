@@ -428,3 +428,6 @@ html.dark .emg-c.red { background:#3a1d20; border-color:#a33a40; } html.dark .em
 a.hc-tel:active { transform:scale(.98); }
 html.dark .hc-tel { background:#222c3d; border-color:#2f3a4d; color:#aab4c3; } html.dark .hc-tel b { color:#cfe0f5; }
 html.dark .hc-tel.red { background:#3a1d20; border-color:#a33a40; } html.dark .hc-tel.red b { color:#ff8a8f; }
+/* v104 reporting page */
+.rep-card p { margin:6px 0 12px; }
+.rep-card .btn { margin-bottom:8px; }
