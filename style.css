@@ -449,3 +449,8 @@ html.dark .sg-msg.ok { color:#6fd68f; } html.dark .sg-msg.err { color:#ff8a80; }
 .hvid video { width:min(100%,300px); aspect-ratio:9/16; background:#000; border-radius:12px; display:block; }
 .hvid-note, .vid-note { margin:8px 0 0; font-size:14px; color:var(--ink2); text-align:center; }
 .vid-note { color:#cfd8e6; margin:0; }
+
+/* v116 footer LinkedIn blink */
+@keyframes liBlink { 0%,100% { transform:scale(1); opacity:.62; filter:drop-shadow(0 0 0 rgba(10,102,194,0)); } 50% { transform:scale(1.18); opacity:1; filter:drop-shadow(0 0 6px rgba(10,102,194,.85)) brightness(1.15); } }
+.foot-li svg { animation:liBlink 1.4s ease-in-out infinite; transform-origin:center; }
+@media (prefers-reduced-motion:reduce) { .foot-li svg { animation:none; opacity:1; } }
