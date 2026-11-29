@@ -434,6 +434,30 @@ window.SITE={
    "bn": "Environmental Toolbox Talk: Wild Animals"
   },
   {
+   "id": 7,
+   "src": "assets/tbt-hazardous-substances.jpg",
+   "pdf": "assets/tbt-hazardous-substances.pdf",
+   "ref": "MAJV-ENV-TBT-023",
+   "rev": "01",
+   "date": "25-10-2026",
+   "en": "Environmental Toolbox Talk: Working with Hazardous Substances and Designated Storage",
+   "ar": "حديث بيئي (Toolbox Talk): العمل مع المواد الخطرة وأماكن التخزين المخصصة",
+   "hi": "पर्यावरण टूलबॉक्स टॉक: खतरनाक पदार्थों के साथ काम और निर्धारित भंडारण",
+   "bn": "Environmental Toolbox Talk: Working with Hazardous Substances and Designated Storage"
+  },
+  {
+   "id": 6,
+   "src": "assets/tbt-sustainable-road-maintenance.jpg",
+   "pdf": "assets/tbt-sustainable-road-maintenance.pdf",
+   "ref": "MAJV-ENV-TBT-20",
+   "rev": "00",
+   "date": "27-09-2026",
+   "en": "Environmental Toolbox Talk: Sustainable Road Maintenance Practices",
+   "ar": "حديث بيئي (Toolbox Talk): ممارسات صيانة الطرق المستدامة",
+   "hi": "पर्यावरण टूलबॉक्स टॉक: टिकाऊ सड़क रखरखाव के तरीके",
+   "bn": "Environmental Toolbox Talk: Sustainable Road Maintenance Practices"
+  },
+  {
    "id": 1,
    "src": "assets/tbt-comfortable.jpg",
    "en": "Safety moment: Don’t get too comfortable",
