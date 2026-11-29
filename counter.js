@@ -17,7 +17,7 @@
     return 'other';
   }
   function mode() { return ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) ? 'app' : 'browser'; }
-  function lang() { var l = 'en'; try { l = localStorage.getItem('hse-lang') || 'en'; } catch (e) {} return /^(en|ar|hi)$/.test(l) ? l : 'other'; }
+  function lang() { var l = 'en'; try { l = localStorage.getItem('hse-lang') || 'en'; } catch (e) {} return /^(en|ar|hi|bn)$/.test(l) ? l : 'other'; }
   function track() {
     try { if (localStorage.getItem('hse-owner')) return; } catch (e) {}
     load(function () {
@@ -40,9 +40,9 @@
     });
   }
   var T = {
-    en: { t: 'Site statistics', total: 'Total visits (once per session)', live: 'Online now', dev: 'Device', mode: 'Opened as', lang: 'Language', android: 'Android', ios: 'iPhone / iPad', desktop: 'Computer', other: 'Other', app: 'Installed app', browser: 'Browser', en: 'English', ar: 'Arabic', hi: 'Hindi', note: 'Approximate numbers. Visits from your own phone are not counted.', close: 'Close' },
-    ar: { t: 'إحصائيات الموقع', total: 'إجمالي الزيارات (مرة لكل جلسة)', live: 'متصل الآن', dev: 'الجهاز', mode: 'طريقة الفتح', lang: 'اللغة', android: 'أندرويد', ios: 'آيفون / آيباد', desktop: 'كمبيوتر', other: 'أخرى', app: 'تطبيق مثبّت', browser: 'متصفح', en: 'الإنجليزية', ar: 'العربية', hi: 'الهندية', note: 'الأرقام تقريبية. زياراتك من هاتفك لا تُحسب.', close: 'إغلاق' },
-    hi: { t: 'साइट आँकड़े', total: 'कुल विज़िट (प्रति सत्र एक बार)', live: 'अभी ऑनलाइन', dev: 'डिवाइस', mode: 'कैसे खोला', lang: 'भाषा', android: 'एंड्रॉइड', ios: 'iPhone / iPad', desktop: 'कंप्यूटर', other: 'अन्य', app: 'इंस्टॉल किया ऐप', browser: 'ब्राउज़र', en: 'अंग्रेज़ी', ar: 'अरबी', hi: 'हिंदी', note: 'आँकड़े लगभग हैं। आपके फ़ोन की विज़िट नहीं गिनी जातीं।', close: 'बंद करें' }
+    en: { t: 'Site statistics', total: 'Total visits (once per session)', live: 'Online now', dev: 'Device', mode: 'Opened as', lang: 'Language', android: 'Android', ios: 'iPhone / iPad', desktop: 'Computer', other: 'Other', app: 'Installed app', browser: 'Browser', en: 'English', ar: 'Arabic', hi: 'Hindi', bn: "Bengali", note: 'Approximate numbers. Visits from your own phone are not counted.', close: 'Close' },
+    ar: { t: 'إحصائيات الموقع', total: 'إجمالي الزيارات (مرة لكل جلسة)', live: 'متصل الآن', dev: 'الجهاز', mode: 'طريقة الفتح', lang: 'اللغة', android: 'أندرويد', ios: 'آيفون / آيباد', desktop: 'كمبيوتر', other: 'أخرى', app: 'تطبيق مثبّت', browser: 'متصفح', en: 'الإنجليزية', ar: 'العربية', hi: 'الهندية', bn: "البنغالية", note: 'الأرقام تقريبية. زياراتك من هاتفك لا تُحسب.', close: 'إغلاق' },
+    hi: { t: 'साइट आँकड़े', total: 'कुल विज़िट (प्रति सत्र एक बार)', live: 'अभी ऑनलाइन', dev: 'डिवाइस', mode: 'कैसे खोला', lang: 'भाषा', android: 'एंड्रॉइड', ios: 'iPhone / iPad', desktop: 'कंप्यूटर', other: 'अन्य', app: 'इंस्टॉल किया ऐप', browser: 'ब्राउज़र', en: 'अंग्रेज़ी', ar: 'अरबी', hi: 'हिंदी', bn: 'बांग्ला', note: 'आँकड़े लगभग हैं। आपके फ़ोन की विज़िट नहीं गिनी जातीं।', close: 'बंद करें' }, bn: {t: "সাইটের পরিসংখ্যান", total: "মোট ভিজিট (প্রতি সেশনে একবার)", live: "এখন অনলাইনে", dev: "ডিভাইস", mode: "কীভাবে খোলা হয়েছে", lang: "ভাষা", android: "অ্যান্ড্রয়েড", ios: "iPhone / iPad", desktop: "কম্পিউটার", other: "অন্যান্য", app: "ইনস্টল করা অ্যাপ", browser: "ব্রাউজার", en: "ইংরেজি", ar: "আরবি", hi: "হিন্দি", bn: "বাংলা", note: "সংখ্যাগুলো আনুমানিক। আপনার নিজের ফোন থেকে করা ভিজিট গোনা হয় না।", close: "বন্ধ করুন"}
   };
   function panel() {
     try { localStorage.setItem('hse-owner', sk); } catch (e) {}
