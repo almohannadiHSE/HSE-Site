@@ -168,7 +168,7 @@ body.is-home .foot { margin-top:auto; }
   .menu a { flex-direction:column; justify-content:center; gap:6px; min-height:78px; padding:10px 6px; text-align:center; border:1px solid var(--line); border-radius:14px; background:#f4f7fb; color:var(--navy); font-size:15px; font-weight:600; line-height:1.2; }
   .menu a .mi { display:block; color:#1a5fb4; }
   .menu a.cur { border-color:var(--navy); background:#e8f0fb; }
-  html[dir=ltr] .menu a[href="#/contact"] { grid-column:2; }
+  /* v86 no pinned tile: gaps handled below */
 }
 
 .dmeta { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 8px; font-size:13px; color:var(--ink2); }
@@ -331,3 +331,13 @@ html.dark #shr-toast { background:#e8ecf3; color:#11161f; }
 .shr-pop .shr-sec { background:transparent; color:var(--ink2); border:1px solid var(--line); min-width:140px; }
 html.dark .shr-pop .shr-big { background:#1d2636; color:#cfe0f5; border-color:#6fa3e0; } html.dark .shr-pop .shr-big:active { background:#2a3e66; }
 html.dark .shr-pop .shr-sec { background:transparent; color:#aab4c3; border-color:#3a4760; }
+
+/* v86 menu tiles flow with no empty cells (any tile count) */
+@media (max-width:759px) { .menu.open > a:last-child:nth-child(odd) { grid-column:1 / -1; } }
+@media (min-width:760px) {
+  .menu.open { grid-template-columns:repeat(6,1fr); }
+  .menu.open > a { grid-column:span 2; }
+  .menu.open > a:last-child:nth-child(3n+1) { grid-column:3 / span 2; }
+  .menu.open > a:last-child:nth-child(3n+2) { grid-column:4 / span 2; }
+  .menu.open > a:nth-last-child(2):nth-child(3n+1) { grid-column:2 / span 2; }
+}
