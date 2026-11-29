@@ -10,7 +10,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=82)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=83)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -80,7 +80,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=82" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=82">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=83" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=83">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -295,3 +295,40 @@
 })();
 /* v82 PWA: register the light shell cache (no notifications, no background work) */
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+/* v83 install the app: native prompt on Android, steps popup on iPhone, hidden when already installed */
+(function () {
+  var IT = {en: ['Install the app','Install on iPhone','Tap the Share button','then choose "Add to Home Screen"','then tap "Add"','Close'],ar: ['\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642','\u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0639\u0644\u0649 \u0627\u0644\u0622\u064a\u0641\u0648\u0646','\u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0632\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629','\u062b\u0645 \u0627\u062e\u062a\u0631 "\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"','\u062b\u0645 \u0627\u0636\u063a\u0637 "\u0625\u0636\u0627\u0641\u0629"','\u0625\u063a\u0644\u0627\u0642'],hi: ['\u0910\u092a \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0947\u0902','iPhone \u092a\u0930 \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0947\u0902','\u0936\u0947\u092f\u0930 \u092c\u091f\u0928 \u0926\u092c\u093e\u090f\u0901','\u092b\u093f\u0930 "Add to Home Screen" \u091a\u0941\u0928\u0947\u0902','\u092b\u093f\u0930 "Add" \u0926\u092c\u093e\u090f\u0901','\u092c\u0902\u0926 \u0915\u0930\u0947\u0902']};
+  var menu = document.getElementById('menu'), root = document.documentElement, dp = null;
+  if (!menu) return;
+  var standalone = function () { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; };
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var tl = function () { return IT[root.getAttribute('lang')] || IT.en; };
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; sync(); });
+  window.addEventListener('appinstalled', function () { dp = null; sync(); });
+  function sync() {
+    var el = document.getElementById('inst'), want = !standalone() && (dp || ios);
+    if (!want) { if (el) el.remove(); return; }
+    if (!el) {
+      el = document.createElement('a'); el.id = 'inst'; el.setAttribute('role', 'button'); el.tabIndex = 0;
+      el.innerHTML = '<svg class="mi" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7M9 12l3 3 3-3"/></svg><span></span>';
+      menu.appendChild(el);
+    }
+    el.lastChild.textContent = tl()[0];
+  }
+  function sheet() {
+    var t = tl(), d = document.createElement('div'); d.className = 'inst-pop'; d.setAttribute('role', 'dialog');
+    var share = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+    var plus = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+    d.innerHTML = '<div class="inst-card"><h3>' + t[1] + '</h3><ol><li><span class="ii">1</span><span class="it">' + share + '</span><span>' + t[2] + '</span></li><li><span class="ii">2</span><span class="it">' + plus + '</span><span>' + t[3] + '</span></li><li><span class="ii">3</span><span class="it"><b>Add</b></span><span>' + t[4] + '</span></li></ol><div class="inst-arrow" aria-hidden="true">&#8595;</div><button type="button">' + t[5] + '</button></div>';
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.tagName === 'BUTTON') d.remove(); });
+    document.body.appendChild(d);
+  }
+  menu.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('#inst'); if (!el) return; e.preventDefault();
+    if (dp) { var p = dp; dp = null; p.prompt(); p.userChoice.then(function () { sync(); }, function () {}); sync(); } else if (ios) sheet();
+  });
+  menu.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'inst') { e.preventDefault(); e.target.click(); } });
+  new MutationObserver(function () { if (!document.getElementById('inst')) sync(); else if (menu.lastElementChild.id !== 'inst') menu.appendChild(document.getElementById('inst')); }).observe(menu, { childList: true });
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  sync();
+})();

@@ -299,3 +299,19 @@ html.dark .theme-btn { background:#1d2636; border-color:#3a4760; color:#cfe0f5; 
 .lbv-l { left:6px; } .lbv-r { right:6px; }
 @media (min-width:760px) { .lbv .lbv-nav { width:52px; height:52px; } .lbv-l { left:20px; } .lbv-r { right:20px; } }
 html.dark .lbv .lbv-x { background:#e8ecf3; }
+
+/* v83 install tile and iPhone steps popup */
+.menu a#inst { cursor:pointer; border-color:var(--accent); }
+.inst-pop { position:fixed; inset:0; z-index:120; background:rgba(0,0,0,.6); display:flex; align-items:flex-end; justify-content:center; padding:12px; }
+.inst-card { width:100%; max-width:420px; background:#fff; color:var(--ink); border-radius:16px; padding:18px 16px calc(14px + env(safe-area-inset-bottom)); text-align:center; }
+.inst-card h3 { margin:0 0 12px; color:var(--navy); font-size:19px; text-transform:none; }
+.inst-card ol { list-style:none; margin:0; padding:0; text-align:start; }
+.inst-card li { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.inst-card .ii { flex:none; width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+.inst-card .it { flex:none; width:44px; height:36px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:8px; color:#1a5fb4; font-size:13px; }
+.inst-arrow { font-size:34px; line-height:1; color:var(--accent); margin:10px 0 4px; animation:instBob 1.4s ease-in-out infinite; }
+@keyframes instBob { 50% { transform:translateY(6px); } }
+@media (prefers-reduced-motion:reduce) { .inst-arrow { animation:none; } }
+.inst-card button { min-height:44px; min-width:140px; border:0; border-radius:8px; background:var(--navy); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+html.dark .inst-card { background:#1a2230; color:#e8ecf3; } html.dark .inst-card h3 { color:#9cc3f5; } html.dark .inst-card .it { color:#8fbbf0; }
+html.dark .inst-card button, html.dark .inst-card .ii { background:#2a5a96; }
