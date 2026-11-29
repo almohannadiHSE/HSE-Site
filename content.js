@@ -12,13 +12,13 @@ window.SITE={
    "navTeam": "Sections",
    "team": "HSE resources",
    "photosIntro": "Photos from our safety events. Tap a photo to enlarge it.",
-   "photoAlt": "Company photo",
+   "photoAlt": "Project photo",
    "sectionsHeading": "Sections",
    "placeholderRow": "Placeholder, content to come",
    "sections": [
     [
      "/policies",
-     "Company files and policies",
+     "Project files and policies",
      "Official letters and approved plans."
     ],
     [
@@ -53,7 +53,7 @@ window.SITE={
     ],
     [
      "/photos",
-     "Company photos",
+     "Project photos",
      "Photos from our safety events."
     ]
    ],
@@ -76,7 +76,7 @@ window.SITE={
    "tbtSheet": "Sheet",
    "tbtTap": "Tap the image to view it full screen.",
    "openLink": "Open",
-   "openFolder": "Open the company files folder",
+   "openFolder": "Open the project files folder",
    "linkSoon": "Link to be added.",
    "reportBody": "Reports are made in a separate form. This site does not collect or store them.",
    "reportBtn": "Open the report form",
@@ -119,13 +119,13 @@ window.SITE={
    "navTeam": "الأقسام",
    "team": "موارد السلامة",
    "photosIntro": "صور من فعاليات السلامة لدينا. اضغط على الصورة لتكبيرها.",
-   "photoAlt": "صورة الشركة",
+   "photoAlt": "صورة المشروع",
    "sectionsHeading": "الأقسام",
    "placeholderRow": "مكان محجوز، المحتوى لاحقًا",
    "sections": [
     [
      "/policies",
-     "ملفات وسياسات الشركة",
+     "ملفات وسياسات المشروع",
      "كتب رسمية وخطط معتمدة."
     ],
     [
@@ -160,7 +160,7 @@ window.SITE={
     ],
     [
      "/photos",
-     "صور الشركة",
+     "صور المشروع",
      "صور من فعاليات السلامة لدينا."
     ]
    ],
@@ -182,7 +182,7 @@ window.SITE={
    "tbtSheet": "ورقة",
    "tbtTap": "اضغط على الصورة لعرضها بملء الشاشة.",
    "openLink": "افتح",
-   "openFolder": "افتح مجلد ملفات الشركة",
+   "openFolder": "افتح مجلد ملفات المشروع",
    "linkSoon": "سيُضاف الرابط.",
    "reportBody": "يتم الإبلاغ عبر نموذج منفصل. هذا الموقع لا يجمع البلاغات ولا يحفظها.",
    "reportBtn": "افتح نموذج البلاغ",
@@ -225,13 +225,13 @@ window.SITE={
    "navTeam": "Sections",
    "team": "HSE संसाधन",
    "photosIntro": "हमारे सुरक्षा कार्यक्रमों की तस्वीरें। बड़ा करने के लिए तस्वीर पर टैप करें।",
-   "photoAlt": "कंपनी की तस्वीर",
+   "photoAlt": "प्रोजेक्ट की तस्वीर",
    "sectionsHeading": "Sections",
    "placeholderRow": "Placeholder, content to come",
    "sections": [
     [
      "/policies",
-     "कंपनी की फ़ाइलें और नीतियाँ",
+     "प्रोजेक्ट की फ़ाइलें और नीतियाँ",
      "आधिकारिक पत्र और स्वीकृत योजनाएँ।"
     ],
     [
@@ -266,7 +266,7 @@ window.SITE={
     ],
     [
      "/photos",
-     "कंपनी की तस्वीरें",
+     "प्रोजेक्ट की तस्वीरें",
      "हमारे सुरक्षा कार्यक्रमों की तस्वीरें।"
     ]
    ],
@@ -289,7 +289,7 @@ window.SITE={
    "tbtSheet": "शीट",
    "tbtTap": "पूरी स्क्रीन पर देखने के लिए तस्वीर पर टैप करें।",
    "openLink": "खोलें",
-   "openFolder": "कंपनी फ़ाइलों का फ़ोल्डर खोलें",
+   "openFolder": "प्रोजेक्ट फ़ाइलों का फ़ोल्डर खोलें",
    "linkSoon": "लिंक जल्द जोड़ा जाएगा।",
    "reportBody": "रिपोर्ट एक अलग फ़ॉर्म में की जाती हैं। यह साइट उन्हें इकट्ठा या सेव नहीं करती।",
    "reportBtn": "रिपोर्ट फ़ॉर्म खोलें",

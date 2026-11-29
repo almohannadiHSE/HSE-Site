@@ -10,7 +10,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=80)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=81)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -80,7 +80,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=80" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=80">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=81" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=81">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -213,12 +213,12 @@
   srchRes.addEventListener('click', function (e) { if (e.target.closest('a')) { srchEl.hidden = true; srchBtn.setAttribute('aria-expanded', false); } });
   var MENU = {
     '/ro': { l: { en: 'RO & TDP', ar: 'RO \u0648 TDP', hi: 'RO \u0914\u0930 TDP' }, i: '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>' },
-    '/policies': { l: { en: 'Company Files', ar: '\u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0634\u0631\u0643\u0629', hi: '\u0915\u0902\u092a\u0928\u0940 \u092b\u093c\u093e\u0907\u0932\u0947\u0902' }, i: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>' },
+    '/policies': { l: { en: 'Project Files', ar: '\u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639', hi: '\u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u092b\u093c\u093e\u0907\u0932\u0947\u0902' }, i: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>' },
     '/report': { l: { en: 'Report a Hazard', ar: '\u0625\u0628\u0644\u0627\u063a \u0639\u0646 \u062e\u0637\u0631', hi: '\u0916\u0924\u0930\u0947 \u0915\u0940 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902' }, i: '<path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.01"/>' },
     '/documents': { l: { en: 'Documents', ar: '\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a', hi: '\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c' }, i: '<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>' },
     '/permits': { l: { en: 'Permit Copies', ar: '\u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d', hi: '\u092a\u0930\u092e\u093f\u091f \u0915\u0940 \u092a\u094d\u0930\u0924\u093f\u092f\u093e\u0901' }, i: '<path d="M6 3h8l4 4v14H6z"/><path d="M9 14l2 2 4-4"/>' },
     '/observations': { l: { en: 'Daily Observations', ar: '\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u064a\u0648\u0645\u064a\u0629', hi: '\u0926\u0948\u0928\u093f\u0915 \u0928\u093f\u0930\u0940\u0915\u094d\u0937\u0923' }, i: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>' },
-    '/photos': { l: { en: 'Company Photos', ar: '\u0635\u0648\u0631 \u0627\u0644\u0634\u0631\u0643\u0629', hi: '\u0915\u0902\u092a\u0928\u0940 \u0915\u0940 \u0924\u0938\u094d\u0935\u0940\u0930\u0947\u0902' }, i: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M21 17l-5-5-9 8"/>' },
+    '/photos': { l: { en: 'Project Photos', ar: '\u0635\u0648\u0631 \u0627\u0644\u0645\u0634\u0631\u0648\u0639', hi: '\u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0915\u0940 \u0924\u0938\u094d\u0935\u0940\u0930\u0947\u0902' }, i: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M21 17l-5-5-9 8"/>' },
     '/tbt': { l: { en: 'Toolbox Talks', ar: '\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629', hi: '\u091f\u0942\u0932\u092c\u0949\u0915\u094d\u0938 \u091f\u0949\u0915' }, i: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>' },
     '/contact': { l: { en: 'Contact Us', ar: '\u0627\u062a\u0635\u0644 \u0628\u0646\u0627', hi: '\u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0902' }, i: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>' }
   };
