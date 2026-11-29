@@ -9,11 +9,21 @@
     var L = TL[X.__lang] || TL.en;
     return '<span class="hc-tels">' + TN.map(function (n, i) { return '<a class="hc-tel' + (i === 2 ? ' red' : '') + '" href="tel:' + n[1] + '"><span>' + esc(L[i]) + '</span><b dir="ltr">' + n[0] + '</b></a>'; }).join('') + '</span>';
   }
+  var VT = {
+    en: ['HSE introduction video', 'Close', ''],
+    ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', ''],
+    hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964']
+  };
+  window.__videoSection = function (lang) {
+    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=114', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=114' };
+    return '<section class="hsec hvid" id="home-video"><h2 class="hsec-h">' + esc(l[0]) + '</h2><div class="hvid-box"><video controls playsinline preload="none" poster="' + s.p + '" src="' + s.v + '"></video></div>' + (l[2] ? '<p class="hvid-note">' + esc(l[2]) + '</p>' : '') + '</section>';
+  };
   window.__homeExtra = function (lang) {
     var X = HX[lang] || HX.en; X.__lang = HX[lang] ? lang : 'en'; var svg = function (p) { return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
     var hero = '<section class="hhero"><div class="hhero-in"><h2>' + esc(X.h) + '</h2><span class="hhero-bar"></span><p>' + esc(X.s) + '</p></div></section>';
     var com = '<section class="hsec"><h2 class="hsec-h">' + esc(X.ct) + '</h2><div class="hcom">' + X.c.map(function (c, i) { var tag = c[2] ? 'a' : 'div'; return '<' + tag + ' class="hc' + (i === 4 ? ' hc-emg' : '') + '"' + (c[2] ? ' href="#' + c[2] + '"' : '') + '><span class="hc-i">' + svg(IC[i]) + '</span><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span>' + (i === 4 ? tels(X) : '') + '</' + tag + '>'; }).join('') + '</div></section>';
     var pri = '<section class="hsec"><h2 class="hsec-h">' + esc(X.pt) + '</h2><div class="hpri">' + X.p.map(function (p, i) { return '<div class="hp"><span class="hp-n" dir="ltr">' + (i + 1) + '</span><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></div>'; }).join('') + '</div></section>';
-    return { hero: hero, rest: com + pri };
+    var vid = window.__videoSection ? window.__videoSection(lang) : '';
+    return { hero: hero, rest: vid + com + pri };
   };
 })();

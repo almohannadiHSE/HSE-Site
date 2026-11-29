@@ -443,3 +443,9 @@ html[dir=rtl] #sg-direct, html[dir=rtl] #sg-send { margin:0 0 8px 8px; }
 .sg-msg.ok { color:#1b7a3a; font-weight:700; }
 .sg-msg.err { color:#b3261e; font-weight:700; }
 html.dark .sg-msg.ok { color:#6fd68f; } html.dark .sg-msg.err { color:#ff8a80; }
+
+/* v114 home video */
+.hvid-box { display:flex; justify-content:center; }
+.hvid video { width:min(100%,300px); aspect-ratio:9/16; background:#000; border-radius:12px; display:block; }
+.hvid-note, .vid-note { margin:8px 0 0; font-size:14px; color:var(--ink2); text-align:center; }
+.vid-note { color:#cfd8e6; margin:0; }
