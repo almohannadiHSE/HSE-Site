@@ -10,7 +10,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=100)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=101)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -66,9 +66,9 @@
       '<p>' + esc(t.reportBody) + '</p><a class="btn" href="' + esc(S.reportUrl) + '" target="_blank" rel="noopener">' + esc(t.reportBtn) + '</a></section>';
   }
   function emergencyBlock() {
-    var E = { en: ['Emergency contacts', 'Emergency', 'Site Nurse', 'Qatar Poison Center'], ar: ['\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0637\u0648\u0627\u0631\u0626', '\u0627\u0644\u0637\u0648\u0627\u0631\u0626', '\u0645\u0645\u0631\u0636 \u0627\u0644\u0645\u0648\u0642\u0639', '\u0645\u0631\u0643\u0632 \u0642\u0637\u0631 \u0644\u0644\u0633\u0645\u0648\u0645'], hi: ['\u0906\u092a\u093e\u0924\u0915\u093e\u0932\u0940\u0928 \u0938\u0902\u092a\u0930\u094d\u0915', '\u0906\u092a\u093e\u0924\u0915\u093e\u0932', '\u0938\u093e\u0907\u091f \u0928\u0930\u094d\u0938', '\u0915\u0924\u093e\u0930 \u092a\u0949\u0907\u091c\u093c\u0928 \u0938\u0947\u0902\u091f\u0930'] }[lang] || ['Emergency contacts', 'Emergency', 'Site Nurse', 'Qatar Poison Center'];
-    var N = [['999', '999'], ['3118 7452', '+97431187452'], ['4003 1111', '+97440031111']];
-    return '<div class="emg"><h3 class="emg-h">' + esc(E[0]) + '</h3>' + N.map(function (n, i) { return '<a class="emg-c' + (i ? '' : ' red') + '" href="tel:' + n[1] + '"><span>' + esc(E[i + 1]) + '</span><b dir="ltr">' + n[0] + '</b></a>'; }).join('') + '</div>';
+    var E = { en: ['Emergency contacts', 'Site Nurse', 'Qatar Poison Center', 'Qatar Emergency (999)'], ar: ['\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0637\u0648\u0627\u0631\u0626', '\u0645\u0645\u0631\u0636 \u0627\u0644\u0645\u0648\u0642\u0639', '\u0645\u0631\u0643\u0632 \u0642\u0637\u0631 \u0644\u0644\u0633\u0645\u0648\u0645', '\u0627\u0644\u0637\u0648\u0627\u0631\u0626 \u0641\u064a \u0642\u0637\u0631 (999)'], hi: ['\u0906\u092a\u093e\u0924\u0915\u093e\u0932\u0940\u0928 \u0938\u0902\u092a\u0930\u094d\u0915', '\u0938\u093e\u0907\u091f \u0928\u0930\u094d\u0938', '\u0915\u0924\u093e\u0930 \u092a\u0949\u0907\u091c\u093c\u0928 \u0938\u0947\u0902\u091f\u0930', '\u0915\u0924\u0930 \u0906\u092a\u093e\u0924\u0915\u093e\u0932\u0940\u0928 (999)'] }[lang] || ['Emergency contacts', 'Site Nurse', 'Qatar Poison Center', 'Qatar Emergency (999)'];
+    var N = [['3118 7452', '+97431187452'], ['4003 1111', '+97440031111'], ['999', '999']];
+    return '<div class="emg"><h3 class="emg-h">' + esc(E[0]) + '</h3>' + N.map(function (n, i) { return '<a class="emg-c' + (i === 2 ? ' red' : '') + '" href="tel:' + n[1] + '"><span>' + esc(E[i + 1]) + '</span><b dir="ltr">' + n[0] + '</b></a>'; }).join('') + '</div>';
   }
   function contact(t) {
     return '<section class="blk"><p class="label">' + esc(t.contactLabel) + '</p><h2>' + esc(t.contactHeading) + '</h2><p>' + esc(t.contactBody) + '</p>' + emergencyBlock() + '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.contactPh) + '<br>' + esc(t.contactPh2) + '</div></section>';
@@ -86,7 +86,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=100" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=100">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=101" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=101">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + '</section>';
