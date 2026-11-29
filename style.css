@@ -320,3 +320,14 @@ html.dark .inst-card button, html.dark .inst-card .ii { background:#2a5a96; }
 .menu a.shr { cursor:pointer; }
 #shr-toast { position:fixed; left:50%; bottom:calc(64px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:130; background:#1d2433; color:#fff; padding:10px 18px; border-radius:22px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,.35); max-width:90vw; text-align:center; }
 html.dark #shr-toast { background:#e8ecf3; color:#11161f; }
+
+/* v85 share popup */
+.shr-pop { animation:shrFade .22s ease-out; } .shr-pop .inst-card { animation:shrUp .26s ease-out; }
+@keyframes shrFade { from { opacity:0; } } @keyframes shrUp { from { transform:translateY(40px); opacity:.4; } }
+@media (prefers-reduced-motion:reduce) { .shr-pop, .shr-pop .inst-card { animation:none; } }
+.shr-opts { display:flex; gap:12px; margin:6px 0 14px; }
+.shr-pop .shr-big { flex:1; min-height:84px; border:2px solid var(--navy); border-radius:14px; background:var(--soft); color:var(--navy); font:inherit; font-size:20px; font-weight:700; cursor:pointer; min-width:0; }
+.shr-pop .shr-big:active { background:#dce8f8; }
+.shr-pop .shr-sec { background:transparent; color:var(--ink2); border:1px solid var(--line); min-width:140px; }
+html.dark .shr-pop .shr-big { background:#1d2636; color:#cfe0f5; border-color:#6fa3e0; } html.dark .shr-pop .shr-big:active { background:#2a3e66; }
+html.dark .shr-pop .shr-sec { background:transparent; color:#aab4c3; border-color:#3a4760; }

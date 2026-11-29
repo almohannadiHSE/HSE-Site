@@ -10,7 +10,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=84)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=85)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -80,7 +80,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=84" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=84">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=85" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=85">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
   var ROD = [['843066', [13, 22, 23], '30-Nov-2026'], ['853657', [31], '30-Nov-2026'], ['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
@@ -332,25 +332,20 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
   sync();
 })();
-/* v84 share the app / share the website (native share sheet, copy-link fallback) */
+/* v85 one Share tile: popup to choose App or Website, then Android or iPhone; native share sheet, copy-link fallback */
 (function () {
-  var ST = {en: ['Share the app','Share the website','Link copied','HSE RF002 app (MRTC AKTOR JV): open the link, then use the menu and tap "Install the app" to add it to your phone.','HSE Department website - MRTC AKTOR JV, Project RF002','HSE RF002'],ar: ['\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642','\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0645\u0648\u0642\u0639','\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637','\u062a\u0637\u0628\u064a\u0642 HSE RF002 (MRTC AKTOR JV): \u0627\u0641\u062a\u062d \u0627\u0644\u0631\u0627\u0628\u0637 \u062b\u0645 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0636\u063a\u0637 "\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642" \u0644\u0625\u0636\u0627\u0641\u062a\u0647 \u0639\u0644\u0649 \u0647\u0627\u062a\u0641\u0643.','\u0645\u0648\u0642\u0639 \u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0648\u0627\u0644\u0628\u064a\u0626\u0629 - MRTC AKTOR JV\u060c \u0645\u0634\u0631\u0648\u0639 RF002','HSE RF002'],hi: ['\u0910\u092a \u0936\u0947\u092f\u0930 \u0915\u0930\u0947\u0902','\u0935\u0947\u092c\u0938\u093e\u0907\u091f \u0936\u0947\u092f\u0930 \u0915\u0930\u0947\u0902','\u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0939\u094b \u0917\u092f\u093e','HSE RF002 \u0910\u092a (MRTC AKTOR JV): \u0932\u093f\u0902\u0915 \u0916\u094b\u0932\u0947\u0902, \u092b\u093f\u0930 \u092e\u0947\u0928\u094d\u092f\u0942 \u092e\u0947\u0902 "\u0910\u092a \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0947\u0902" \u0926\u092c\u093e\u0915\u0930 \u0907\u0938\u0947 \u0905\u092a\u0928\u0947 \u092b\u093c\u094b\u0928 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u0947\u0902\u0964','HSE \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u0935\u0947\u092c\u0938\u093e\u0907\u091f - MRTC AKTOR JV, \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f RF002','HSE RF002']};
+  var ST = {en: {tile:'Share',h1:'What do you want to share?',app:'The app',web:'The website',h2:'Which phone?',and_:'Android',ios:'iPhone',back:'Back',close:'Close',copied:'Link copied',title:'HSE RF002',tweb:'HSE Department website - MRTC AKTOR JV, Project RF002',tand:'HSE RF002 app (MRTC AKTOR JV). To install on Android: open the link in Chrome, tap the menu, then tap "Install the app".',tios:'HSE RF002 app (MRTC AKTOR JV). To install on iPhone: open the link in Safari, tap Share, then "Add to Home Screen".'},ar: {tile:'\u0645\u0634\u0627\u0631\u0643\u0629',h1:'\u0645\u0627\u0630\u0627 \u062a\u0631\u064a\u062f \u0623\u0646 \u062a\u0634\u0627\u0631\u0643\u061f',app:'\u0627\u0644\u062a\u0637\u0628\u064a\u0642',web:'\u0627\u0644\u0645\u0648\u0642\u0639',h2:'\u0623\u064a \u0647\u0627\u062a\u0641\u061f',and_:'\u0623\u0646\u062f\u0631\u0648\u064a\u062f',ios:'\u0622\u064a\u0641\u0648\u0646',back:'\u0631\u062c\u0648\u0639',close:'\u0625\u063a\u0644\u0627\u0642',copied:'\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637',title:'HSE RF002',tweb:'\u0645\u0648\u0642\u0639 \u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0648\u0627\u0644\u0628\u064a\u0626\u0629 - MRTC AKTOR JV\u060c \u0645\u0634\u0631\u0648\u0639 RF002',tand:'\u062a\u0637\u0628\u064a\u0642 HSE RF002 (MRTC AKTOR JV). \u0644\u0644\u062a\u062b\u0628\u064a\u062a \u0639\u0644\u0649 \u0623\u0646\u062f\u0631\u0648\u064a\u062f: \u0627\u0641\u062a\u062d \u0627\u0644\u0631\u0627\u0628\u0637 \u0641\u064a \u0643\u0631\u0648\u0645\u060c \u0627\u0636\u063a\u0637 \u0627\u0644\u0642\u0627\u0626\u0645\u0629\u060c \u062b\u0645 \u0627\u0636\u063a\u0637 "\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642".',tios:'\u062a\u0637\u0628\u064a\u0642 HSE RF002 (MRTC AKTOR JV). \u0644\u0644\u062a\u062b\u0628\u064a\u062a \u0639\u0644\u0649 \u0622\u064a\u0641\u0648\u0646: \u0627\u0641\u062a\u062d \u0627\u0644\u0631\u0627\u0628\u0637 \u0641\u064a \u0633\u0641\u0627\u0631\u064a\u060c \u0627\u0636\u063a\u0637 \u0645\u0634\u0627\u0631\u0643\u0629\u060c \u062b\u0645 "\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629".'},hi: {tile:'\u0936\u0947\u092f\u0930 \u0915\u0930\u0947\u0902',h1:'\u0915\u094d\u092f\u093e \u0936\u0947\u092f\u0930 \u0915\u0930\u0928\u093e \u0939\u0948?',app:'\u0910\u092a',web:'\u0935\u0947\u092c\u0938\u093e\u0907\u091f',h2:'\u0915\u094c\u0928 \u0938\u093e \u092b\u093c\u094b\u0928?',and_:'Android',ios:'iPhone',back:'\u0935\u093e\u092a\u0938',close:'\u092c\u0902\u0926 \u0915\u0930\u0947\u0902',copied:'\u0932\u093f\u0902\u0915 \u0915\u0949\u092a\u0940 \u0939\u094b \u0917\u092f\u093e',title:'HSE RF002',tweb:'HSE \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u0935\u0947\u092c\u0938\u093e\u0907\u091f - MRTC AKTOR JV, \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f RF002',tand:'HSE RF002 \u0910\u092a (MRTC AKTOR JV)\u0964 Android \u092a\u0930 \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f: \u0932\u093f\u0902\u0915 Chrome \u092e\u0947\u0902 \u0916\u094b\u0932\u0947\u0902, \u092e\u0947\u0928\u094d\u092f\u0942 \u0926\u092c\u093e\u090f\u0901, \u092b\u093f\u0930 "\u0910\u092a \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0947\u0902" \u0926\u092c\u093e\u090f\u0901\u0964',tios:'HSE RF002 \u0910\u092a (MRTC AKTOR JV)\u0964 iPhone \u092a\u0930 \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f: \u0932\u093f\u0902\u0915 Safari \u092e\u0947\u0902 \u0916\u094b\u0932\u0947\u0902, Share \u0926\u092c\u093e\u090f\u0901, \u092b\u093f\u0930 "Add to Home Screen" \u091a\u0941\u0928\u0947\u0902\u0964'}};
   var menu = document.getElementById('menu'), root = document.documentElement; if (!menu) return;
   var tl = function () { return ST[root.getAttribute('lang')] || ST.en; };
   var url = function () { return location.origin + location.pathname; };
-  var ICO = { app: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v6M9.5 9.5L12 7l2.5 2.5"/><path d="M10 17h4"/>', web: '<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.2 10.8l6.6-3.6M8.2 13.2l6.6 3.6"/>' };
-  function tile(id, k) {
-    var el = document.createElement('a'); el.id = id; el.setAttribute('role', 'button'); el.tabIndex = 0; el.className = 'shr';
-    el.innerHTML = '<svg class="mi" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg><span></span>';
-    return el;
-  }
   function sync() {
-    var t = tl(), inst = document.getElementById('inst');
-    [['shr-app', 'app', 0], ['shr-web', 'web', 1]].forEach(function (d) {
-      var el = document.getElementById(d[0]);
-      if (!el) { el = tile(d[0], d[1]); menu.insertBefore(el, inst || null); }
-      el.lastChild.textContent = t[d[2]];
-    });
+    var el = document.getElementById('shr'), inst = document.getElementById('inst');
+    if (!el) {
+      el = document.createElement('a'); el.id = 'shr'; el.className = 'shr'; el.setAttribute('role', 'button'); el.tabIndex = 0;
+      el.innerHTML = '<svg class="mi" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.2 10.8l6.6-3.6M8.2 13.2l6.6 3.6"/></svg><span></span>';
+      menu.insertBefore(el, inst || null);
+    }
+    el.lastChild.textContent = tl().tile;
   }
   function toast(msg) {
     var o = document.getElementById('shr-toast'); if (o) o.remove();
@@ -361,14 +356,33 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
     return new Promise(function (ok, no) { var x = document.createElement('textarea'); x.value = text; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} x.remove(); r ? ok() : no(); });
   }
-  menu.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('.shr'); if (!el) return; e.preventDefault();
-    var t = tl(), data = { title: t[5], text: el.id === 'shr-app' ? t[3] : t[4], url: url() };
-    if (navigator.share) { navigator.share(data).catch(function () {}); }
-    else copy(url()).then(function () { toast(t[2]); }, function () { toast(url()); });
-  });
-  menu.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('shr')) { e.preventDefault(); e.target.click(); } });
-  new MutationObserver(function () { if (!document.getElementById('shr-app') || !document.getElementById('shr-web')) sync(); }).observe(menu, { childList: true });
+  function doShare(text) {
+    var t = tl();
+    if (navigator.share) navigator.share({ title: t.title, text: text, url: url() }).catch(function () {});
+    else copy(url()).then(function () { toast(t.copied); }, function () { toast(url()); });
+  }
+  function popup() {
+    var d = document.createElement('div'); d.className = 'inst-pop shr-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    var card = document.createElement('div'); card.className = 'inst-card'; d.appendChild(card);
+    function btn(label, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.addEventListener('click', fn); return b; }
+    function step1() {
+      var t = tl(); card.innerHTML = ''; var h = document.createElement('h3'); h.textContent = t.h1; card.appendChild(h);
+      var row = document.createElement('div'); row.className = 'shr-opts';
+      row.appendChild(btn(t.app, 'shr-big', step2)); row.appendChild(btn(t.web, 'shr-big', function () { d.remove(); doShare(t.tweb); }));
+      card.appendChild(row); card.appendChild(btn(t.close, 'shr-sec', function () { d.remove(); }));
+    }
+    function step2() {
+      var t = tl(); card.innerHTML = ''; var h = document.createElement('h3'); h.textContent = t.h2; card.appendChild(h);
+      var row = document.createElement('div'); row.className = 'shr-opts';
+      row.appendChild(btn(t.and_, 'shr-big', function () { d.remove(); doShare(t.tand); })); row.appendChild(btn(t.ios, 'shr-big', function () { d.remove(); doShare(t.tios); }));
+      card.appendChild(row); card.appendChild(btn(t.back, 'shr-sec', step1));
+    }
+    d.addEventListener('click', function (e) { if (e.target === d) d.remove(); });
+    document.body.appendChild(d); step1();
+  }
+  menu.addEventListener('click', function (e) { var el = e.target.closest && e.target.closest('#shr'); if (!el) return; e.preventDefault(); popup(); });
+  menu.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'shr') { e.preventDefault(); e.target.click(); } });
+  new MutationObserver(function () { if (!document.getElementById('shr')) sync(); }).observe(menu, { childList: true });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
   sync();
 })();
