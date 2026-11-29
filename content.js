@@ -333,12 +333,12 @@ window.SITE={
         ],
         [
            "/ro",
-           "রাস্তা খোলার অনুমতি (RO) ও ট্রাফিক ডাইভারশন প্ল্যান (TDP)",
-           "রাস্তা খোলার অনুমতির (RO) কপি।"
+           "RO (Road Opening) & TDP (Traffic Diversion Plan)",
+           "RO (Road Opening) permit-এর কপি।"
         ],
         [
            "/tbt",
-           "টুলবক্স টক (TBT)",
+           "Toolbox Talks (TBT)",
            "আরও TBT শিট এখানে যোগ করা হবে।"
         ],
         [
@@ -348,8 +348,8 @@ window.SITE={
         ],
         [
            "/tdp",
-           "ট্রাফিক ডাইভারশন প্ল্যান (TDP)",
-           "ট্রাফিক ডাইভারশন প্ল্যান (TDP) ফাইল, যেগুলো আপনি খুলতে বা ডাউনলোড করতে পারবেন।"
+           "Traffic Diversion Plan (TDP)",
+           "Traffic Diversion Plan (TDP) ফাইল, যেগুলো আপনি খুলতে বা ডাউনলোড করতে পারবেন।"
         ],
         [
            "/photos",
@@ -384,7 +384,7 @@ window.SITE={
      "brand": "HSE বিভাগ",
      "navAbout": "হোম",
      "navContact": "যোগাযোগ করুন",
-     "navReportShort": "বিপদের রিপোর্ট করুন",
+     "navReportShort": "Report a Hazard",
      "contactLabel": "যোগাযোগ",
      "contactHeading": "যোগাযোগ করুন",
      "contactBody": "HSE বিভাগের যোগাযোগ নম্বর এখানে যোগ করা হবে।",
@@ -419,7 +419,7 @@ window.SITE={
    "en": "Environmental Toolbox Talk: Wild Animals",
    "ar": "حديث بيئي (Toolbox Talk): الحيوانات البرية",
    "hi": "पर्यावरण टूलबॉक्स टॉक: जंगली जानवर",
-   "bn": "পরিবেশ বিষয়ক টুলবক্স টক: বন্য প্রাণী"
+   "bn": "Environmental Toolbox Talk: Wild Animals"
   },
   {
    "id": 1,
@@ -427,7 +427,7 @@ window.SITE={
    "en": "Safety moment: Don’t get too comfortable",
    "ar": "لحظة سلامة: لا تفرط في الراحة",
    "hi": "सुरक्षा पल: ज़्यादा आरामदेह न हों",
-   "bn": "নিরাপত্তা মুহূর্ত: কাজে গা-ছাড়া ভাব নয়"
+   "bn": "Safety moment: Don’t get too comfortable"
   },
   {
    "id": 2,
@@ -435,7 +435,7 @@ window.SITE={
    "en": "Safety moment: Seasonal flu vaccine",
    "ar": "لحظة سلامة: لقاح الإنفلونزا الموسمي",
    "hi": "सुरक्षा पल: मौसमी फ़्लू का टीका",
-   "bn": "নিরাপত্তা মুহূর্ত: মৌসুমি ফ্লু ভ্যাকসিন"
+   "bn": "Safety moment: Seasonal flu vaccine"
   },
   {
    "id": 3,
@@ -443,7 +443,7 @@ window.SITE={
    "en": "Safety moment: Power tool vibration",
    "ar": "لحظة سلامة: اهتزاز الأدوات الكهربائية",
    "hi": "सुरक्षा पल: पावर टूल का कंपन",
-   "bn": "নিরাপত্তা মুহূর্ত: পাওয়ার টুলের কম্পন"
+   "bn": "Safety moment: Power tool vibration"
   }
  ],
  "links": {
