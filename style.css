@@ -487,5 +487,5 @@ html.dark .maptbl tbody tr:nth-child(even) { background:#141b27; }
 .mapbar .mapchips { margin:0; gap:6px; }
 .mapbar .mapchip { min-height:32px; padding:5px 1px; }
 .mapintro { font-size:13px; color:var(--ink2); margin:6px 0 0; }
-.mapblk { scroll-margin-top:calc(var(--stk,118px) + 56px); }
+.mapblk { scroll-margin-top:calc(var(--stk,118px) + 6px); }
 html.dark .mapbar { background:#161d2a; }
