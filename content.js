@@ -17,11 +17,6 @@ window.SITE={
    "placeholderRow": "Placeholder, content to come",
    "sections": [
     [
-     "/policies",
-     "Project files and policies",
-     "Official letters and approved plans."
-    ],
-    [
      "/observations",
      "Daily safety observations",
      "Daily observations are recorded in the observation form, not on this site."
@@ -44,7 +39,7 @@ window.SITE={
     [
      "/documents",
      "Documents",
-     "Forms you can open or download."
+     "Forms, official letters and guides you can open or download."
     ],
     [
      "/tdp",
@@ -124,11 +119,6 @@ window.SITE={
    "placeholderRow": "مكان محجوز، المحتوى لاحقًا",
    "sections": [
     [
-     "/policies",
-     "ملفات وسياسات المشروع",
-     "كتب رسمية وخطط معتمدة."
-    ],
-    [
      "/observations",
      "ملاحظات السلامة اليومية",
      "تُسجَّل الملاحظات اليومية في نموذج الملاحظات وليس على هذا الموقع."
@@ -151,7 +141,7 @@ window.SITE={
     [
      "/documents",
      "مستندات",
-     "نماذج يمكنك فتحها أو تحميلها."
+     "نماذج وكتب رسمية وأدلة يمكنك فتحها أو تحميلها."
     ],
     [
      "/tdp",
@@ -230,11 +220,6 @@ window.SITE={
    "placeholderRow": "Placeholder, content to come",
    "sections": [
     [
-     "/policies",
-     "प्रोजेक्ट की फ़ाइलें और नीतियाँ",
-     "आधिकारिक पत्र और स्वीकृत योजनाएँ।"
-    ],
-    [
      "/observations",
      "दैनिक सुरक्षा निरीक्षण",
      "दैनिक निरीक्षण ऑब्ज़र्वेशन फ़ॉर्म में दर्ज किए जाते हैं, इस साइट पर नहीं।"
@@ -257,7 +242,7 @@ window.SITE={
     [
      "/documents",
      "दस्तावेज़",
-     "फ़ॉर्म जिन्हें आप खोल या डाउनलोड कर सकते हैं।"
+     "फ़ॉर्म, आधिकारिक पत्र और गाइड जिन्हें आप खोल या डाउनलोड कर सकते हैं।"
     ],
     [
      "/tdp",
@@ -356,7 +341,6 @@ window.SITE={
   }
  ],
  "links": {
-  "/policies": null,
   "/observations": "https://docs.google.com/forms/d/e/1FAIpQLSerqlf236kZ5wlkB7bqkwUQ-lmP1TjngB4XyI3kZXBCyYXhYQ/viewform",
   "/permits": null,
   "/photos": null,
