@@ -431,3 +431,7 @@ html.dark .hc-tel.red { background:#3a1d20; border-color:#a33a40; } html.dark .h
 /* v104 reporting page */
 .rep-card p { margin:6px 0 12px; }
 .rep-card .btn { margin-bottom:8px; }
+/* v107 suggestions */
+.sg-text { display:block; width:100%; box-sizing:border-box; min-height:150px; padding:12px; font:inherit; font-size:16px; line-height:1.5; color:var(--ink); background:#fff; border:2px solid #4a78b8; border-radius:12px; resize:vertical; margin:6px 0 14px; }
+.sg-note { color:var(--ink2); font-size:13px; line-height:1.5; }
+html.dark .sg-text { background:#0f1520; color:#e8ecf3; border-color:#4a78b8; }

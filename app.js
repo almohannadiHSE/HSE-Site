@@ -10,7 +10,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=106)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=107)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -60,6 +60,13 @@
     lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) step((dx < 0 ? 1 : -1) * (rtl ? -1 : 1)); });
     document.addEventListener('keydown', key); document.body.appendChild(lb); show(i);
   }
+  var SGT = {"en": ["Your Suggestions", "Have an idea to make our work safer? Write it below, in any language.", "Type your suggestion here...", "Send on WhatsApp", "This opens WhatsApp with your message ready to send to the HSE officer. Your WhatsApp number will be visible to him.", "Please write your suggestion first."], "ar": ["\u0631\u0623\u064a\u0643 \u0648\u0627\u0642\u062a\u0631\u0627\u062d\u0643", "\u0647\u0644 \u0644\u062f\u064a\u0643 \u0641\u0643\u0631\u0629 \u062a\u062c\u0639\u0644 \u0627\u0644\u0639\u0645\u0644 \u0623\u0643\u062b\u0631 \u0623\u0645\u0627\u0646\u064b\u0627\u061f \u0627\u0643\u062a\u0628\u0647\u0627 \u0647\u0646\u0627 \u0628\u0623\u064a \u0644\u063a\u0629 \u062a\u0641\u0636\u0644\u0647\u0627.", "\u0627\u0643\u062a\u0628 \u0627\u0642\u062a\u0631\u0627\u062d\u0643 \u0647\u0646\u0627...", "\u0625\u0631\u0633\u0627\u0644 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628", "\u0633\u064a\u0641\u062a\u062d \u0648\u0627\u062a\u0633\u0627\u0628 \u0648\u0631\u0633\u0627\u0644\u062a\u0643 \u062c\u0627\u0647\u0632\u0629 \u0644\u0644\u0625\u0631\u0633\u0627\u0644 \u0625\u0644\u0649 \u0645\u0633\u0624\u0648\u0644 \u0627\u0644\u0633\u0644\u0627\u0645\u0629. \u0633\u064a\u0638\u0647\u0631 \u0631\u0642\u0645 \u0648\u0627\u062a\u0633\u0627\u0628 \u0627\u0644\u062e\u0627\u0635 \u0628\u0643 \u0644\u0647.", "\u0627\u0643\u062a\u0628 \u0627\u0642\u062a\u0631\u0627\u062d\u0643 \u0623\u0648\u0644\u064b\u0627."], "hi": ["\u0906\u092a\u0915\u0947 \u0938\u0941\u091d\u093e\u0935", "\u0915\u093e\u092e \u0915\u094b \u0914\u0930 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u092c\u0928\u093e\u0928\u0947 \u0915\u093e \u0915\u094b\u0908 \u0935\u093f\u091a\u093e\u0930 \u0939\u0948? \u0909\u0938\u0947 \u092f\u0939\u093e\u0901 \u0915\u093f\u0938\u0940 \u092d\u0940 \u092d\u093e\u0937\u093e \u092e\u0947\u0902 \u0932\u093f\u0916\u0947\u0902\u0964", "\u0905\u092a\u0928\u093e \u0938\u0941\u091d\u093e\u0935 \u092f\u0939\u093e\u0901 \u0932\u093f\u0916\u0947\u0902...", "WhatsApp \u092a\u0930 \u092d\u0947\u091c\u0947\u0902", "\u0907\u0938\u0938\u0947 WhatsApp \u0916\u0941\u0932\u0947\u0917\u093e \u0914\u0930 \u0906\u092a\u0915\u093e \u0938\u0902\u0926\u0947\u0936 HSE \u0905\u0927\u093f\u0915\u093e\u0930\u0940 \u0915\u094b \u092d\u0947\u091c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0939\u094b\u0917\u093e\u0964 \u0906\u092a\u0915\u093e WhatsApp \u0928\u0902\u092c\u0930 \u0909\u0928\u094d\u0939\u0947\u0902 \u0926\u093f\u0916\u093e\u0908 \u0926\u0947\u0917\u093e\u0964", "\u092a\u0939\u0932\u0947 \u0905\u092a\u0928\u093e \u0938\u0941\u091d\u093e\u0935 \u0932\u093f\u0916\u0947\u0902\u0964"]};
+  function suggestPage(t) {
+    var G = SGT[lang] || SGT.en;
+    return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(G[0]) + '</h2><p>' + esc(G[1]) + '</p>' +
+      '<textarea id="sg-text" class="sg-text" dir="auto" rows="6" maxlength="1500" placeholder="' + esc(G[2]) + '" aria-label="' + esc(G[0]) + '"></textarea>' +
+      '<p><button type="button" class="btn" id="sg-send" data-empty="' + esc(G[5]) + '">' + esc(G[3]) + '</button></p><p class="sg-note">' + esc(G[4]) + '</p></section>';
+  }
   function reportingPage(t) {
     var RP = { en: ['Reporting', 'Daily Observations', 'Report a Hazard', 'Open the form', 'Report a Near Miss'], ar: ['\u0627\u0644\u0625\u0628\u0644\u0627\u063a', '\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u064a\u0648\u0645\u064a\u0629', '\u0625\u0628\u0644\u0627\u063a \u0639\u0646 \u062e\u0637\u0631', '\u0627\u0641\u062a\u062d \u0627\u0644\u0646\u0645\u0648\u0630\u062c', '\u0627\u0644\u0625\u0628\u0644\u0627\u063a \u0639\u0646 \u062d\u0627\u062f\u062b \u0648\u0634\u064a\u0643 (Near Miss)'], hi: ['\u0930\u093f\u092a\u094b\u0930\u094d\u091f\u093f\u0902\u0917', '\u0926\u0948\u0928\u093f\u0915 \u0928\u093f\u0930\u0940\u0915\u094d\u0937\u0923', '\u0916\u0924\u0930\u0947 \u0915\u0940 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902', '\u092b\u093c\u0949\u0930\u094d\u092e \u0916\u094b\u0932\u0947\u0902', '\u0928\u093f\u092f\u0930 \u092e\u093f\u0938 \u0915\u0940 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902'] }[lang] || ['Reporting', 'Daily Observations', 'Report a Hazard', 'Open the form', 'Report a Near Miss'];
     var os = t.sections.filter(function (x) { return x[0] === '/observations'; })[0];
@@ -95,7 +102,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=106" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=106">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=107" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=107">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + '</section>';
@@ -194,6 +201,7 @@
     var idx = [], i;
     function add(route, title, sub, extra) { idx.push({ route: route, title: title, sub: sub || '', hay: norm([title, sub, extra].join(' ')) }); }
     add('/', t.navAbout, '', 'home ' + allT('navAbout'));
+    add('/suggest', (SGT[lang] || SGT.en)[0], '', 'suggestion suggestions feedback idea \u0627\u0642\u062a\u0631\u0627\u062d \u0631\u0623\u064a \u0633\u0644\u0627\u0645\u0629 \u0938\u0941\u091d\u093e\u0935 ' + SGT.en[0] + ' ' + SGT.ar[0] + ' ' + SGT.hi[0]);
     add('/reporting', t.navReportShort, '', 'hazard report near miss reporting \u0627\u0644\u0625\u0628\u0644\u0627\u063a \u0631\u093f\u092a\u094b\u0930\u094d\u091f\u093f\u0902\u0917 ' + allT('navReportShort'));
     t.sections.forEach(function (s, n) {
       var all = ['en', 'ar', 'hi'].map(function (l) { return S.T[l].sections[n] ? S.T[l].sections[n].join(' ') : ''; }).join(' ');
@@ -246,6 +254,7 @@
     '/photos': { l: { en: 'Project Photos', ar: '\u0635\u0648\u0631 \u0627\u0644\u0645\u0634\u0631\u0648\u0639', hi: '\u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0915\u0940 \u0924\u0938\u094d\u0935\u0940\u0930\u0947\u0902' }, i: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M21 17l-5-5-9 8"/>' },
     '/tbt': { l: { en: 'Toolbox Talks', ar: '\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629', hi: '\u091f\u0942\u0932\u092c\u0949\u0915\u094d\u0938 \u091f\u0949\u0915' }, i: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>' },
     '/reporting': { l: { en: 'Reporting', ar: '\u0627\u0644\u0625\u0628\u0644\u0627\u063a', hi: '\u0930\u093f\u092a\u094b\u0930\u094d\u091f\u093f\u0902\u0917' }, i: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>' },
+    '/suggest': { l: { en: 'Your Suggestions', ar: '\u0631\u0623\u064a\u0643 \u0648\u0627\u0642\u062a\u0631\u0627\u062d\u0643', hi: '\u0906\u092a\u0915\u0947 \u0938\u0941\u091d\u093e\u0935' }, i: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>' },
     '/contact': { l: { en: 'Contact Us', ar: '\u0627\u062a\u0635\u0644 \u0628\u0646\u0627', hi: '\u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0902' }, i: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>' }
   };
   function render() {
@@ -257,8 +266,8 @@
     document.getElementById('burger-label').textContent = t.menu;
     srchLabels(); if (!srchEl.hidden) doSearch();
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
-    var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
-    var ord = ['/ro', '/policies', '/tdp', '/report', '/documents', '/permits', '/observations', '/photos', '/tbt', '/contact'];
+    var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false], ['/suggest', '', false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
+    var ord = ['/ro', '/policies', '/tdp', '/report', '/documents', '/permits', '/observations', '/photos', '/tbt', '/contact', '/suggest'];
     items = items.filter(function (i) { return i[0] !== '/'; }).sort(function (x, y) { return ord.indexOf(x[0]) - ord.indexOf(y[0]); });
     menu.setAttribute('aria-label', t.navLabel);
     items = items.filter(function (i) { return i[0] !== '/tdp'; });
@@ -266,12 +275,13 @@
     var cur = r === '/tdp' ? '/ro' : (r === '/report' || r === '/observations') ? '/reporting' : r;
     menu.innerHTML = items.map(function (i) { var m = MENU[i[0]]; return '<a href="#' + i[0] + '"' + (i[0] === cur ? ' class="cur"' : '') + '><svg class="mi" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m.i + '</svg><span>' + esc(m.l[lang] || m.l.en) + '</span></a>'; }).join('');
     var body, sec = t.sections.filter(function (s) { return s[0] === r; })[0];
-    if (r === '/reporting') body = reportingPage(t);
+    if (r === '/suggest') body = suggestPage(t);
+    else if (r === '/reporting') body = reportingPage(t);
     else if (r === '/report') body = report(t);
     else if (r === '/contact') body = contact(t);
     else if (sec) body = (r === '/tbt' ? tbt(t, sec) : section(t, sec));
     else body = home(t);
-    document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/reporting' || r === '/contact' || sec))); app.innerHTML = body; startShow();
+    document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/reporting' || r === '/suggest' || r === '/contact' || sec))); app.innerHTML = body; startShow();
     var ft = document.getElementById('foot'); ft.textContent = t.closing; var la = document.createElement('a'); la.href = S.linkedinUrl; la.target = '_blank'; la.rel = 'noopener'; la.setAttribute('aria-label', t.linkedin); la.title = t.linkedin; la.innerHTML = '<span class="fu">' + esc({ en: 'Follow us', ar: '\u062a\u0627\u0628\u0639\u0646\u0627', hi: '\u0939\u092e\u0947\u0902 \u092b\u093c\u0949\u0932\u094b \u0915\u0930\u0947\u0902' }[lang] || 'Follow us') + '</span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM11 9.6h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-3.9c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.2V18H11z"/></svg>'; la.className = 'foot-li'; ft.appendChild(la);
     var dq = document.getElementById('doc-q'); if (dq) dq.addEventListener('input', function () {
       var q = norm(dq.value).split(/\s+/).filter(Boolean), any = false;
@@ -432,3 +442,11 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
   new MutationObserver(wrap).observe(app, { childList: true });
   wrap();
 })();
+
+/* v107 suggestions send */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('#sg-send'); if (!b) return;
+  var ta = document.getElementById('sg-text'), txt = (ta.value || '').trim();
+  if (!txt) { alert(b.getAttribute('data-empty')); ta.focus(); return; }
+  window.open('https://wa.me/97470522691?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+});
