@@ -45,7 +45,7 @@
     hi: { t: 'साइट आँकड़े', total: 'कुल विज़िट (प्रति सत्र एक बार)', live: 'अभी ऑनलाइन', dev: 'डिवाइस', mode: 'कैसे खोला', lang: 'भाषा', android: 'एंड्रॉइड', ios: 'iPhone / iPad', desktop: 'कंप्यूटर', other: 'अन्य', app: 'इंस्टॉल किया ऐप', browser: 'ब्राउज़र', en: 'अंग्रेज़ी', ar: 'अरबी', hi: 'हिंदी', note: 'आँकड़े लगभग हैं। आपके फ़ोन की विज़िट नहीं गिनी जातीं।', close: 'बंद करें' }
   };
   function panel() {
-    try { localStorage.setItem('hse-owner', '1'); } catch (e) {}
+    try { localStorage.setItem('hse-owner', sk); } catch (e) {}
     var l = 'en'; try { l = localStorage.getItem('hse-lang') || 'en'; } catch (e) {} if (!T[l]) l = 'en'; var t = T[l];
     var el = document.createElement('div'); el.id = 'stats-panel'; el.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
     el.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:#f4f6f9;color:#1a2433;font:16px/1.5 system-ui,sans-serif;padding:16px';
@@ -70,7 +70,16 @@
       } catch (e) { document.getElementById('st-body').textContent = 'Error'; }
     });
   }
+  function ownerBtn() {
+    var k = ''; try { k = localStorage.getItem('hse-owner') || ''; } catch (e) {}
+    if (k.length < 6 || sk) return;
+    var a = document.createElement('a'); a.id = 'stats-btn'; a.href = location.pathname + '?stats=' + encodeURIComponent(k); a.setAttribute('aria-label', 'Statistics');
+    a.style.cssText = 'position:fixed;inset-inline-start:10px;bottom:calc(74px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;background:#1a3a6b;color:#fff;display:flex;align-items:center;justify-content:center;z-index:60;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.3)';
+    a.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>';
+    document.body.appendChild(a);
+  }
   function start() {
+    ownerBtn();
     if (sk && window.crypto && crypto.subtle) {
       crypto.subtle.digest('SHA-256', new TextEncoder().encode(sk)).then(function (b) {
         var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
