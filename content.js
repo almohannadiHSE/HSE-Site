@@ -325,6 +325,7 @@ window.SITE={
   {
    "id": 4,
    "src": "assets/tbt-wild-animals.jpg",
+   "pdf": "assets/tbt-wild-animals.pdf",
    "ref": "MAJV-ENV-TBT-25",
    "rev": "01",
    "date": "08-11-2026",
