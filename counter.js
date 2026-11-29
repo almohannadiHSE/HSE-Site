@@ -1,0 +1,82 @@
+/* Visitor counter (Firebase Realtime Database). Records only; nothing is shown to visitors. Failure never affects the page. */
+(function () {
+  var DB = 'https://hse-rf002-site-default-rtdb.firebaseio.com', HASH = '711b50b8d078d7a71682430514555a8f2f9be33d42a5e74107aa85bedaf90e68', V = '10.12.2';
+  var qs = new URLSearchParams(location.search), sk = qs.get('stats');
+  function load(cb) {
+    var n = 0, f = function () { if (++n === 2) cb(); };
+    ['firebase-app-compat.js', 'firebase-database-compat.js'].forEach(function (s) {
+      var e = document.createElement('script'); e.src = 'https://www.gstatic.com/firebasejs/' + V + '/' + s; e.async = true; e.onload = f; e.onerror = function () {}; document.head.appendChild(e);
+    });
+  }
+  function db() { if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB }); return firebase.database(); }
+  function device() {
+    var u = navigator.userAgent || '';
+    if (/Android/i.test(u)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Windows|Macintosh|Linux|CrOS/i.test(u)) return 'desktop';
+    return 'other';
+  }
+  function mode() { return ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) ? 'app' : 'browser'; }
+  function lang() { var l = 'en'; try { l = localStorage.getItem('hse-lang') || 'en'; } catch (e) {} return /^(en|ar|hi)$/.test(l) ? l : 'other'; }
+  function track() {
+    try { if (localStorage.getItem('hse-owner')) return; } catch (e) {}
+    load(function () {
+      try {
+        var d = db(), inc = firebase.database.ServerValue.increment(1), seen = false;
+        try { seen = sessionStorage.getItem('hse-cnt') === '1'; } catch (e) {}
+        if (!seen) {
+          try { sessionStorage.setItem('hse-cnt', '1'); } catch (e) {}
+          d.ref('stats/total').set(inc);
+          d.ref('stats/breakdown/device/' + device()).set(inc);
+          d.ref('stats/breakdown/mode/' + mode()).set(inc);
+          d.ref('stats/breakdown/lang/' + lang()).set(inc);
+        }
+        var id = ''; var a = new Uint8Array(12); (window.crypto || {}).getRandomValues && crypto.getRandomValues(a);
+        for (var i = 0; i < a.length; i++) id += ('0' + (a[i] % 36).toString(36)).slice(-1);
+        id = 'v' + Date.now().toString(36) + id;
+        var me = d.ref('stats/online/' + id);
+        d.ref('.info/connected').on('value', function (s) { if (s.val() === true) { me.onDisconnect().remove(); me.set(true); } });
+      } catch (e) {}
+    });
+  }
+  var T = {
+    en: { t: 'Site statistics', total: 'Total visits (once per session)', live: 'Online now', dev: 'Device', mode: 'Opened as', lang: 'Language', android: 'Android', ios: 'iPhone / iPad', desktop: 'Computer', other: 'Other', app: 'Installed app', browser: 'Browser', en: 'English', ar: 'Arabic', hi: 'Hindi', note: 'Approximate numbers. Visits from your own phone are not counted.', close: 'Close' },
+    ar: { t: 'إحصائيات الموقع', total: 'إجمالي الزيارات (مرة لكل جلسة)', live: 'متصل الآن', dev: 'الجهاز', mode: 'طريقة الفتح', lang: 'اللغة', android: 'أندرويد', ios: 'آيفون / آيباد', desktop: 'كمبيوتر', other: 'أخرى', app: 'تطبيق مثبّت', browser: 'متصفح', en: 'الإنجليزية', ar: 'العربية', hi: 'الهندية', note: 'الأرقام تقريبية. زياراتك من هاتفك لا تُحسب.', close: 'إغلاق' },
+    hi: { t: 'साइट आँकड़े', total: 'कुल विज़िट (प्रति सत्र एक बार)', live: 'अभी ऑनलाइन', dev: 'डिवाइस', mode: 'कैसे खोला', lang: 'भाषा', android: 'एंड्रॉइड', ios: 'iPhone / iPad', desktop: 'कंप्यूटर', other: 'अन्य', app: 'इंस्टॉल किया ऐप', browser: 'ब्राउज़र', en: 'अंग्रेज़ी', ar: 'अरबी', hi: 'हिंदी', note: 'आँकड़े लगभग हैं। आपके फ़ोन की विज़िट नहीं गिनी जातीं।', close: 'बंद करें' }
+  };
+  function panel() {
+    try { localStorage.setItem('hse-owner', '1'); } catch (e) {}
+    var l = 'en'; try { l = localStorage.getItem('hse-lang') || 'en'; } catch (e) {} if (!T[l]) l = 'en'; var t = T[l];
+    var el = document.createElement('div'); el.id = 'stats-panel'; el.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    el.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:#f4f6f9;color:#1a2433;font:16px/1.5 system-ui,sans-serif;padding:16px';
+    el.innerHTML = '<div style="max-width:560px;margin:0 auto"><h2 style="margin:4px 0 14px">' + t.t + '</h2><div id="st-body">...</div><p style="font-size:13px;opacity:.7">' + t.note + '</p><a href="' + location.pathname + '" style="display:inline-block;margin-top:8px;padding:10px 18px;border-radius:10px;background:#1a3a6b;color:#fff;text-decoration:none">' + t.close + '</a></div>';
+    document.body.appendChild(el);
+    var card = function (a, b) { return '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin:0 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.1);display:flex;justify-content:space-between;gap:10px"><span>' + a + '</span><b>' + b + '</b></div>'; };
+    var data = { total: null, online: null, br: {} };
+    function draw() {
+      var h = card(t.total, data.total == null ? 0 : data.total) + card(t.live, data.online == null ? 0 : data.online);
+      [['device', t.dev], ['mode', t.mode], ['lang', t.lang]].forEach(function (g) {
+        var o = data.br[g[0]] || {}, ks = Object.keys(o); if (!ks.length) return;
+        h += '<h3 style="margin:16px 0 8px;font-size:15px">' + g[1] + '</h3>' + ks.sort(function (x, y) { return o[y] - o[x]; }).map(function (k) { return card(t[k] || k, o[k]); }).join('');
+      });
+      document.getElementById('st-body').innerHTML = h;
+    }
+    load(function () {
+      try {
+        var d = db();
+        d.ref('stats/total').on('value', function (s) { data.total = s.val(); draw(); });
+        d.ref('stats/online').on('value', function (s) { data.online = s.numChildren(); draw(); });
+        d.ref('stats/breakdown').on('value', function (s) { data.br = s.val() || {}; draw(); });
+      } catch (e) { document.getElementById('st-body').textContent = 'Error'; }
+    });
+  }
+  function start() {
+    if (sk && window.crypto && crypto.subtle) {
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(sk)).then(function (b) {
+        var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+        if (h === HASH) panel(); else track();
+      }, track);
+    } else track();
+  }
+  if (document.readyState === 'complete') setTimeout(start, 800); else window.addEventListener('load', function () { setTimeout(start, 800); });
+})();
