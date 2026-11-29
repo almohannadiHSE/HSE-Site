@@ -410,6 +410,18 @@ window.SITE={
  },
  "tbt": [
   {
+   "id": 5,
+   "src": "assets/tbt-adverse-weather.jpg",
+   "pdf": "assets/tbt-adverse-weather.pdf",
+   "ref": "MAJV-ENV-TBT-26",
+   "rev": "01",
+   "date": "15-11-2026",
+   "en": "Environmental Toolbox Talk: Adverse Weather Hazards and Precautions",
+   "ar": "حديث بيئي (Toolbox Talk): مخاطر الطقس السيئ والاحتياطات",
+   "hi": "पर्यावरण टूलबॉक्स टॉक: प्रतिकूल मौसम के खतरे और सावधानियाँ",
+   "bn": "Environmental Toolbox Talk: Adverse Weather Hazards and Precautions"
+  },
+  {
    "id": 4,
    "src": "assets/tbt-wild-animals.jpg",
    "pdf": "assets/tbt-wild-animals.pdf",
