@@ -33,8 +33,8 @@ window.SITE={
     ],
     [
      "/ro",
-     "RO",
-     "RO permit copy."
+     "RO (Road Opening) & TDP (Traffic Diversion Plan)",
+     "RO (Road Opening) permit copy."
     ],
     [
      "/tbt",
@@ -48,8 +48,8 @@ window.SITE={
     ],
     [
      "/tdp",
-     "TDP",
-     "TDP files you can open or download."
+     "Traffic Diversion Plan (TDP)",
+     "Traffic Diversion Plan (TDP) files you can open or download."
     ],
     [
      "/photos",
