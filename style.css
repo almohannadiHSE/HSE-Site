@@ -411,3 +411,12 @@ html.dark .hp { background:#0c1a30; border:1px solid #2f3a4d; }
 .sp-bar { animation:spBar .5s .5s ease forwards; }
 #splash h2 { animation:spUp .6s .8s ease forwards; }
 #splash p { animation:spUp .6s 1.3s ease forwards; }
+/* v99 emergency contacts */
+.emg { display:flex; flex-direction:column; gap:10px; margin:6px 0 16px; }
+.emg-h { margin:0; font-size:18px; color:var(--navy,#1a3a6b); text-transform:none; }
+.emg-c { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:54px; padding:10px 16px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink2); text-decoration:none; font-size:16px; }
+.emg-c b { font-size:20px; color:var(--navy,#1a3a6b); letter-spacing:.02em; }
+.emg-c.red { border-color:#e5484d; background:#fff5f5; } .emg-c.red b { color:#c8252b; }
+a.emg-c:active { transform:scale(.98); }
+html.dark .emg-c { background:#1a2230; border-color:#2f3a4d; color:#aab4c3; } html.dark .emg-c b, html.dark .emg-h { color:#cfe0f5; }
+html.dark .emg-c.red { background:#3a1d20; border-color:#a33a40; } html.dark .emg-c.red b { color:#ff8a8f; }

@@ -323,6 +323,16 @@ window.SITE={
  },
  "tbt": [
   {
+   "id": 4,
+   "src": "assets/tbt-wild-animals.jpg",
+   "ref": "MAJV-ENV-TBT-25",
+   "rev": "01",
+   "date": "08-11-2026",
+   "en": "Environmental Toolbox Talk: Wild Animals",
+   "ar": "حديث بيئي (Toolbox Talk): الحيوانات البرية",
+   "hi": "पर्यावरण टूलबॉक्स टॉक: जंगली जानवर"
+  },
+  {
    "id": 1,
    "src": "assets/tbt-comfortable.jpg",
    "en": "Safety moment: Don’t get too comfortable",
