@@ -376,3 +376,9 @@ html.sp-on, html.sp-on body { overflow:hidden; }
 .ban h2::after { content:""; position:absolute; bottom:0; inset-inline-start:0; width:56px; height:4px; border-radius:2px; background:linear-gradient(90deg,#ff9a3c,#ffc83d); }
 html.dark .ban { background-color:#0c1a30; }
 html.dark .ban .label { color:#8fb3e0 !important; }
+/* v92 faster splash */
+#splash { transition:opacity .4s ease; cursor:pointer; }
+.sp-logos { animation:spUp .4s .05s ease forwards; }
+.sp-bar { animation:spBar .3s .2s ease forwards; }
+#splash h2 { animation:spUp .4s .25s ease forwards; }
+#splash p { animation:spUp .4s .45s ease forwards; }
