@@ -420,3 +420,11 @@ html.dark .hp { background:#0c1a30; border:1px solid #2f3a4d; }
 a.emg-c:active { transform:scale(.98); }
 html.dark .emg-c { background:#1a2230; border-color:#2f3a4d; color:#aab4c3; } html.dark .emg-c b, html.dark .emg-h { color:#cfe0f5; }
 html.dark .emg-c.red { background:#3a1d20; border-color:#a33a40; } html.dark .emg-c.red b { color:#ff8a8f; }
+/* v102 home emergency numbers */
+.hc-tels { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+.hc-tel { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:46px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:#f6f8fb; color:var(--ink2); text-decoration:none; font-size:15px; }
+.hc-tel b { font-size:18px; color:var(--navy,#1a3a6b); letter-spacing:.02em; }
+.hc-tel.red { border-color:#e5484d; background:#fff5f5; } .hc-tel.red b { color:#c8252b; }
+a.hc-tel:active { transform:scale(.98); }
+html.dark .hc-tel { background:#222c3d; border-color:#2f3a4d; color:#aab4c3; } html.dark .hc-tel b { color:#cfe0f5; }
+html.dark .hc-tel.red { background:#3a1d20; border-color:#a33a40; } html.dark .hc-tel.red b { color:#ff8a8f; }
