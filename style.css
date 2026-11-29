@@ -405,3 +405,9 @@ a.hc:active { transform:scale(.98); }
 @media (min-width:760px) { .hcom { grid-template-columns:repeat(5,1fr); } .hcom > :last-child:nth-child(odd) { grid-column:auto; } .hpri { grid-template-columns:repeat(4,1fr); } .hhero { padding:60px 24px 54px; } .hhero h2 { font-size:40px; } .hhero p { font-size:19px; } }
 html.dark .hc { background:#1a2230; border-color:#2f3a4d; color:#aab4c3; } html.dark .hc b, html.dark .hsec-h { color:#cfe0f5; }
 html.dark .hp { background:#0c1a30; border:1px solid #2f3a4d; }
+/* v94 splash about 3s */
+#splash { transition:opacity .5s ease; }
+.sp-logos { animation:spUp .6s .1s ease forwards; }
+.sp-bar { animation:spBar .5s .5s ease forwards; }
+#splash h2 { animation:spUp .6s .8s ease forwards; }
+#splash p { animation:spUp .6s 1.3s ease forwards; }
