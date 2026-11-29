@@ -315,3 +315,8 @@ html.dark .lbv .lbv-x { background:#e8ecf3; }
 .inst-card button { min-height:44px; min-width:140px; border:0; border-radius:8px; background:var(--navy); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
 html.dark .inst-card { background:#1a2230; color:#e8ecf3; } html.dark .inst-card h3 { color:#9cc3f5; } html.dark .inst-card .it { color:#8fbbf0; }
 html.dark .inst-card button, html.dark .inst-card .ii { background:#2a5a96; }
+
+/* v84 share tiles and copied toast */
+.menu a.shr { cursor:pointer; }
+#shr-toast { position:fixed; left:50%; bottom:calc(64px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:130; background:#1d2433; color:#fff; padding:10px 18px; border-radius:22px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,.35); max-width:90vw; text-align:center; }
+html.dark #shr-toast { background:#e8ecf3; color:#11161f; }
