@@ -10,7 +10,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=108)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=109)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -61,11 +61,12 @@
     document.addEventListener('keydown', key); document.body.appendChild(lb); show(i);
   }
   var SGT = {"en": ["Your Suggestions", "Have an idea to make our work safer? Write it below, in any language.", "Type your suggestion here...", "Send on WhatsApp", "This opens WhatsApp with your message ready to send to the HSE officer. Your WhatsApp number will be visible to him.", "Please write your suggestion first."], "ar": ["\u0631\u0623\u064a\u0643 \u0648\u0627\u0642\u062a\u0631\u0627\u062d\u0643", "\u0647\u0644 \u0644\u062f\u064a\u0643 \u0641\u0643\u0631\u0629 \u062a\u062c\u0639\u0644 \u0627\u0644\u0639\u0645\u0644 \u0623\u0643\u062b\u0631 \u0623\u0645\u0627\u0646\u064b\u0627\u061f \u0627\u0643\u062a\u0628\u0647\u0627 \u0647\u0646\u0627 \u0628\u0623\u064a \u0644\u063a\u0629 \u062a\u0641\u0636\u0644\u0647\u0627.", "\u0627\u0643\u062a\u0628 \u0627\u0642\u062a\u0631\u0627\u062d\u0643 \u0647\u0646\u0627...", "\u0625\u0631\u0633\u0627\u0644 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628", "\u0633\u064a\u0641\u062a\u062d \u0648\u0627\u062a\u0633\u0627\u0628 \u0648\u0631\u0633\u0627\u0644\u062a\u0643 \u062c\u0627\u0647\u0632\u0629 \u0644\u0644\u0625\u0631\u0633\u0627\u0644 \u0625\u0644\u0649 \u0645\u0633\u0624\u0648\u0644 \u0627\u0644\u0633\u0644\u0627\u0645\u0629. \u0633\u064a\u0638\u0647\u0631 \u0631\u0642\u0645 \u0648\u0627\u062a\u0633\u0627\u0628 \u0627\u0644\u062e\u0627\u0635 \u0628\u0643 \u0644\u0647.", "\u0627\u0643\u062a\u0628 \u0627\u0642\u062a\u0631\u0627\u062d\u0643 \u0623\u0648\u0644\u064b\u0627."], "hi": ["\u0906\u092a\u0915\u0947 \u0938\u0941\u091d\u093e\u0935", "\u0915\u093e\u092e \u0915\u094b \u0914\u0930 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u092c\u0928\u093e\u0928\u0947 \u0915\u093e \u0915\u094b\u0908 \u0935\u093f\u091a\u093e\u0930 \u0939\u0948? \u0909\u0938\u0947 \u092f\u0939\u093e\u0901 \u0915\u093f\u0938\u0940 \u092d\u0940 \u092d\u093e\u0937\u093e \u092e\u0947\u0902 \u0932\u093f\u0916\u0947\u0902\u0964", "\u0905\u092a\u0928\u093e \u0938\u0941\u091d\u093e\u0935 \u092f\u0939\u093e\u0901 \u0932\u093f\u0916\u0947\u0902...", "WhatsApp \u092a\u0930 \u092d\u0947\u091c\u0947\u0902", "\u0907\u0938\u0938\u0947 WhatsApp \u0916\u0941\u0932\u0947\u0917\u093e \u0914\u0930 \u0906\u092a\u0915\u093e \u0938\u0902\u0926\u0947\u0936 HSE \u0905\u0927\u093f\u0915\u093e\u0930\u0940 \u0915\u094b \u092d\u0947\u091c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0939\u094b\u0917\u093e\u0964 \u0906\u092a\u0915\u093e WhatsApp \u0928\u0902\u092c\u0930 \u0909\u0928\u094d\u0939\u0947\u0902 \u0926\u093f\u0916\u093e\u0908 \u0926\u0947\u0917\u093e\u0964", "\u092a\u0939\u0932\u0947 \u0905\u092a\u0928\u093e \u0938\u0941\u091d\u093e\u0935 \u0932\u093f\u0916\u0947\u0902\u0964"]};
+  var SGD = {"en": ["Send", "Thank you! Your suggestion was sent.", "Sorry, it could not be sent right now. Please try again in a moment.", "Sending..."], "ar": ["\u0625\u0631\u0633\u0627\u0644", "\u0634\u0643\u0631\u064b\u0627 \u0644\u0643! \u062a\u0645 \u0625\u0631\u0633\u0627\u0644 \u0627\u0642\u062a\u0631\u0627\u062d\u0643.", "\u0639\u0630\u0631\u064b\u0627\u060c \u062a\u0639\u0630\u0631 \u0627\u0644\u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0622\u0646. \u064a\u0631\u062c\u0649 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649 \u0628\u0639\u062f \u0642\u0644\u064a\u0644.", "\u062c\u0627\u0631\u064d \u0627\u0644\u0625\u0631\u0633\u0627\u0644..."], "hi": ["\u092d\u0947\u091c\u0947\u0902", "\u0927\u0928\u094d\u092f\u0935\u093e\u0926! \u0906\u092a\u0915\u093e \u0938\u0941\u091d\u093e\u0935 \u092d\u0947\u091c \u0926\u093f\u092f\u093e \u0917\u092f\u093e\u0964", "\u0915\u094d\u0937\u092e\u093e \u0915\u0930\u0947\u0902, \u0905\u092d\u0940 \u092d\u0947\u091c\u093e \u0928\u0939\u0940\u0902 \u091c\u093e \u0938\u0915\u093e\u0964 \u0915\u0943\u092a\u092f\u093e \u0925\u094b\u0921\u093c\u0940 \u0926\u0947\u0930 \u092c\u093e\u0926 \u092b\u093f\u0930 \u0915\u094b\u0936\u093f\u0936 \u0915\u0930\u0947\u0902\u0964", "\u092d\u0947\u091c\u093e \u091c\u093e \u0930\u0939\u093e \u0939\u0948..."]};
   function suggestPage(t) {
     var G = SGT[lang] || SGT.en;
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(G[0]) + '</h2><p>' + esc(G[1]) + '</p>' +
       '<textarea id="sg-text" class="sg-text" dir="auto" rows="6" maxlength="1500" placeholder="' + esc(G[2]) + '" aria-label="' + esc(G[0]) + '"></textarea>' +
-      '<p><button type="button" class="btn" id="sg-send" data-empty="' + esc(G[5]) + '">' + esc(G[3]) + '</button></p></section>';
+      '<p><button type="button" class="btn" id="sg-direct" data-empty="' + esc(G[5]) + '" data-ok="' + esc((SGD[lang] || SGD.en)[1]) + '" data-err="' + esc((SGD[lang] || SGD.en)[2]) + '" data-busy="' + esc((SGD[lang] || SGD.en)[3]) + '">' + esc((SGD[lang] || SGD.en)[0]) + '</button></p><p class="sg-msg" id="sg-msg" role="status" aria-live="polite"></p></section>';
   }
   function reportingPage(t) {
     var RP = { en: ['Reporting', 'Daily Observations', 'Report a Hazard', 'Open the form', 'Report a Near Miss'], ar: ['\u0627\u0644\u0625\u0628\u0644\u0627\u063a', '\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u064a\u0648\u0645\u064a\u0629', '\u0625\u0628\u0644\u0627\u063a \u0639\u0646 \u062e\u0637\u0631', '\u0627\u0641\u062a\u062d \u0627\u0644\u0646\u0645\u0648\u0630\u062c', '\u0627\u0644\u0625\u0628\u0644\u0627\u063a \u0639\u0646 \u062d\u0627\u062f\u062b \u0648\u0634\u064a\u0643 (Near Miss)'], hi: ['\u0930\u093f\u092a\u094b\u0930\u094d\u091f\u093f\u0902\u0917', '\u0926\u0948\u0928\u093f\u0915 \u0928\u093f\u0930\u0940\u0915\u094d\u0937\u0923', '\u0916\u0924\u0930\u0947 \u0915\u0940 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902', '\u092b\u093c\u0949\u0930\u094d\u092e \u0916\u094b\u0932\u0947\u0902', '\u0928\u093f\u092f\u0930 \u092e\u093f\u0938 \u0915\u0940 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902'] }[lang] || ['Reporting', 'Daily Observations', 'Report a Hazard', 'Open the form', 'Report a Near Miss'];
@@ -102,7 +103,7 @@
         '<div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=108" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=108">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=109" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=109">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + '</section>';
@@ -443,10 +444,16 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
   wrap();
 })();
 
-/* v107 suggestions send */
+/* v109 direct send */
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('#sg-send'); if (!b) return;
-  var ta = document.getElementById('sg-text'), txt = (ta.value || '').trim();
+  var b = e.target.closest && e.target.closest('#sg-direct'); if (!b || b.disabled) return;
+  var ta = document.getElementById('sg-text'), txt = (ta.value || '').trim(), m = document.getElementById('sg-msg');
   if (!txt) { alert(b.getAttribute('data-empty')); ta.focus(); return; }
-  window.open('https://wa.me/97470522691?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  b.disabled = true; m.className = 'sg-msg'; m.textContent = b.getAttribute('data-busy');
+  fetch('https://ntfy.sh/hse-rf002-sug-4kvzcfzw87td28zpf0o83rxkr3x4', { method: 'POST', body: txt }).then(function (r) {
+    if (!r.ok) throw new Error('http ' + r.status);
+    m.className = 'sg-msg ok'; m.textContent = b.getAttribute('data-ok'); ta.value = '';
+  }).catch(function () {
+    m.className = 'sg-msg err'; m.textContent = b.getAttribute('data-err');
+  }).then(function () { b.disabled = false; });
 });

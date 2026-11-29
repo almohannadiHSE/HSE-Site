@@ -435,3 +435,11 @@ html.dark .hc-tel.red { background:#3a1d20; border-color:#a33a40; } html.dark .h
 .sg-text { display:block; width:100%; box-sizing:border-box; min-height:150px; padding:12px; font:inherit; font-size:16px; line-height:1.5; color:var(--ink); background:#fff; border:2px solid #4a78b8; border-radius:12px; resize:vertical; margin:6px 0 14px; }
 .sg-note { color:var(--ink2); font-size:13px; line-height:1.5; }
 html.dark .sg-text { background:#0f1520; color:#e8ecf3; border-color:#4a78b8; }
+
+/* v109 */
+#sg-direct, #sg-send { margin:0 8px 8px 0; }
+html[dir=rtl] #sg-direct, html[dir=rtl] #sg-send { margin:0 0 8px 8px; }
+.sg-msg { font-size:15px; line-height:1.5; min-height:22px; color:var(--ink2); }
+.sg-msg.ok { color:#1b7a3a; font-weight:700; }
+.sg-msg.err { color:#b3261e; font-weight:700; }
+html.dark .sg-msg.ok { color:#6fd68f; } html.dark .sg-msg.err { color:#ff8a80; }
