@@ -1,16 +1,20 @@
 (function () {
   /* v77 always open on Home when the page is opened or reloaded fresh */
-  if (location.hash && location.hash !== "#/") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = "#/"; } }
+  /* v160 a link that names a known section opens it; reloads, other hashes and plain opens still go to Home */
+  var DEEP = /^#\/(ro|tdp|report|reporting|documents|permits|observations|photos|maps|tbt|quiz|ppe|contact|suggest|articles(\/[a-z0-9-]+)?)$/;
+  var navT = ''; try { navT = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+  if (location.hash && location.hash !== "#/" && !(navT === 'navigate' && DEEP.test(location.hash))) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = "#/"; } }
   var S = window.SITE, app = document.getElementById('app'), menu = document.getElementById('menu');
   var lang = localStorage.getItem('hse-lang') || 'en';
   var inside = true;
   var sections = function (t) { return t.sections; };
+  function capOf(src) { var c = S.captions && S.captions[src]; return c && typeof c === 'object' ? (c[lang] || c.en) : c; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function route() { var h = location.hash.replace(/^#/, '') || '/'; return h; }
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=159)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=160)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -18,7 +22,7 @@
   function home(t) {
     var HE = window.__homeExtra(lang);
     return HE.hero + '<section class="show" aria-roledescription="carousel" aria-label="' + esc(t.title) + '"><h1 class="show-title">' + esc(({ en: 'HSE \u2013 Safety First, Everyone\u2019s Responsibility', ar: 'HSE \u2013 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0623\u0648\u0644\u0627\u064b\u060c \u0645\u0633\u0624\u0648\u0644\u064a\u0629 \u0627\u0644\u062c\u0645\u064a\u0639', hi: 'HSE \u2013 \u0938\u0941\u0930\u0915\u094d\u0937\u093e \u092a\u0939\u0932\u0947, \u0939\u0930 \u0915\u093f\u0938\u0940 \u0915\u0940 \u091c\u093c\u093f\u092e\u094d\u092e\u0947\u0926\u093e\u0930\u0940', bn: "HSE – আগে নিরাপত্তা, প্রত্যেকের দায়িত্ব" })[lang]) + '</h1><div class="show-box" id="show-box">' +
-      S.slides.map(function (src, n) { return '<div class="sl" style="--bg:url(' + src + ')"><img src="' + src + '" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '"' + (n ? ' loading="lazy"' : '') + '></div>'; }).join('') +
+      S.slides.map(function (src, n) { return '<div class="sl" style="--bg:url(' + src + ')"><img src="' + src + '" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '"' + (n ? ' loading="lazy"' : '') + '></div>'; }).join('') +
       '</div><p class="show-cap" id="show-cap">' + '' + '</p><div class="show-dots" id="show-dots">' + S.slides.map(function (x, i) { return i; }).map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + (n + 1) + '"' + (n ? '' : ' class="on"') + '></button>'; }).join('') + '</div></section>' + HE.rest;
   }
   function startShow() {
@@ -117,7 +121,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=159" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=159">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=160" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=160">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -159,7 +163,7 @@
         '<h3 class="subh">' + esc(ROH[lang] || ROH.en) + '</h3><div id="ro-list">' + roCards(t, '') + '</div></div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=159" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=159">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=160" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=160">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'], bn: ["নোট", "সংরক্ষিত পারমিট কপির সিস্টেমের লিংক পরে যোগ করা হবে।"] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + '</section>';
@@ -488,7 +492,7 @@
     hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964'], bn: ["ভিডিও দেখুন: HSE পরিচিতি", "বন্ধ করুন", "এই ভিডিওটি ইংরেজিতে।"]
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=159', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=159' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=160', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=160' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
