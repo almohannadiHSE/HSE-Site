@@ -57,7 +57,7 @@
     function draw() {
       var h = card(t.total, data.total == null ? 0 : data.total) + card(t.live, data.online == null ? 0 : data.online);
       var E = T.en, loc = l === 'ar' ? 'ar-QA-u-nu-latn' : 'en-GB';
-      h += card(t.lastv || E.lastv, data.last ? '<bdi dir="ltr">' + new Date(data.last).toLocaleString(loc, { timeZone: 'Asia/Qatar', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) + '</bdi>' : '-');
+      h += card(t.lastv || E.lastv, data.last ? '<bdi dir="' + (l === 'ar' ? 'rtl' : 'ltr') + '">' + new Date(data.last).toLocaleString(loc, { timeZone: 'Asia/Qatar', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) + '</bdi>' : '-');
       var dk = Object.keys(data.daily || {}).sort().reverse();
       h += '<h3 style="margin:16px 0 8px;font-size:15px">' + (t.perday || E.perday) + '</h3>' + (dk.length ? dk.map(function (k) { var p = k.split('-'), dd = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return card('<bdi dir="ltr">' + dd.toLocaleDateString(loc, { timeZone: 'UTC', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) + '</bdi>', data.daily[k]); }).join('') : '') + '<p style="font-size:13px;opacity:.7;margin:0 0 8px">' + (t.nodays || E.nodays) + '</p>';
       [['device', t.dev], ['mode', t.mode], ['lang', t.lang]].forEach(function (g) {
