@@ -11,7 +11,7 @@
       box.addEventListener('click', function () { box.classList.toggle('paused'); });
     }
     box.innerHTML = '<span class="nt-track"></span>';
-    var tr = box.firstChild; tr.textContent = tx; tr.dir = l === 'ar' ? 'rtl' : 'ltr';
+    var tr = box.firstChild; tr.textContent = tx; tr.dir = /[\u0600-\u06FF]/.test(tx) ? 'rtl' : 'ltr';
     var w = tr.scrollWidth + box.clientWidth;
     tr.style.animationDuration = Math.max(8, Math.round(w / 55)) + 's';
   }
