@@ -580,3 +580,16 @@ html.dark .ro-bdg.g { background:#173a26; color:#8be0a8; } html.dark .ro-bdg.y {
 #upd-bar { position:fixed; left:0; right:0; bottom:0; z-index:95; background:#1b6b34; color:#fff; font:inherit; font-size:14px; font-weight:600; padding:12px 14px; border:0; text-align:center; cursor:pointer; }
 body.has-upd { padding-bottom:50px; } body.has-upd.has-off #off-bar { bottom:44px; }
 .ro-fl button bdi { font-weight:700; }
+/* v159 print summary */
+#print-sum { display:none; }
+.ro-prn { margin:0 0 10px; }
+@media print {
+  body.printing-sum > *:not(#print-sum) { display:none !important; }
+  body.printing-sum { padding:0 !important; background:#fff !important; }
+  #print-sum { display:block !important; color:#000; font-family:Arial,sans-serif; padding:10mm; }
+  #print-sum h1 { font-size:20px; margin:0 0 6px; } #print-sum p { margin:0 0 12px; font-size:13px; }
+  #print-sum table { width:100%; border-collapse:collapse; font-size:14px; }
+  #print-sum th, #print-sum td { border:1px solid #444; padding:6px 8px; text-align:start; }
+  #print-sum th { background:#e5e9f0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #print-sum tr.st-x td:last-child { color:#a32a1f; font-weight:700; } #print-sum tr.st-s td:last-child { color:#7a5300; font-weight:700; } #print-sum tr.st-v td:last-child { color:#1b6b34; font-weight:700; }
+}
