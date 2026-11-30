@@ -81,7 +81,7 @@
     var k = ''; try { k = localStorage.getItem('hse-owner') || ''; } catch (e) {}
     if (k.length < 6 || sk) return;
     var a = document.createElement('a'); a.id = 'stats-btn'; a.href = location.pathname + '?stats=' + encodeURIComponent(k); a.setAttribute('aria-label', 'Statistics');
-    a.style.cssText = 'position:fixed;inset-inline-start:10px;bottom:calc(74px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;background:#1a3a6b;color:#fff;display:flex;align-items:center;justify-content:center;z-index:60;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.3)';
+    a.style.cssText = 'position:fixed;inset-inline-start:8px;bottom:calc(6px + env(safe-area-inset-bottom));width:36px;height:36px;border-radius:50%;background:#1a3a6b;color:#fff;display:flex;align-items:center;justify-content:center;z-index:56;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.3)';
     a.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>';
     document.body.appendChild(a);
   }
