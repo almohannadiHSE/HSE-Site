@@ -1,4 +1,4 @@
-:root { --ink:#1d2433; --ink2:#5a6372; --line:#e3e6ec; --bg:#fff; --soft:#f5f7fa; --navy:#1b3f6e; --accent:#e0702b; }
+:root { color-scheme:only light; --ink:#1d2433; --ink2:#5a6372; --line:#e3e6ec; --bg:#fff; --soft:#f5f7fa; --navy:#1b3f6e; --accent:#e0702b; }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 70px; }
 body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Bengali", "Noto Naskh Arabic", sans-serif; color:var(--ink); background:var(--bg); }
@@ -627,3 +627,11 @@ body.has-upd { padding-bottom:50px; } body.has-upd.has-off #off-bar { bottom:44p
   .gal { grid-template-columns:repeat(3,1fr); }
   h3.subh:has(+ #ro-list:empty), h3.subh:has(+ #tdp-list:empty) { display:none; }
 }
+
+/* v166 dark-mode contrast fixes (light look unchanged) */
+.art-t { text-transform:none; font-size:20px; color:var(--navy); }
+.art-h { color:var(--navy); margin:16px 0 4px; }
+.tbt-t { text-transform:none; font-size:18px; color:var(--navy); }
+html.dark .art-t, html.dark .art-h, html.dark .tbt-t, html.dark .mapbar h2, html.dark .ppe thead th { color:#9cc3f5; }
+html.dark .subh2 { border-color:#9cc3f5; }
+html.dark .tdp-z { color:#aab4c3; }
