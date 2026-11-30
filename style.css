@@ -528,3 +528,33 @@ html,body{overflow-anchor:none}
 .qz-lb { margin:4px 0 0; padding:0 0 0 24px; } .qz-lb li { padding:5px 0; border-bottom:1px solid #353b49; } .qz-lb li span:first-child { display:inline-block; max-width:55%; overflow-wrap:anywhere; } .qz-lb li span:last-child { float:inline-end; color:#9fb3d6; }
 .qz-lbh { font-weight:700; margin-top:6px; } .qz-none { color:#8a93a6; font-size:.9rem; padding:4px 0; }
 .qz-bd { margin-bottom:6px; }
+html.ov-lock, body.ov-lock { overflow:hidden !important; overscroll-behavior:none; }
+.menu { overscroll-behavior:contain; }
+
+/* home tile icon colours */
+.menu a[href="#/ro"] .mi { color:#0f9b8e !important; }
+html.dark .menu a[href="#/ro"] .mi { color:#4fd1c5 !important; }
+.menu a[href="#/reporting"] .mi { color:#d92d20 !important; }
+html.dark .menu a[href="#/reporting"] .mi { color:#ff7b72 !important; }
+.menu a[href="#/documents"] .mi { color:#1a5fb4 !important; }
+html.dark .menu a[href="#/documents"] .mi { color:#8fbbf0 !important; }
+.menu a[href="#/permits"] .mi { color:#2e9e5b !important; }
+html.dark .menu a[href="#/permits"] .mi { color:#6fd49a !important; }
+.menu a[href="#/photos"] .mi { color:#9c36b5 !important; }
+html.dark .menu a[href="#/photos"] .mi { color:#d9a0ee !important; }
+.menu a[href="#/maps"] .mi { color:#a0522d !important; }
+html.dark .menu a[href="#/maps"] .mi { color:#e6aa80 !important; }
+.menu a[href="#/tbt"] .mi { color:#4f46e5 !important; }
+html.dark .menu a[href="#/tbt"] .mi { color:#a5a0ff !important; }
+.menu a[href="#/ppe"] .mi { color:#e8590c !important; }
+html.dark .menu a[href="#/ppe"] .mi { color:#ff9a62 !important; }
+.menu a[href="#/articles"] .mi { color:#0b7aa8 !important; }
+html.dark .menu a[href="#/articles"] .mi { color:#5fcdf0 !important; }
+.menu a[href="#/contact"] .mi { color:#d6336c !important; }
+html.dark .menu a[href="#/contact"] .mi { color:#ff8fb1 !important; }
+.menu a[href="#/suggest"] .mi { color:#d4a000 !important; }
+html.dark .menu a[href="#/suggest"] .mi { color:#ffd43b !important; }
+.menu a[href="#/quiz"] .mi { color:#5c940d !important; }
+html.dark .menu a[href="#/quiz"] .mi { color:#a9e34b !important; }
+.menu a#shr .mi { color:#0a8f6a !important; } html.dark .menu a#shr .mi { color:#5ee0b5 !important; }
+.menu a#inst .mi { color:#1c7ed6 !important; } html.dark .menu a#inst .mi { color:#74c0fc !important; }
