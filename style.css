@@ -615,3 +615,15 @@ body.has-upd { padding-bottom:50px; } body.has-upd.has-off #off-bar { bottom:44p
 .mapbar .mapchip { min-height:40px; padding:6px 1px; }
 .ro-doc > .btn, .ro-doc .off-box .off-save, .tbt > .btn { padding:0 8px; font-size:15px; line-height:1.25; }
 .btn.ro-prn { margin:0 0 10px; }
+/* v162 stage B: desktop two-column layout (phone and tablet unchanged) */
+@media (min-width:1100px) {
+  .bar-in, .page, .srch, .show, .hsec { max-width:1240px; }
+  .dgrp, #ro-list, #tdp-list { display:grid; grid-template-columns:1fr 1fr; gap:16px 20px; align-items:start; }
+  .dgrp > h3, .dgrp > p, #ro-list > p, #tdp-list > p, #ro-list > .ro-exp { grid-column:1 / -1; }
+  .dgrp > .ro-doc, #ro-list > .ro-doc, #tdp-list > .ro-doc { margin:0; }
+  .blk:has(> .tbt) { display:grid; grid-template-columns:1fr 1fr; gap:16px 20px; align-items:start; }
+  .blk:has(> .tbt) > :not(.tbt) { grid-column:1 / -1; }
+  .blk:has(> .tbt) > .tbt { margin:0; }
+  .gal { grid-template-columns:repeat(3,1fr); }
+  h3.subh:has(+ #ro-list:empty), h3.subh:has(+ #tdp-list:empty) { display:none; }
+}
