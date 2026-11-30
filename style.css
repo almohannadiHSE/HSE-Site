@@ -558,3 +558,5 @@ html.dark .menu a[href="#/suggest"] .mi { color:#ffd43b !important; }
 html.dark .menu a[href="#/quiz"] .mi { color:#a9e34b !important; }
 .menu a#shr .mi { color:#0a8f6a !important; } html.dark .menu a#shr .mi { color:#5ee0b5 !important; }
 .menu a#inst .mi { color:#1c7ed6 !important; } html.dark .menu a#inst .mi { color:#74c0fc !important; }
+.ro-exp { margin:10px 4px; padding:10px 12px; border-radius:10px; background:#fdeceb; color:#8a1c14; font-weight:600; border:1px solid #f3c2be; }
+html.dark .ro-exp { background:#3a1f1d; color:#ffb4ad; border-color:#6b2f2b; }
