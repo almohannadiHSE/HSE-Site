@@ -52,17 +52,18 @@
     el.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:#f4f6f9;color:#1a2433;font:16px/1.5 system-ui,sans-serif;padding:16px';
     el.innerHTML = '<div style="max-width:560px;margin:0 auto"><h2 style="margin:4px 0 14px">' + t.t + '</h2><div id="st-body">...</div><p style="font-size:13px;opacity:.7">' + t.note + '</p><a href="' + location.pathname + '" style="display:inline-block;margin-top:8px;padding:10px 18px;border-radius:10px;background:#1a3a6b;color:#fff;text-decoration:none">' + t.close + '</a></div>';
     document.body.appendChild(el);
+    var xe = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
     var card = function (a, b) { return '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin:0 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.1);display:flex;justify-content:space-between;gap:10px"><span>' + a + '</span><b>' + b + '</b></div>'; };
     var data = { total: null, online: null, br: {}, daily: {}, last: null };
     function draw() {
-      var h = card(t.total, data.total == null ? 0 : data.total) + card(t.live, data.online == null ? 0 : data.online);
+      var h = card(t.total, xe(data.total == null ? 0 : data.total)) + card(t.live, xe(data.online == null ? 0 : data.online));
       var E = T.en, loc = l === 'ar' ? 'ar-QA-u-nu-latn' : 'en-GB';
       h += card(t.lastv || E.lastv, data.last ? '<bdi dir="' + (l === 'ar' ? 'rtl' : 'ltr') + '">' + new Date(data.last).toLocaleString(loc, { timeZone: 'Asia/Qatar', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) + '</bdi>' : '-');
       var dk = Object.keys(data.daily || {}).sort().reverse();
       h += '<h3 style="margin:16px 0 8px;font-size:15px">' + (t.perday || E.perday) + '</h3>' + (dk.length ? dk.map(function (k) { var p = k.split('-'), dd = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return card('<bdi dir="ltr">' + dd.toLocaleDateString(loc, { timeZone: 'UTC', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) + '</bdi>', data.daily[k]); }).join('') : '') + '<p style="font-size:13px;opacity:.7;margin:0 0 8px">' + (t.nodays || E.nodays) + '</p>';
       [['device', t.dev], ['mode', t.mode], ['lang', t.lang]].forEach(function (g) {
         var o = data.br[g[0]] || {}, ks = Object.keys(o); if (!ks.length) return;
-        h += '<h3 style="margin:16px 0 8px;font-size:15px">' + g[1] + '</h3>' + ks.sort(function (x, y) { return o[y] - o[x]; }).map(function (k) { return card(t[k] || k, o[k]); }).join('');
+        h += '<h3 style="margin:16px 0 8px;font-size:15px">' + g[1] + '</h3>' + ks.sort(function (x, y) { return o[y] - o[x]; }).map(function (k) { return card(xe(t[k] || k), xe(o[k])); }).join('');
       });
       document.getElementById('st-body').innerHTML = h;
     }
