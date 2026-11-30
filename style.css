@@ -593,3 +593,25 @@ body.has-upd { padding-bottom:50px; } body.has-upd.has-off #off-bar { bottom:44p
   #print-sum th { background:#e5e9f0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   #print-sum tr.st-x td:last-child { color:#a32a1f; font-weight:700; } #print-sum tr.st-s td:last-child { color:#7a5300; font-weight:700; } #print-sum tr.st-v td:last-child { color:#1b6b34; font-weight:700; }
 }
+/* v161 stage A: tap targets and one card button layout */
+.show-dots button { position:relative; } .show-dots button::after { content:''; position:absolute; inset:-12px -2px; }
+.mapchip { min-height:40px; }
+.dl { min-height:44px; display:inline-flex; align-items:center; }
+.cap a { display:inline-flex; align-items:center; min-height:40px; padding:0 4px; }
+.ro-fl button { min-height:40px; }
+.ro-doc { display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; }
+.ro-doc > h3, .ro-doc > p, .ro-doc > dl, .ro-doc > div { flex:0 0 100%; margin-top:0; margin-bottom:0; }
+.ro-doc > .btn { flex:1 1 calc(50% - 5px); justify-content:center; text-align:center; margin:0; }
+.ro-doc > .btn:not(.alt) { flex-basis:100%; }
+.ro-doc > .off-box { margin-top:0; } .ro-doc .off-box .btn { width:100%; justify-content:center; margin:0; }
+.ro-doc > .ro-det { margin-top:4px; }
+.ro-doc > .off-box:has(.off-save) { display:contents; }
+.ro-doc .off-box .off-save { flex:1 1 calc(50% - 5px); width:auto; }
+.tbt { display:flex; flex-wrap:wrap; gap:10px; }
+.tbt > * { flex:0 0 100%; margin-top:0; margin-bottom:0; }
+.tbt > .btn { flex:1 1 calc(50% - 5px); justify-content:center; text-align:center; margin:0; }
+.tbt > .btn:not(.alt) { flex-basis:100%; }
+.tbt > .dl, .tbt > p.cap { flex:0 0 100%; }
+.mapbar .mapchip { min-height:40px; padding:6px 1px; }
+.ro-doc > .btn, .ro-doc .off-box .off-save, .tbt > .btn { padding:0 8px; font-size:15px; line-height:1.25; }
+.btn.ro-prn { margin:0 0 10px; }
