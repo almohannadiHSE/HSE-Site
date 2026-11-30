@@ -15,7 +15,7 @@
     hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964'], bn: ["ভিডিও দেখুন: HSE পরিচিতি", "বন্ধ করুন", "এই ভিডিওটি ইংরেজিতে।"]
   };
   window.__videoSection = function (lang) {
-    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=148', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=148' };
+    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=149', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=149' };
     return '<section class="hsec hvid" id="home-video"><h2 class="hsec-h">' + esc(l[0]) + '</h2><div class="hvid-box"><video controls playsinline preload="none" poster="' + s.p + '" src="' + s.v + '"></video></div>' + (l[2] ? '<p class="hvid-note">' + esc(l[2]) + '</p>' : '') + '</section>';
   };
   window.__homeExtra = function (lang) {
