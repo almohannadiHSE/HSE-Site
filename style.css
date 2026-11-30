@@ -490,3 +490,6 @@ html.dark .maptbl tbody tr:nth-child(even) { background:#141b27; }
 .mapblk { scroll-margin-top:calc(var(--stk,118px) + 6px); }
 html.dark .mapbar { background:#161d2a; }
 html[lang="bn"] body { line-height:1.75; }
+
+/* v132 PPE */
+.ppe-w{overflow-x:auto;margin:6px 0 14px}.ppe{width:100%;border-collapse:collapse;font-size:15px}.ppe th,.ppe td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}.ppe thead th{background:var(--soft);color:var(--navy)}.ppe-q{font-weight:700;white-space:nowrap}.ppe-o td{color:var(--ink2)}.ppe-b{display:inline-block;background:#fdecea;color:#b42318;border-radius:10px;padding:0 8px;font-size:13px}.ppe-t td{font-weight:700;background:var(--soft)}html.dark .ppe-b{background:#3a1c1a;color:#ff9b91}
