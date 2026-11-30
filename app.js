@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=164)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=165)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -121,7 +121,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=164" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=164">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=165" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=165">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -163,10 +163,10 @@
         '<h3 class="subh">' + esc(ROH[lang] || ROH.en) + '</h3><div id="ro-list">' + roCards(t, '') + '</div></div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=164" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=164">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=165" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=165">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'], bn: ["নোট", "সংরক্ষিত পারমিট কপির সিস্টেমের লিংক পরে যোগ করা হবে।"] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
-      return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf') + '</section>';
+      return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
     }
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
@@ -253,7 +253,7 @@
     ['letter-pwa-0049273.pdf', 'PWA-PVT/0049273/2026', { en: 'Submission of the Hazard Identification, Assessment and Control Plan', ar: 'تقديم خطة تحديد وتقييم واحتواء المخاطر', hi: 'खतरा पहचान, मूल्यांकन और नियंत्रण योजना जमा करना', bn: "ঝুঁকি শনাক্তকরণ, মূল্যায়ন ও নিয়ন্ত্রণ পরিকল্পনা জমা" }],
     ['letter-pwa-0039606.pdf', 'PWA-PVT/0039606/2026', { en: 'Submission of the Health and Safety Management Plan', ar: 'تقديم خطة إدارة الصحة والسلامة', hi: 'स्वास्थ्य और सुरक्षा प्रबंधन योजना जमा करना', bn: "স্বাস্থ্য ও নিরাপত্তা ব্যবস্থাপনা পরিকল্পনা জমা" }]
   ];
-  function letterCards(t) { return LETTERS.map(function (l) { return docCard(t, l[1] + ': ' + (l[2][lang] || l[2].en), l[0], l[1] + ' ' + l[2].en + ' ' + l[2].ar + ' ' + l[2].hi + ' ' + l[2].bn + ' letter official plan'); }).join(''); }
+  function letterCards(t) { return LETTERS.map(function (l) { return docCard(t, l[1] + ': ' + (l[2][lang] || l[2].en), l[0], l[1] + ' ' + l[2].en + ' ' + l[2].ar + ' ' + l[2].hi + ' ' + l[2].bn + ' letter official plan', l[1] + ': ' + l[2].ar); }).join(''); }
   var LTH = { en: 'Official letters and approved plans', ar: '\u0643\u062a\u0628 \u0631\u0633\u0645\u064a\u0629 \u0648\u062e\u0637\u0637 \u0645\u0639\u062a\u0645\u062f\u0629', hi: '\u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915 \u092a\u0924\u094d\u0930 \u0914\u0930 \u0938\u094d\u0935\u0940\u0915\u0943\u0924 \u092f\u094b\u091c\u0928\u093e\u090f\u0901', bn: "অফিসিয়াল চিঠি ও অনুমোদিত পরিকল্পনা" };
   function lettersBlock(t) { return '<div class="dgrp"><h3 class="subh">' + esc(LTH[lang] || LTH.en) + '</h3>' + letterCards(t) + '</div>'; }
   var PLANT = { en: ['Plant and equipment certificates', 'Files will be added here soon.'], ar: ['\u0634\u0647\u0627\u062f\u0627\u062a \u0627\u0644\u0645\u0639\u062f\u0627\u062a \u0648\u0627\u0644\u0622\u0644\u064a\u0627\u062a', '\u0633\u062a\u064f\u0636\u0627\u0641 \u0627\u0644\u0645\u0644\u0641\u0627\u062a \u0647\u0646\u0627 \u0642\u0631\u064a\u0628\u064b\u0627.'], hi: ['\u092a\u094d\u0932\u093e\u0902\u091f \u0914\u0930 \u0909\u092a\u0915\u0930\u0923 \u092a\u094d\u0930\u092e\u093e\u0923\u092a\u0924\u094d\u0930', '\u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091c\u0932\u094d\u0926 \u0939\u0940 \u092f\u0939\u093e\u0901 \u091c\u094b\u0921\u093c\u0940 \u091c\u093e\u090f\u0901\u0917\u0940\u0964'], bn: ["প্ল্যান্ট ও যন্ত্রপাতির সার্টিফিকেট", "ফাইল শীঘ্রই এখানে যোগ করা হবে।"] };
@@ -266,7 +266,7 @@
   var PLANT_KW = { Compactors: 'Husqvarna LFV100 hand plate compactor', Generators: 'Honda EZ 6500CXS gasoline petrol generator', Equipment: 'mini excavator istimara insurance milling machine bomag truck mounted attenuator TMA sinotruk fitness inspection report' };
   function guidesBlock(t) {
     var kw = ['en', 'ar', 'hi', 'bn'].map(function (l) { return GUIDES[l] + ' ' + WZ[l]; }).join(' ');
-    return '<div class="dgrp"><h3 class="subh">' + esc(GUIDES[lang] || GUIDES.en) + '</h3>' + docCard(t, WZ[lang] || WZ.en, 'work-zone-traffic-management-guide.pdf', kw + ' guide manual traffic management temporary traffic work zone TTM AECOM signs pdf') + docCard(t, TRN.fire[lang] || TRN.fire.en, 'training-fire-prevention.pdf', 'training awareness fire prevention slides presentation pdf') + docCard(t, TRN.exc[lang] || TRN.exc.en, 'training-excavation-safety.pdf', 'training awareness excavation safety trench slides presentation pdf') + docCard(t, TRN.map[lang] || TRN.map.en, 'route-map.pdf', 'route map project road satellite image pdf') + '</div>';
+    return '<div class="dgrp"><h3 class="subh">' + esc(GUIDES[lang] || GUIDES.en) + '</h3>' + docCard(t, WZ[lang] || WZ.en, 'work-zone-traffic-management-guide.pdf', kw + ' guide manual traffic management temporary traffic TTM AECOM signs pdf', WZ.en) + docCard(t, TRN.fire[lang] || TRN.fire.en, 'training-fire-prevention.pdf', 'training awareness fire prevention slides presentation pdf') + docCard(t, TRN.exc[lang] || TRN.exc.en, 'training-excavation-safety.pdf', 'training awareness excavation safety trench slides presentation pdf') + docCard(t, TRN.map[lang] || TRN.map.en, 'route-map.pdf', 'route map project road satellite image pdf') + '</div>';
   }
   function plantBlock(t) {
     var p = PLANT[lang] || PLANT.en, top = ['en', 'ar', 'hi', 'bn'].map(function (l) { return PLANT[l][0]; }).join(' ');
@@ -275,7 +275,7 @@
       return '<div class="dgrp"><h4 class="subh2">' + esc(g.h[lang] || g.h.en) + '</h4>' + g.files.map(function (f) {
         var ti = g.pre ? (g.pre[lang] || g.pre.en) + f[1] : (f[1][lang] || f[1].en);
         var all = ['en', 'ar', 'hi', 'bn'].map(function (l) { return g.pre ? g.pre[l] + f[1] : f[1][l]; }).join(' ');
-        return docCard(t, ti, f[0], top + ' ' + gh + ' ' + all + ' ' + (g.pre ? f[1] : '') + ' ' + (PLANT_KW[g.h.en] || ''));
+        return docCard(t, ti, f[0], top + ' ' + gh + ' ' + all + ' ' + (g.pre ? f[1] : '') + ' ' + (PLANT_KW[g.h.en] || ''), g.pre ? g.pre.en + f[1] : f[1].en);
       }).join('') + '</div>';
     }).join('') + '</div>';
   }
@@ -321,13 +321,13 @@
     if (m.updated) h += '<span>' + esc(L.upd) + ': <bdi dir="ltr">' + esc(m.updated) + '</bdi></span>';
     return h ? '<p class="dmeta">' + h + '</p>' : '';
   }
-  function docCard(t, title, file, hay) {
-    return '<div class="ro-doc" data-hay="' + esc(norm([title, file, hay || ''].join(' '))) + '"><h3>' + esc(title) + '</h3>' + docMeta(file) + '<a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a>' + (DOC_WORD[file] ? ' <a class="btn alt" href="assets/' + DOC_WORD[file] + '" download>' + esc(WORDL[lang] || WORDL.en) + '</a>' : '') + '</div>';
+  function docCard(t, title, file, hay, orig) {
+    return '<div class="ro-doc" data-hay="' + esc(norm([title, file, hay || ''].join(' '))) + '"><h3>' + esc(title) + '</h3>' + (orig && orig !== title ? '<p class="dmeta"><span dir="auto">' + esc(orig) + '</span></p>' : '') + docMeta(file) + '<a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a>' + (DOC_WORD[file] ? ' <a class="btn alt" href="assets/' + DOC_WORD[file] + '" download>' + esc(WORDL[lang] || WORDL.en) + '</a>' : '') + '</div>';
   }
   function docSearchBox() { var L = DOCL[lang] || DOCL.en; return '<label class="zsrch"><span>' + esc(L.sl) + '</span><input type="search" id="doc-q" autocomplete="off" placeholder="' + esc(L.sph) + '"></label>'; }
   function formsBlock(t) {
     var L = DOCL[lang] || DOCL.en, kw = 'forms form pdf ' + L.forms + ' ' + DOCL.ar.forms + ' ' + DOCL.hi.forms;
-    return '<div class="dgrp"><h3 class="subh">' + esc(L.forms) + '</h3>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', kw + ' permit to work PTW ' + IPTW.en + ' ' + IPTW.ar + ' ' + IPTW.hi + ' ' + IPTW.bn) + docCard(t, STARRT[lang] || STARRT.en, 'starrt-talk.pdf', kw + ' starrt task analysis risk reduction ' + STARRT.en + ' ' + STARRT.ar + ' ' + STARRT.hi + ' ' + STARRT.bn) + docCard(t, TBTS[lang] || TBTS.en, 'tool-box-talk.pdf', kw + ' toolbox talk attendance TBT ' + TBTS.en + ' ' + TBTS.ar + ' ' + TBTS.hi + ' ' + TBTS.bn) + docCard(t, DISC[lang] || DISC.en, 'disciplinary-action-form.pdf', kw + ' disciplinary action form warning ' + DISC.en + ' ' + DISC.ar + ' ' + DISC.hi + ' ' + DISC.bn + ' word docx') + '</div>';
+    return '<div class="dgrp"><h3 class="subh">' + esc(L.forms) + '</h3>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', kw + ' permit to work PTW ' + IPTW.en + ' ' + IPTW.ar + ' ' + IPTW.hi + ' ' + IPTW.bn, IPTW.en) + docCard(t, STARRT[lang] || STARRT.en, 'starrt-talk.pdf', kw + ' starrt task analysis risk reduction ' + STARRT.en + ' ' + STARRT.ar + ' ' + STARRT.hi + ' ' + STARRT.bn, STARRT.en) + docCard(t, TBTS[lang] || TBTS.en, 'tool-box-talk.pdf', kw + ' toolbox talk attendance TBT ' + TBTS.en + ' ' + TBTS.ar + ' ' + TBTS.hi + ' ' + TBTS.bn, TBTS.en) + docCard(t, DISC[lang] || DISC.en, 'disciplinary-action-form.pdf', kw + ' disciplinary action form warning ' + DISC.en + ' ' + DISC.ar + ' ' + DISC.hi + ' ' + DISC.bn + ' word docx', DISC.en) + '</div>';
   }
   function tbtMeta(x) {
     if (!x.ref) return '';
@@ -495,7 +495,7 @@
     hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964'], bn: ["ভিডিও দেখুন: HSE পরিচিতি", "বন্ধ করুন", "এই ভিডিওটি ইংরেজিতে।"]
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=164', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=164' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=165', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=165' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
