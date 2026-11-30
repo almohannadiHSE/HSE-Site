@@ -10,7 +10,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=156)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=157)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -117,7 +117,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=156" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=156">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=157" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=157">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -155,11 +155,11 @@
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
     if (s[0] === '/ro') {
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' +
-        '<div id="ro-sec"><label class="zsrch"><span>' + esc(ROL[lang] || ROL.en) + '</span><input type="search" id="ro-zone" inputmode="numeric" autocomplete="off" placeholder="' + esc(SL[lang].zph) + '"></label>' +
+        '<div id="ro-sec"><label class="zsrch"><span>' + esc(ROL[lang] || ROL.en) + '</span><input type="search" id="ro-zone" inputmode="numeric" autocomplete="off" placeholder="' + esc(SL[lang].zph) + '"></label>' + roChips() +
         '<h3 class="subh">' + esc(ROH[lang] || ROH.en) + '</h3><div id="ro-list">' + roCards(t, '') + '</div></div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=156" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=156">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=157" alt="' + esc((S.captions && S.captions[src]) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=157">' + ((S.captions && S.captions[src]) ? '<figcaption>' + esc(S.captions[src]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'], bn: ["নোট", "সংরক্ষিত পারমিট কপির সিস্টেমের লিংক পরে যোগ করা হবে।"] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, 'Internal Permit to Work', 'internal-permit-to-work.pdf') + '</section>';
@@ -178,16 +178,39 @@
   var BASERO = ['843066', '853657', '857187', '846800', '845568', '846917', '846927', '845369', '847651', '847655', '849819', '852274'];
   var EXPL = { en: function (n, d) { return 'RO ' + n + ': Expired on ' + d; }, ar: function (n, d) { return 'RO ' + n + ': \u0627\u0646\u062a\u0647\u0649 \u0641\u064a ' + d; }, hi: function (n, d) { return 'RO ' + n + ': ' + d + ' \u0915\u094b \u0938\u092e\u093e\u092a\u094d\u0924'; }, bn: function (n, d) { return 'RO ' + n + ': ' + d + ' \u09a4\u09be\u09b0\u09bf\u0996\u09c7 \u09ae\u09c7\u09af\u09bc\u09be\u09a6 \u09b6\u09c7\u09b7' ; } };
   function expLine(d) { return '<p class="ro-exp" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">' + esc((EXPL[lang] || EXPL.en)(d[0], d[2])).replace('RO ' + d[0], '<bdi>RO ' + d[0] + '</bdi>').replace(d[2], '<bdi>' + d[2] + '</bdi>') + '</p>'; }
+  var roF = 'all';
+  var RFL = { en: ['All', 'Valid', 'Expiring soon', 'Expired'], ar: ['\u0627\u0644\u0643\u0644', '\u0633\u0627\u0631\u064a', '\u064a\u0646\u062a\u0647\u064a \u0642\u0631\u064a\u0628\u0627', '\u0645\u0646\u062a\u0647\u064a'], hi: ['\u0938\u092d\u0940', '\u0935\u0948\u0927', '\u091c\u0932\u094d\u0926 \u0938\u092e\u093e\u092a\u094d\u0924', '\u0938\u092e\u093e\u092a\u094d\u0924'], bn: ['\u09b8\u09ac', '\u09ac\u09c8\u09a7', '\u09b6\u09c0\u0998\u09cd\u09b0\u0987 \u09b6\u09c7\u09b7 \u09b9\u09ac\u09c7', '\u09ae\u09c7\u09af\u09bc\u09be\u09a6\u09cb\u09a4\u09cd\u09a4\u09c0\u09b0\u09cd\u09a3'] };
+  function roChips() {
+    var L = RFL[lang] || RFL.en, K = ['all', 'v', 's', 'x'];
+    return '<div class="ro-fl" id="ro-fl" role="group">' + K.map(function (k, i) { return '<button type="button" data-rf="' + k + '" aria-pressed="' + (roF === k) + '" class="' + (roF === k ? 'on' : '') + '">' + esc(L[i]) + '</button>'; }).join('') + '</div>';
+  }
+  function daysLeft(d) { return Math.round((dMs(d[2]) - todayMs()) / 86400000); }
+  function roSt(d) { return isExp(d) ? 'x' : daysLeft(d) <= 7 ? 's' : 'v'; }
+  function roBadge(d) {
+    var st = roSt(d), n = daysLeft(d), L = RFL[lang] || RFL.en, txt;
+    if (st === 'v') txt = L[1];
+    else if (st === 'x') txt = L[3];
+    else txt = ({
+      en: n === 0 ? 'Last day' : n + (n === 1 ? ' day left' : ' days left'),
+      ar: n === 0 ? '\u0622\u062e\u0631 \u064a\u0648\u0645' : n === 1 ? '\u0628\u0627\u0642\u064a \u064a\u0648\u0645' : n === 2 ? '\u0628\u0627\u0642\u064a \u064a\u0648\u0645\u0627\u0646' : '\u0628\u0627\u0642\u064a ' + n + ' \u0623\u064a\u0627\u0645',
+      hi: n === 0 ? '\u0906\u0916\u093c\u093f\u0930\u0940 \u0926\u093f\u0928' : n + ' \u0926\u093f\u0928 \u092c\u093e\u0915\u0940',
+      bn: n === 0 ? '\u09b6\u09c7\u09b7 \u09a6\u09bf\u09a8' : n + ' \u09a6\u09bf\u09a8 \u09ac\u09be\u0995\u09bf'
+    })[lang] || (n === 0 ? 'Last day' : n + ' days left');
+    return '<span class="ro-bdg ' + (st === 'v' ? 'g' : st === 's' ? 'y' : 'r') + '">' + esc(txt) + '</span>';
+  }
   function roCards(t, q) {
     var z = (String(q).match(/\d+/g) || []).map(Number);
-    if (!z.length) return '';
+    if (!z.length && roF === 'all') return '';
     var cov = function (d) { return z.every(function (n) { return d[1].indexOf(n) > -1; }); };
-    var list = ROD.filter(function (d) { return cov(d) && !isExp(d); });
-    var exp = list.length ? [] : EXPRO.filter(function (d) { return cov(d) && isExp(d); });
+    var list = ROD.filter(function (d) { return cov(d) && !isExp(d) && (roF === 'all' || roSt(d) === roF); });
+    var exp;
+    if (roF === 'x') { var seen = {}; exp = ROD.concat(EXPRO).filter(function (d) { if (seen[d[0]] || !cov(d) || !isExp(d)) return false; seen[d[0]] = 1; return true; }); }
+    else if (roF === 'all') exp = list.length ? [] : EXPRO.filter(function (d) { return cov(d) && isExp(d); });
+    else exp = [];
     if (!list.length && !exp.length) return '<p class="srch-none">' + esc(SL[lang].znone) + '</p>';
     return exp.map(expLine).join('') + list.map(function (d) {
       var f = 'assets/ro-permit-' + d[0] + '.pdf';
-      return '<div class="ro-doc"><h3>' + esc(t.roNo) + ' ' + d[0] + '</h3>' +
+      return '<div class="ro-doc"><h3>' + esc(t.roNo) + ' ' + d[0] + ' ' + roBadge(d) + '</h3>' +
         '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.roView) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.roDl) + '</a> ' + shareBtn(f, t.roNo + ' ' + d[0]) +
         '<dl class="ro-det"><div><dt>' + esc(t.roNo) + '</dt><dd>' + d[0] + '</dd></div><div><dt>' + esc(t.roEnd) + '</dt><dd>' + d[2] + '</dd></div><div class="wide"><dt>' + esc(t.roZone) + '</dt><dd>' + d[1].join(', ') + '</dd></div></dl></div>';
     }).join('');
@@ -412,6 +435,7 @@
     });
     var tz = document.getElementById('tdp-zone'); if (tz) tz.addEventListener('input', function () { document.getElementById('tdp-list').innerHTML = tdpCards(t, tz.value); var rs = document.getElementById('ro-sec'); if (rs) rs.style.display = tz.value.trim() ? 'none' : ''; });
     var rz = document.getElementById('ro-zone'); if (rz) rz.addEventListener('input', function () { document.getElementById('ro-list').innerHTML = roCards(t, rz.value); var ts = document.querySelector('.tdp-sec'); if (ts) ts.style.display = rz.value.trim() ? 'none' : ''; });
+    var fl = document.getElementById('ro-fl'); if (fl) fl.addEventListener('click', function (e) { var b = e.target.closest('[data-rf]'); if (!b) return; roF = b.dataset.rf; Array.prototype.forEach.call(fl.querySelectorAll('button'), function (x) { var on = x === b; x.className = on ? 'on' : ''; x.setAttribute('aria-pressed', on); }); document.getElementById('ro-list').innerHTML = roCards(t, rz ? rz.value : ''); });
     var zoomList = Array.prototype.slice.call(app.querySelectorAll('img[data-zoom]'));
     (function () { var st = document.querySelector('.stick'); if (st) document.documentElement.style.setProperty('--stk', Math.round(st.getBoundingClientRect().height) + 'px'); })();
     app.querySelectorAll('[data-mapgo]').forEach(function (b) { b.addEventListener('click', function () { var e = document.getElementById('map-a' + b.dataset.mapgo); if (e) e.scrollIntoView({ behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }); });
@@ -435,7 +459,7 @@
     hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964'], bn: ["ভিডিও দেখুন: HSE পরিচিতি", "বন্ধ করুন", "এই ভিডিওটি ইংরেজিতে।"]
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=156', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=156' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=157', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=157' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }

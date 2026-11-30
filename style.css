@@ -568,3 +568,11 @@ body.has-off { padding-bottom:42px; }
 .off-rm { background:none; border:0; color:#a32a1f; text-decoration:underline; font:inherit; padding:4px 6px; cursor:pointer; }
 .off-warn { margin:4px 0 0; font-size:13px; color:#8a5a00; }
 .off-save { min-height:40px; }
+/* v157 permit alerts */
+.ro-fl { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; }
+.ro-fl button { font:inherit; font-size:13px; padding:6px 12px; border-radius:999px; border:1.5px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; min-height:34px; }
+.ro-fl button.on { background:var(--navy); color:#fff; }
+.ro-bdg { display:inline-block; vertical-align:middle; margin-inline-start:8px; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; text-transform:none; letter-spacing:0; }
+.ro-bdg.g { background:#e3f4e8; color:#1b6b34; } .ro-bdg.y { background:#fff3cd; color:#7a5300; } .ro-bdg.r { background:#fdecea; color:#a32a1f; }
+html.dark .ro-fl button { background:#1c2431; color:#dbe6f7; border-color:#5b7db3; } html.dark .ro-fl button.on { background:#2d5da8; color:#fff; }
+html.dark .ro-bdg.g { background:#173a26; color:#8be0a8; } html.dark .ro-bdg.y { background:#3d3213; color:#ffd980; } html.dark .ro-bdg.r { background:#3a1f1d; color:#ffb4ad; }
