@@ -155,7 +155,7 @@
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
     if (s[0] === '/ro') {
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' +
-        '<label class="zsrch"><span>' + esc(SL[lang].zlabel) + '</span><input type="search" id="ro-zone" inputmode="numeric" autocomplete="off" placeholder="' + esc(SL[lang].zph) + '"></label>' +
+        '<label class="zsrch"><span>' + esc(ROL[lang] || ROL.en) + '</span><input type="search" id="ro-zone" inputmode="numeric" autocomplete="off" placeholder="' + esc(SL[lang].zph) + '"></label>' +
         '<h3 class="subh">' + esc(ROH[lang] || ROH.en) + '</h3><div id="ro-list">' + roCards(t, '') + '</div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
@@ -214,18 +214,25 @@
   var TDPS = [['NEW-TDP-G38-FT-2630652', 'tdp-g38-2630652', [38]], ['NEW-TDP-G39-FT-2630655', 'tdp-g39-2630655', [39]], ['NEW-TDP-G39-FT-2630653', 'tdp-g39-2630653', [39]], ['NEW-TDP-G51-FT-2631325', 'tdp-g51-2631325', [51]], ['NEW-TDP-G51-FT-2631317', 'tdp-g51-2631317', [51]], ['NEW-TDP-G51-FT-2631319', 'tdp-g51-2631319', [51]], ['NEW-TDP-G63-FT-2634363', 'tdp-g63-2634363', [63, 65, 66]], ['NEW-TDP-G80-FT-2630690', 'tdp-g80-2630690', [80]], ['NEW-TDP-G80-FT-2630680', 'tdp-g80-2630680', [80]], ['NEW-TDP-G80-FT-2630679', 'tdp-g80-2630679', [80]]];
   var TDPH = { en: 'Traffic Diversion Plans (TDP) by zone', ar: '\u062e\u0637\u0637 \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u0631\u0648\u0631\u064a\u0629 (TDP) \u062d\u0633\u0628 \u0627\u0644\u0645\u0646\u0637\u0642\u0629', hi: '\u091f\u094d\u0930\u0948\u092b\u093c\u093f\u0915 \u0921\u093e\u092f\u0935\u0930\u094d\u091c\u0928 \u092a\u094d\u0932\u093e\u0928 (TDP), \u091c\u093c\u094b\u0928 \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930', bn: 'Traffic Diversion Plans (TDP) by zone' };
   var ROH = { en: 'Road Opening permits (RO)', ar: '\u062a\u0635\u0627\u0631\u064a\u062d \u0641\u062a\u062d \u0627\u0644\u0637\u0631\u0642 (RO)', hi: '\u0938\u0921\u093c\u0915 \u0916\u094b\u0932\u0928\u0947 \u0915\u0940 \u0905\u0928\u0941\u092e\u0924\u093f (RO)', bn: 'Road Opening permits (RO)' };
-  var TZF = { en: ['Find the TDP by zone number', 'Zone number, e.g. 51', 'No TDP for this zone.'], ar: ['\u0627\u0628\u062d\u062b \u0639\u0646 \u0627\u0644\u0640 TDP \u0628\u0631\u0642\u0645 \u0627\u0644\u0645\u0646\u0637\u0642\u0629', '\u0631\u0642\u0645 \u0627\u0644\u0645\u0646\u0637\u0642\u0629\u060c \u0645\u062b\u0644 51', '\u0644\u0627 \u062a\u0648\u062c\u062f TDP \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0637\u0642\u0629.'], hi: ['\u091c\u093c\u094b\u0928 \u0928\u0902\u092c\u0930 \u0938\u0947 TDP \u0916\u094b\u091c\u0947\u0902', '\u091c\u093c\u094b\u0928 \u0928\u0902\u092c\u0930, \u091c\u0948\u0938\u0947 51', '\u0907\u0938 \u091c\u093c\u094b\u0928 \u0915\u093e \u0915\u094b\u0908 TDP \u0928\u0939\u0940\u0902\u0964'], bn: ['Find the TDP by zone number', 'Zone number, e.g. 51', 'No TDP for this zone.'] };
+  var TZF = { en: ['To search for a TDP, type the zone number here', 'Zone number, e.g. 51', 'No TDP for this zone.', 'Type a zone number above to see the TDP for that zone.'], ar: ['\u0644\u0644\u0628\u062d\u062b \u0639\u0646 TDP \u0627\u0643\u062a\u0628 \u0631\u0642\u0645 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0647\u0646\u0627', '\u0631\u0642\u0645 \u0627\u0644\u0645\u0646\u0637\u0642\u0629\u060c \u0645\u062b\u0644 51', '\u0644\u0627 \u062a\u0648\u062c\u062f TDP \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0637\u0642\u0629.', '\u0627\u0643\u062a\u0628 \u0631\u0642\u0645 \u0645\u0646\u0637\u0642\u0629 \u0623\u0639\u0644\u0627\u0647 \u0644\u062a\u0638\u0647\u0631 \u0627\u0644\u0640 TDP \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0647\u0627.'], hi: ['TDP \u0916\u094b\u091c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092f\u0939\u093e\u0901 \u091c\u093c\u094b\u0928 \u0928\u0902\u092c\u0930 \u0932\u093f\u0916\u0947\u0902', '\u091c\u093c\u094b\u0928 \u0928\u0902\u092c\u0930, \u091c\u0948\u0938\u0947 51', '\u0907\u0938 \u091c\u093c\u094b\u0928 \u0915\u093e \u0915\u094b\u0908 TDP \u0928\u0939\u0940\u0902\u0964', '\u0909\u0938 \u091c\u093c\u094b\u0928 \u0915\u093e TDP \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u090a\u092a\u0930 \u091c\u093c\u094b\u0928 \u0928\u0902\u092c\u0930 \u0932\u093f\u0916\u0947\u0902\u0964'], bn: ['To search for a TDP, type the zone number here', 'Zone number, e.g. 51', 'No TDP for this zone.', 'Type a zone number above to see the TDP for that zone.'] };
+  var ROL = { en: 'To search for an RO, type the zone number here', ar: '\u0644\u0644\u0628\u062d\u062b \u0639\u0646 RO \u0627\u0643\u062a\u0628 \u0631\u0642\u0645 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0647\u0646\u0627', hi: 'RO \u0916\u094b\u091c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092f\u0939\u093e\u0901 \u091c\u093c\u094b\u0928 \u0928\u0902\u092c\u0930 \u0932\u093f\u0916\u0947\u0902', bn: 'To search for an RO, type the zone number here' };
+  function tdpCards(t, q) {
+    var z = (String(q).match(/\d+/g) || []).map(Number), F = TZF[lang] || TZF.en;
+    if (!z.length) return '<p class="srch-none">' + esc(F[3]) + '</p>';
+    var zs = []; TDPS.forEach(function (d) { d[2].forEach(function (n) { if (zs.indexOf(n) < 0 && z.every(function (x) { return x === n; })) zs.push(n); }); }); zs.sort(function (a, b) { return a - b; });
+    if (!zs.length) return '<p class="srch-none">' + esc(F[2]) + '</p>';
+    return zs.map(function (n) {
+      return '<div class="tdp-zg" data-z="' + n + '"><h4 class="subh2">' + esc(t.roZone) + ' ' + n + '</h4>' +
+        TDPS.filter(function (d) { return d[2].indexOf(n) > -1; }).map(function (d) { return docCard(t, d[0], d[1] + '.pdf', 'zone ' + d[2].join(' ')).replace('</h3>', '</h3><p class="tdp-z">' + esc(t.roZone) + ': ' + d[2].join(', ') + '</p>'); }).join('') + '</div>';
+    }).join('');
+  }
   function tdpBlock(t) {
-    var zs = []; TDPS.forEach(function (d) { d[2].forEach(function (z) { if (zs.indexOf(z) < 0) zs.push(z); }); }); zs.sort(function (a, b) { return a - b; });
     var F = TZF[lang] || TZF.en;
     return '<div class="tdp-sec"><h3 class="subh">' + esc(TDPH[lang] || TDPH.en) + '</h3>' +
       '<label class="zsrch"><span>' + esc(F[0]) + '</span><input type="search" id="tdp-zone" inputmode="numeric" autocomplete="off" placeholder="' + esc(F[1]) + '"></label>' +
-      '<p class="srch-none" id="tdp-none" hidden>' + esc(F[2]) + '</p>' +
-      zs.map(function (z) {
-        return '<div class="tdp-zg" data-z="' + z + '"><h4 class="subh2">' + esc(t.roZone) + ' ' + z + '</h4>' +
-          TDPS.filter(function (d) { return d[2].indexOf(z) > -1; }).map(function (d) { return docCard(t, d[0], d[1] + '.pdf', 'zone ' + d[2].join(' ')).replace('</h3>', '</h3><p class="tdp-z">' + esc(t.roZone) + ': ' + d[2].join(', ') + '</p>'); }).join('') + '</div>';
-      }).join('') + '</div>';
+      '<div id="tdp-list">' + tdpCards(t, '') + '</div></div>';
   }
+
   var DOC_META = { 'internal-permit-to-work.pdf': { rev: '00', updated: '10-DEC-2025' }, 'tool-box-talk.pdf': { rev: '00', updated: '10-DEC-2025' }, 'starrt-talk.pdf': { updated: '10-DEC-2025' }, 'disciplinary-action-form.pdf': { rev: '1', updated: '01-04-2024' }, 'training-fire-prevention.pdf': { pages: 28, size: '1.8 MB' }, 'training-excavation-safety.pdf': { pages: 27, size: '3.6 MB' }, 'work-zone-traffic-management-guide.pdf': { rev: '1.2', updated: 'November 2015', pages: 365, size: '47 MB' } };
   var PGL = { en: function (p, s) { return p + ' pages, ' + s; }, ar: function (p, s) { return p + ' \u0635\u0641\u062d\u0629\u060c ' + s; }, hi: function (p, s) { return p + ' \u092a\u0943\u0937\u094d\u0920, ' + s; }, bn: function (p, s) { return p + ' পৃষ্ঠা, ' + s; } };
   var WZ = { en: 'Work Zone Traffic Management Guide', ar: '\u062f\u0644\u064a\u0644 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0641\u064a \u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0645\u0644', hi: '\u0935\u0930\u094d\u0915 \u091c\u093c\u094b\u0928 \u091f\u094d\u0930\u0948\u092b\u093c\u093f\u0915 \u092a\u094d\u0930\u092c\u0902\u0927\u0928 \u0917\u093e\u0907\u0921', bn: "Work Zone Traffic Management Guide" };
@@ -386,7 +393,7 @@
       app.querySelectorAll('#doc-groups .dgrp').forEach(function (g) { g.hidden = !g.querySelector('.ro-doc:not([hidden])'); });
       document.getElementById('doc-none').hidden = any;
     });
-    var tz = document.getElementById('tdp-zone'); if (tz) tz.addEventListener('input', function () { var q = (tz.value.match(/\d+/g) || []).map(Number), n = 0; document.querySelectorAll('.tdp-zg').forEach(function (g) { var zn = Number(g.dataset.z), ok = !q.length || q.every(function (x) { return x === zn; }); g.hidden = !ok; if (ok) n++; }); document.getElementById('tdp-none').hidden = n > 0; });
+    var tz = document.getElementById('tdp-zone'); if (tz) tz.addEventListener('input', function () { document.getElementById('tdp-list').innerHTML = tdpCards(t, tz.value); });
     var rz = document.getElementById('ro-zone'); if (rz) rz.addEventListener('input', function () { document.getElementById('ro-list').innerHTML = roCards(t, rz.value); });
     var zoomList = Array.prototype.slice.call(app.querySelectorAll('img[data-zoom]'));
     (function () { var st = document.querySelector('.stick'); if (st) document.documentElement.style.setProperty('--stk', Math.round(st.getBoundingClientRect().height) + 'px'); })();
