@@ -690,3 +690,4 @@ html.dark #emg-pop { background:#1a2230; color:#e8edf5; }
 /* v199 demo variant (Ali scroll-jank test): header not sticky, footer in flow - fewer composited layers while scrolling. */
 .stick { position:static; box-shadow:none; }
 body .foot, body.is-home .foot { position:static; border-top:1px solid var(--line); }
+body, body.is-home { padding-bottom:8px; }
