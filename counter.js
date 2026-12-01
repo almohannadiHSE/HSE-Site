@@ -31,6 +31,7 @@
   }
   function track() {
     try { if (localStorage.getItem('hse-owner')) return; } catch (e) {}
+    if (navigator.webdriver) return; /* never count automated browsers (Ali, 1 Dec 2026) */
     try {
       var seen = false;
       try { seen = sessionStorage.getItem('hse-cnt') === '1'; } catch (e) {}
