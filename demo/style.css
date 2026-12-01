@@ -686,3 +686,7 @@ body.hide-logo .top-logo { max-height:0; padding-top:0; padding-bottom:0; overfl
 #emg-close { position:absolute; top:8px; inset-inline-end:10px; width:32px; height:32px; border:0; background:none; font-size:22px; line-height:1; cursor:pointer; color:inherit; }
 html.dark #emg-pop { background:#1a2230; color:#e8edf5; }
 @media (prefers-reduced-motion:reduce) { .top-logo { transition:none; } }
+
+/* v199 demo variant (Ali scroll-jank test): header not sticky, footer in flow - fewer composited layers while scrolling. */
+.stick { position:static; box-shadow:none; }
+body .foot, body.is-home .foot { position:static; border-top:1px solid var(--line); }
