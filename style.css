@@ -635,3 +635,8 @@ body.has-upd { padding-bottom:50px; } body.has-upd.has-off #off-bar { bottom:44p
 html.dark .art-t, html.dark .art-h, html.dark .tbt-t, html.dark .mapbar h2, html.dark .ppe thead th { color:#9cc3f5; }
 html.dark .subh2 { border-color:#9cc3f5; }
 html.dark .tdp-z { color:#aab4c3; }
+
+/* v167 accessibility: skip link + router focus */
+.skip { position:absolute; top:0; left:0; z-index:10001; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; background:var(--navy); color:#fff; padding:10px 16px; border-radius:0 0 10px 0; font-weight:600; text-decoration:none; }
+.skip:focus { width:auto; height:auto; clip-path:none; overflow:visible; }
+#app h1:focus, #app h2:focus { outline:none; }

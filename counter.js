@@ -1,4 +1,4 @@
-/* Visitor counter (Firebase Realtime Database). Records only; nothing is shown to visitors. Failure never affects the page. */
+/* Visitor counter (Firebase Realtime Database, plain REST - no SDK for visitors). Records only; nothing is shown to visitors. Failure never affects the page. The owner stats panel (?stats=) still loads the SDK for live updates. */
 (function () {
   var DB = 'https://hse-rf002-site-default-rtdb.firebaseio.com', HASH = '711b50b8d078d7a71682430514555a8f2f9be33d42a5e74107aa85bedaf90e68', V = '10.12.2';
   var qs = new URLSearchParams(location.search), sk = qs.get('stats');
@@ -18,27 +18,36 @@
   }
   function mode() { return ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) ? 'app' : 'browser'; }
   function lang() { var l = 'en'; try { l = localStorage.getItem('hse-lang') || 'en'; } catch (e) {} return /^(en|ar|hi|bn)$/.test(l) ? l : 'other'; }
+  function put(path, val) { return fetch(DB + path + '.json', { method: 'PUT', body: JSON.stringify(val) }); }
+  function bump(path, tries) {
+    return fetch(DB + path + '.json', { headers: { 'X-Firebase-ETag': 'true' } }).then(function (r) {
+      var et = r.headers.get('ETag');
+      return r.json().then(function (v) {
+        return fetch(DB + path + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'If-Match': et || '"-"' }, body: JSON.stringify((typeof v === 'number' ? v : 0) + 1) }).then(function (r2) {
+          if (r2.status === 412 && (tries || 0) < 2) return bump(path, (tries || 0) + 1);
+        });
+      });
+    });
+  }
   function track() {
     try { if (localStorage.getItem('hse-owner')) return; } catch (e) {}
-    load(function () {
-      try {
-        var d = db(), inc = firebase.database.ServerValue.increment(1), seen = false;
-        try { seen = sessionStorage.getItem('hse-cnt') === '1'; } catch (e) {}
-        if (!seen) {
-          try { sessionStorage.setItem('hse-cnt', '1'); } catch (e) {}
-          d.ref('stats/total').set(inc);
-          try { d.ref('stats/daily/' + new Date(Date.now() + 10800000).toISOString().slice(0, 10)).set(inc); d.ref('stats/last').set(firebase.database.ServerValue.TIMESTAMP); } catch (e) {}
-          d.ref('stats/breakdown/device/' + device()).set(inc);
-          d.ref('stats/breakdown/mode/' + mode()).set(inc);
-          d.ref('stats/breakdown/lang/' + lang()).set(inc);
-        }
-        var id = ''; var a = new Uint8Array(12); (window.crypto || {}).getRandomValues && crypto.getRandomValues(a);
-        for (var i = 0; i < a.length; i++) id += ('0' + (a[i] % 36).toString(36)).slice(-1);
-        id = 'v' + Date.now().toString(36) + id;
-        var me = d.ref('stats/online/' + id);
-        d.ref('.info/connected').on('value', function (s) { if (s.val() === true) { me.onDisconnect().remove(); me.set(true); } });
-      } catch (e) {}
-    });
+    try {
+      var seen = false;
+      try { seen = sessionStorage.getItem('hse-cnt') === '1'; } catch (e) {}
+      if (!seen) {
+        try { sessionStorage.setItem('hse-cnt', '1'); } catch (e) {}
+        bump('/stats/total');
+        bump('/stats/daily/' + new Date(Date.now() + 10800000).toISOString().slice(0, 10));
+        put('/stats/last', { '.sv': 'timestamp' });
+        bump('/stats/breakdown/device/' + device());
+        bump('/stats/breakdown/mode/' + mode());
+        bump('/stats/breakdown/lang/' + lang());
+      }
+      var id = 'v' + Date.now().toString(36), a = new Uint8Array(12);
+      if ((window.crypto || {}).getRandomValues) { crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) id += ('0' + (a[i] % 36).toString(36)).slice(-1); }
+      put('/stats/online/' + id, true);
+      window.addEventListener('pagehide', function () { try { fetch(DB + '/stats/online/' + id + '.json', { method: 'DELETE', keepalive: true }); } catch (e) {} });
+    } catch (e) {}
   }
   var T = {
     en: { lastv: 'Last visit', perday: 'Visits per day (Qatar time)', nodays: 'Daily counts started on 30 Nov 2026. Earlier visits are only in the total.', t: 'Site statistics', total: 'Total visits (once per session)', live: 'Online now', dev: 'Device', mode: 'Opened as', lang: 'Language', android: 'Android', ios: 'iPhone / iPad', desktop: 'Computer', other: 'Other', app: 'Installed app', browser: 'Browser', en: 'English', ar: 'Arabic', hi: 'Hindi', bn: "Bengali", note: 'Approximate numbers. Visits from your own phone are not counted.', close: 'Close' },
