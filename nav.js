@@ -37,4 +37,39 @@
     if (h && h !== '#' && h !== '#/') { history.replaceState({ hse: 1 }, '', base + '#/'); history.pushState({ hse: 1 }, '', base + h); }
     else history.replaceState({ hse: 1 }, '');
   }
+  /* Overscroll gesture (v170): with the menu open, scroll to its end, settle, then one more deliberate pull closes the menu and goes Home.
+     The pull only counts after the menu has rested at the bottom for 220ms, so a continuous fling cannot trigger it. */
+  (function () {
+    var menu = document.getElementById('menu'); if (!menu) return;
+    var rest = false, armed = false, y0 = 0, pulled = 0, timer = null;
+    function overlay() { return menu.classList.contains('open') && getComputedStyle(menu).position === 'absolute'; }
+    function atBottom() { return menu.scrollHeight - menu.scrollTop - menu.clientHeight < 4; }
+    function armCheck() {
+      rest = false; clearTimeout(timer);
+      timer = setTimeout(function () { rest = overlay() && atBottom(); }, 220);
+    }
+    function goHome() {
+      var b = document.getElementById('burger');
+      pushed = false;
+      menu.classList.remove('open');
+      if (b) b.setAttribute('aria-expanded', 'false');
+      history.replaceState({ hse: 1 }, '', base + '#/');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+    menu.addEventListener('scroll', armCheck, { passive: true });
+    new MutationObserver(armCheck).observe(menu, { attributes: true, attributeFilter: ['class'] });
+    menu.addEventListener('touchstart', function (e) {
+      if (!overlay()) { armed = false; return; }
+      armed = rest && atBottom();
+      y0 = e.touches[0].clientY; pulled = 0;
+    }, { passive: true });
+    menu.addEventListener('touchmove', function (e) {
+      if (!armed) return;
+      if (!atBottom()) { armed = false; return; } // user is scrolling the list again, not pulling past its end
+      var dy = y0 - e.touches[0].clientY;
+      if (dy > 0) pulled = Math.max(pulled, dy);
+      if (pulled > 70) { armed = false; rest = false; goHome(); }
+    }, { passive: true });
+    menu.addEventListener('touchend', function () { armed = false; armCheck(); }, { passive: true });
+  })();
 })();
