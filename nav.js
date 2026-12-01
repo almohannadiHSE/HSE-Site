@@ -1,4 +1,7 @@
-/* Back button and scroll lock: an open menu, search, viewer or dialog takes one history entry, so Back closes it first. */
+/* Back button and scroll lock (lite, 1 Dec 2026): same behavior - an open menu, search,
+   viewer or dialog takes one history entry, so Back closes it first - but explicit hooks
+   (clicks, keys, hash changes) instead of any MutationObserver, which caused scroll jank
+   on mid-range phones (Ali, 1 Dec). */
 (function () {
   var pushed = false, pushHash = '', ignoring = false, SEL = '.menu.open, .srch:not([hidden]), .lb, .vid-modal, .inst-pop, [role=dialog], body > div[style*="99999"]';
   var root = document.documentElement, base = location.pathname + location.search;
@@ -20,7 +23,12 @@
     if (n > 0 && !pushed) { history.pushState({ ov: 1 }, '', location.href); pushed = true; pushHash = location.hash; }
     else if (n === 0 && pushed) { pushed = false; if (location.hash === pushHash) { ignoring = true; history.back(); } }
   }
-  new MutationObserver(sync).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  /* explicit hooks: any tap or key that can open/close a menu, search or popup re-checks state once, shortly after */
+  var t = null;
+  function soon() { clearTimeout(t); t = setTimeout(sync, 50); }
+  document.addEventListener('click', soon, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') soon(); }, true);
+  window.addEventListener('hashchange', soon);
   window.addEventListener('popstate', function () {
     if (ignoring) { ignoring = false; return; }
     if (pushed) { pushed = false; closeAll(); sync(); }
@@ -37,8 +45,7 @@
     if (h && h !== '#' && h !== '#/') { history.replaceState({ hse: 1 }, '', base + '#/'); history.pushState({ hse: 1 }, '', base + h); }
     else history.replaceState({ hse: 1 }, '');
   }
-  /* Overscroll gesture (v170): with the menu open, scroll to its end, settle, then one more deliberate pull closes the menu and goes Home.
-     The pull only counts after the menu has rested at the bottom for 220ms, so a continuous fling cannot trigger it. */
+  /* Overscroll gesture (v170): with the menu open, scroll to its end, settle, then one more deliberate pull closes the menu and goes Home. */
   (function () {
     var menu = document.getElementById('menu'); if (!menu) return;
     var rest = false, armed = false, y0 = 0, pulled = 0, timer = null;
@@ -56,8 +63,8 @@
       history.replaceState({ hse: 1 }, '', base + '#/');
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     }
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#burger, #menu a, #home-btn')) armCheck(); }, true);
     menu.addEventListener('scroll', armCheck, { passive: true });
-    new MutationObserver(armCheck).observe(menu, { attributes: true, attributeFilter: ['class'] });
     menu.addEventListener('touchstart', function (e) {
       if (!overlay()) { armed = false; return; }
       armed = rest && atBottom();
@@ -65,7 +72,7 @@
     }, { passive: true });
     menu.addEventListener('touchmove', function (e) {
       if (!armed) return;
-      if (!atBottom()) { armed = false; return; } // user is scrolling the list again, not pulling past its end
+      if (!atBottom()) { armed = false; return; }
       var dy = y0 - e.touches[0].clientY;
       if (dy > 0) pulled = Math.max(pulled, dy);
       if (pulled > 70) { armed = false; rest = false; goHome(); }

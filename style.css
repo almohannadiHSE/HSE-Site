@@ -686,3 +686,16 @@ body.hide-logo .top-logo { max-height:0; padding-top:0; padding-bottom:0; overfl
 #emg-close { position:absolute; top:8px; inset-inline-end:10px; width:32px; height:32px; border:0; background:none; font-size:22px; line-height:1; cursor:pointer; color:inherit; }
 html.dark #emg-pop { background:#1a2230; color:#e8edf5; }
 @media (prefers-reduced-motion:reduce) { .top-logo { transition:none; } }
+
+/* v200 (Ali, 1 Dec 2026): cheap paint for mid-range phones - verified smooth on his Samsung (demo t16).
+   Shadows -> thin borders, hero/slider effects baked into images, always-on animations off, footer in flow. */
+* { box-shadow:none !important; text-shadow:none !important; }
+.hc, .dtile { border:1px solid var(--line) !important; }
+#emg-btn { border:1px solid rgba(0,0,0,.18); }
+.hhero { background:url(assets/hero-dark.jpg) center/cover no-repeat #1b3f6e !important; }
+.hhero-bar { background:#ff9a3c !important; }
+#splash { background:#1b3f6e !important; }
+.show-box .sl::before { filter:none !important; background:url(assets/blur/photo-million-manhours-dark.jpg) center/cover no-repeat !important; }
+* { animation:none !important; }
+body .foot, body.is-home .foot { position:static !important; }
+body { padding-bottom:0 !important; }
