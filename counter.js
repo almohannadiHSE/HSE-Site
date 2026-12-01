@@ -45,8 +45,14 @@
       }
       var id = 'v' + Date.now().toString(36), a = new Uint8Array(12);
       if ((window.crypto || {}).getRandomValues) { crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) id += ('0' + (a[i] % 36).toString(36)).slice(-1); }
-      put('/stats/online/' + id, true);
-      window.addEventListener('pagehide', function () { try { fetch(DB + '/stats/online/' + id + '.json', { method: 'DELETE', keepalive: true }); } catch (e) {} });
+      var pulse = function () {
+        fetch(DB + '/stats/online/' + id + '.json', { method: 'PUT', body: '{".sv":"timestamp"}' }).then(function (r) {
+          if (r.status === 401 || r.status === 412) fetch(DB + '/stats/online/' + id + '.json', { method: 'PUT', body: 'true' }).catch(function () {});
+        }).catch(function () {});
+      };
+      pulse();
+      var pulseT = setInterval(pulse, 60000);
+      window.addEventListener('pagehide', function () { try { clearInterval(pulseT); fetch(DB + '/stats/online/' + id + '.json', { method: 'DELETE', keepalive: true }); } catch (e) {} });
     } catch (e) {}
   }
   var T = {
@@ -80,7 +86,7 @@
       try {
         var d = db();
         d.ref('stats/total').on('value', function (s) { data.total = s.val(); draw(); });
-        d.ref('stats/online').on('value', function (s) { data.online = s.numChildren(); draw(); });
+        d.ref('stats/online').on('value', function (s) { var v = s.val() || {}, nw = Date.now(), c = 0; for (var k in v) { if (typeof v[k] === 'number' && v[k] > nw - 300000) c++; } data.online = c; draw(); });
         d.ref('stats/daily').on('value', function (s) { data.daily = s.val() || {}; draw(); });
         d.ref('stats/last').on('value', function (s) { data.last = s.val(); draw(); });
         d.ref('stats/breakdown').on('value', function (s) { data.br = s.val() || {}; draw(); });
