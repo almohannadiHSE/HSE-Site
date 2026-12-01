@@ -50,6 +50,11 @@ window.SITE={
      "/photos",
      "Project photos",
      "Photos from our safety events."
+    ],
+    [
+     "/equipment",
+     "Equipment and certificates",
+     "Equipment, their certificates and licences, with expiry status."
     ]
    ],
    "formIntro": "The daily observation form opens in a new tab on Google Forms.",
@@ -154,6 +159,11 @@ window.SITE={
      "/photos",
      "صور المشروع",
      "صور من فعاليات السلامة لدينا."
+    ],
+    [
+     "/equipment",
+     "المعدات وشهاداتها",
+     "المعدات وشهاداتها ورخصها مع حالة الصلاحية."
     ]
    ],
    "formIntro": "نموذج الملاحظات اليومية يُفتح في تبويب جديد على Google Forms.",
@@ -257,6 +267,11 @@ window.SITE={
      "/photos",
      "प्रोजेक्ट की तस्वीरें",
      "हमारे सुरक्षा कार्यक्रमों की तस्वीरें।"
+    ],
+    [
+     "/equipment",
+     "उपकरण और प्रमाणपत्र",
+     "उपकरण, उनके प्रमाणपत्र और लाइसेंस, समाप्ति स्थिति सहित।"
     ]
    ],
    "formIntro": "दैनिक ऑब्ज़र्वेशन फ़ॉर्म Google Forms पर नए टैब में खुलता है।",
@@ -361,6 +376,11 @@ window.SITE={
            "/photos",
            "প্রকল্পের ছবি",
            "আমাদের নিরাপত্তা কর্মসূচির ছবি।"
+        ],
+        [
+         "/equipment",
+         "Equipment and certificates",
+         "Equipment, their certificates and licences, with expiry status."
         ]
      ],
      "formIntro": "দৈনিক পর্যবেক্ষণ ফর্ম Google Forms-এ নতুন ট্যাবে খোলে।",
@@ -465,6 +485,11 @@ window.SITE={
    "/photos",
    "پراجیکٹ کی تصاویر",
    "ہماری حفاظتی تقریبات کی تصاویر۔"
+  ],
+  [
+   "/equipment",
+   "مشینری اور سرٹیفکیٹس",
+   "مشینری، ان کے سرٹیفکیٹس اور لائسنس، میعاد کی حیثیت کے ساتھ۔"
   ]
  ],
  "formIntro": "روزانہ مشاہدے کا فارم Google Forms پر ایک نئے ٹیب میں کھلتا ہے۔",
