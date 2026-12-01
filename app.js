@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=179)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=180)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -125,7 +125,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=179" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=179">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=180" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=180">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -169,10 +169,10 @@
     if (s[0] === '/equipment') {
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' +
         '<div id="eq-sec"><label class="zsrch"><span>' + esc(EQL[lang] || EQL.en) + '</span><input type="search" id="eq-plate" inputmode="numeric" autocomplete="off" placeholder="' + esc(EQPH[lang] || EQPH.en) + '"></label>' + eqChips() +
-        '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div></section>';
+        '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div>' + '<h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=179" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=179">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=180" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=180">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'], bn: ["নোট", "সংরক্ষিত পারমিট কপির সিস্টেমের লিংক পরে যোগ করা হবে।"] , ur: ["نوٹ", "محفوظ شدہ پرمٹ کاپیوں کے سسٹم کا لنک بعد میں شامل کیا جائے گا۔"] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -355,6 +355,90 @@
         '<dl class="ro-det">' + rows + '</dl></div>';
     }).join('');
   }
+  /* Operators' licences & assessments (Ali, 1 Dec): pages 34-58 of equipment-certificates.pdf. Same status logic as machines; expired stay listed (nothing deleted). Jahangir Alam has no formal assessment certificate. */
+  var OPD = [
+    ['Shan Deo Yadav', 'milling', '2031-01-03', '2026-05-17'],
+    ['Shibji Kumar Pandit', 'milling', '2028-12-27', '2027-01-03'],
+    ['Mohammad Sohag Sheikh', 'paver', '2027-02-14', '2027-05-03'],
+    ['Sajib Mia Md Osman Miah', 'paver', '2031-01-03', '2026-06-29'],
+    ['Mahipal Gavvala', 'roller', '2027-03-06', '2027-05-03'],
+    ['Sivakumar Thangavadivel', 'roller', '2031-02-23', '2027-01-12'],
+    ['Pradip Kumar Sah', 'roller', '2027-02-28', '2027-05-03'],
+    ['Gurmeet Singh C. Singh', 'roller', '2029-03-12', '2027-05-03'],
+    ['Mosaraf Hossan M. S. Ullah', 'roller', '2031-02-21', '2027-05-03'],
+    ['Rashad Mahmud H. Hossain', 'roller', '2027-02-19', '2027-05-03'],
+    ['Mohammed Mofizul Islam Abdul Kuddos', 'roller compactor', '2026-12-11', '2027-02-17'],
+    ['Rohul Amin M. B. Miah', 'roller compactor', '2025-10-28', '2027-02-17'],
+    ['Keshab Khatiwada', 'pneumatic tyre roller', '2027-03-27', '2026-05-17'],
+    ['Amal C. K. S. Gamage', 'pneumatic tyre roller', '2029-05-18', '2026-05-17'],
+    ['Narsaiah Davalla', 'pneumatic tyre roller', '2027-05-15', '2026-05-17'],
+    ['Jahangir Alam N. Nobi', 'bobcat', '2027-08-15', '', 1],
+    ['Abdul Auwal Musalman', 'skid steer', '2030-02-04', '2027-05-03'],
+    ['Mohammad Razzak M. M. Abusama', 'skid steer', '2029-10-13', '2027-05-03'],
+    ['Ain Uddin A. Miah', 'skid steer', '2030-12-06', '2027-02-17'],
+    ['Mohammad Nozir', 'skid steer', '2030-01-26', '2027-02-17'],
+    ['Sajjad Hossain', 'skid steer', '2030-11-30', '2027-02-17'],
+    ['Forid H. A. Hossain', 'backhoe', '2026-11-15', '2027-02-17'],
+    ['Mohammad Raju Ahmed', 'backhoe', '2031-05-05', '2027-03-10'],
+    ['Rubel Miah J. Miah', 'excavator', '2030-12-10', '2027-02-17'],
+    ['Alaudin Dhuniya', 'excavator', '2028-10-07', '2027-05-03']
+  ];
+  var opF = 'all';
+  var OPH = { en: 'Operators', ar: '\u0627\u0644\u0645\u0634\u063a\u0644\u0648\u0646', hi: '\u0911\u092a\u0930\u0947\u091f\u0930', bn: 'Operators' };
+  OPH.ur = "\u0622\u067e\u0631\u06cc\u0679\u0631\u0632";
+  var OPL = { en: 'To search for an operator, type the name or machine here', ar: '\u0644\u0644\u0628\u062d\u062b \u0639\u0646 \u0645\u0634\u063a\u0644 \u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0627\u0644\u0645\u0639\u062f\u0629 \u0647\u0646\u0627', hi: '\u0911\u092a\u0930\u0947\u091f\u0930 \u0916\u094b\u091c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092f\u0939\u093e\u0901 \u0928\u093e\u092e \u092f\u093e \u092e\u0936\u0940\u0928 \u0932\u093f\u0916\u0947\u0902', bn: 'To search for an operator, type the name or machine here' };
+  OPL.ur = "\u0622\u067e\u0631\u06cc\u0679\u0631 \u062a\u0644\u0627\u0634 \u06a9\u0631\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u06cc\u06c1\u0627\u06ba \u0646\u0627\u0645 \u06cc\u0627 \u0645\u0634\u06cc\u0646 \u0644\u06a9\u06be\u06cc\u06ba";
+  var OPP = { en: 'Name or machine, e.g. Shan or milling', ar: '\u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0627\u0644\u0645\u0639\u062f\u0629', hi: '\u0928\u093e\u092e \u092f\u093e \u092e\u0936\u0940\u0928', bn: 'Name or machine' };
+  OPP.ur = "\u0646\u0627\u0645 \u06cc\u0627 \u0645\u0634\u06cc\u0646";
+  var OPN = { en: 'No operator matches this search.', ar: '\u0644\u0627 \u064a\u0648\u062c\u062f \u0645\u0634\u063a\u0644 \u0645\u0637\u0627\u0628\u0642.', hi: '\u0907\u0938 \u0916\u094b\u091c \u0938\u0947 \u0915\u094b\u0908 \u0911\u092a\u0930\u0947\u091f\u0930 \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964', bn: 'No operator matches this search.' };
+  OPN.ur = "\u0627\u0633 \u062a\u0644\u0627\u0634 \u0633\u06d2 \u06a9\u0648\u0626\u06cc \u0622\u067e\u0631\u06cc\u0679\u0631 \u0646\u06c1\u06cc\u06ba \u0645\u0644\u0627\u06d4";
+  var OPT = { en: ['Operator', 'Machine', 'Licence expiry', 'Assessment expiry'], ar: ['\u0627\u0644\u0645\u0634\u063a\u0644', '\u0627\u0644\u0645\u0639\u062f\u0629', '\u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0631\u062e\u0635\u0629', '\u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u062a\u0642\u064a\u064a\u0645'], hi: ['\u0911\u092a\u0930\u0947\u091f\u0930', '\u092e\u0936\u0940\u0928', '\u0932\u093e\u0907\u0938\u0947\u0902\u0938 \u0938\u092e\u093e\u092a\u094d\u0924\u093f', '\u092e\u0942\u0932\u094d\u092f\u093e\u0902\u0915\u0928 \u0938\u092e\u093e\u092a\u094d\u0924\u093f'], bn: ['Operator', 'Machine', 'Licence expiry', 'Assessment expiry'] };
+  OPT.ur = ["\u0622\u067e\u0631\u06cc\u0679\u0631", "\u0645\u0634\u06cc\u0646", "\u0644\u0627\u0626\u0633\u0646\u0633 \u06a9\u06cc \u0645\u06cc\u0639\u0627\u062f", "\u062a\u0634\u062e\u06cc\u0635 \u06a9\u06cc \u0645\u06cc\u0639\u0627\u062f"];
+  var OPNC = { en: 'No formal certificate (handwritten inspection sheet only)', ar: '\u0644\u0627 \u064a\u0648\u062c\u062f \u062a\u0642\u064a\u064a\u0645 \u0631\u0633\u0645\u064a (\u0648\u0631\u0642\u0629 \u0641\u062d\u0635 \u0645\u0643\u062a\u0648\u0628\u0629 \u0628\u062e\u0637 \u0627\u0644\u064a\u062f \u0641\u0642\u0637)', hi: '\u0915\u094b\u0908 \u0914\u092a\u091a\u093e\u0930\u093f\u0915 \u092a\u094d\u0930\u092e\u093e\u0923\u092a\u0924\u094d\u0930 \u0928\u0939\u0940\u0902 (\u0915\u0947\u0935\u0932 \u0939\u0938\u094d\u0924\u0932\u093f\u0916\u093f\u0924 \u0928\u093f\u0930\u0940\u0915\u094d\u0937\u0923 \u0936\u0940\u091f)', bn: 'No formal certificate (handwritten inspection sheet only)' };
+  OPNC.ur = "\u06a9\u0648\u0626\u06cc \u0631\u0633\u0645\u06cc \u0633\u0631\u0679\u06cc\u0641\u06a9\u06cc\u0679 \u0646\u06c1\u06cc\u06ba (\u0635\u0631\u0641 \u06c1\u0627\u062a\u06be \u0633\u06d2 \u0644\u06a9\u06be\u06cc \u0645\u0639\u0627\u0626\u0646\u06c1 \u0634\u06cc\u0679)";
+  function opDates(d) { return [d[2], d[3]].filter(Boolean); }
+  function opNear(d) { return Math.min.apply(null, opDates(d).map(eqMs)); }
+  function opSt(d) { return opNear(d) < todayMs() ? 'x' : Math.round((opNear(d) - todayMs()) / 86400000) <= 7 ? 's' : 'v'; }
+  function opTxt(d) {
+    var st = opSt(d), L = RFL[lang] || RFL.en;
+    if (st === 'v') return L[1];
+    if (st === 'x') return L[3];
+    var n = Math.round((opNear(d) - todayMs()) / 86400000), txt = ({
+      en: n === 0 ? 'Last day' : n + (n === 1 ? ' day left' : ' days left'),
+      ar: n === 0 ? '\u0622\u062e\u0631 \u064a\u0648\u0645' : n === 1 ? '\u0628\u0627\u0642\u064a \u064a\u0648\u0645' : n === 2 ? '\u0628\u0627\u0642\u064a \u064a\u0648\u0645\u0627\u0646' : '\u0628\u0627\u0642\u064a ' + n + ' \u0623\u064a\u0627\u0645',
+      hi: n === 0 ? '\u0906\u0916\u093c\u093f\u0930\u0940 \u0926\u093f\u0928' : n + ' \u0926\u093f\u0928 \u092c\u093e\u0915\u0940',
+      bn: n === 0 ? '\u09b6\u09c7\u09b7 \u09a6\u09bf\u09a8' : n + ' \u09a6\u09bf\u09a8 \u09ac\u09be\u0995\u09bf',
+      ur: n === 0 ? '\u0622\u062e\u0631\u06cc \u062f\u0646' : n + ' \u062f\u0646 \u0628\u0627\u0642\u06cc'
+    })[lang] || (n === 0 ? 'Last day' : n + ' days left');
+    return txt;
+  }
+  function opChips() {
+    var L = RFL[lang] || RFL.en, K = ['all', 'v', 's', 'x'];
+    var cn = { all: 0, v: 0, s: 0, x: 0 };
+    OPD.forEach(function (d) { cn.all++; cn[opSt(d)]++; });
+    return '<div class="ro-fl" id="op-fl" role="group">' + K.map(function (k, i) { return '<button type="button" data-of="' + k + '" aria-pressed="' + (opF === k) + '" class="' + (opF === k ? 'on' : '') + '">' + esc(L[i]) + ' <bdi dir="ltr">' + cn[k] + '</bdi></button>'; }).join('') + '</div>';
+  }
+  function opCards(t, q) {
+    var ws = String(q).toLowerCase().split(/\s+/).filter(Boolean);
+    if (!ws.length && opF === 'all') return '';
+    var list = OPD.filter(function (d) {
+      var hay = (d[0] + ' ' + d[1]).toLowerCase();
+      var ok = ws.every(function (w) { return hay.indexOf(w) > -1; });
+      return ok && (opF === 'all' || opSt(d) === opF);
+    });
+    if (!list.length) return '<p class="srch-none">' + esc(OPN[lang] || OPN.en) + '</p>';
+    return list.map(function (d) {
+      var f = 'assets/equipment-certificates.pdf', st = opSt(d), L = OPT[lang] || OPT.en;
+      var badge = '<span class="ro-bdg ' + (st === 'v' ? 'g' : st === 's' ? 'y' : 'r') + '">' + esc(opTxt(d)) + '</span>';
+      var rows = '<div><dt>' + esc(L[1]) + '</dt><dd>' + esc(d[1]) + '</dd></div>';
+      rows += '<div><dt>' + esc(L[2]) + '</dt><dd' + (eqMs(d[2]) < todayMs() ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + d[2] + '</bdi></dd></div>';
+      if (d[3]) rows += '<div><dt>' + esc(L[3]) + '</dt><dd' + (eqMs(d[3]) < todayMs() ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + d[3] + '</bdi></dd></div>';
+      if (d[4]) rows += '<div class="wide"><dt>' + esc(L[3]) + '</dt><dd>' + esc(OPNC[lang] || OPNC.en) + '</dd></div>';
+      return '<div class="ro-doc"><h3>' + esc(d[0]) + ' ' + badge + '</h3>' +
+        '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0]) +
+        '<dl class="ro-det">' + rows + '</dl></div>';
+    }).join('');
+  }
   var LETTERS = [
     ['letter-qsd-0087627.pdf', 'QSD-ROMD/0087627/2026', { en: 'Quality and Safety Department letter on the contractor safety plan, project C/2025/49', ar: 'كتاب قسم الجودة والسلامة بشأن خطة السلامة للمقاول، المشروع C/2025/49', hi: 'गुणवत्ता और सुरक्षा विभाग का पत्र: ठेकेदार की सुरक्षा योजना, प्रोजेक्ट C/2025/49', bn: "মান ও নিরাপত্তা বিভাগের চিঠি: ঠিকাদারের নিরাপত্তা পরিকল্পনা, প্রকল্প C/2025/49" }],
     ['letter-pwa-0085439.pdf', 'PWA-PVT/0085439/2026', { en: 'Submission of the Emergency Response Plan, Revision 01', ar: 'تقديم خطة الاستجابة للطوارئ، المراجعة 01', hi: 'आपातकालीन प्रतिक्रिया योजना जमा करना, संशोधन 01', bn: "জরুরি প্রতিক্রিয়া পরিকল্পনা জমা, রিভিশন 01" }],
@@ -500,6 +584,9 @@
     EQD.forEach(function (d) {
       add('/equipment', d[0] + (d[1] ? ' ' + d[1] : ''), MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' ' + d[5].replace('.pdf', '') + ' equipment machine plate istimara insurance fitness inspection certificate ' + ['en', 'ar', 'hi', 'bn', 'ur'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '));
     });
+    OPD.forEach(function (d) {
+      add('/equipment', d[0], MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' operator driver licence assessment ' + ['en', 'ar', 'hi', 'bn', 'ur'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '));
+    });
     TDPS.map(function (d) { return d[0]; }).forEach(function (n) { add('/ro', n, 'TDP', 'TDP pdf ' + allT('docOpen')); });
     LETTERS.forEach(function (l) { add('/documents', l[1] + ': ' + (l[2][lang] || l[2].en), t.docOpen, l[1] + ' ' + l[2].en + ' ' + l[2].ar + ' ' + l[2].hi + ' ' + l[2].bn + ' letter pdf official ' + allT('docOpen')); });
     S.tbt.forEach(function (x) { add('/tbt', x[lang] || x.en, t.tbtSheet + ' ' + x.id, x.en + ' ' + x.ar + ' ' + x.hi + ' TBT toolbox'); });
@@ -597,6 +684,8 @@
     var rz = document.getElementById('ro-zone'); if (rz) rz.addEventListener('input', function () { document.getElementById('ro-list').innerHTML = roCards(t, rz.value); var ts = document.querySelector('.tdp-sec'); if (ts) ts.style.display = rz.value.trim() ? 'none' : ''; });
     var ep = document.getElementById('eq-plate'); if (ep) ep.addEventListener('input', function () { document.getElementById('eq-list').innerHTML = eqCards(t, ep.value); });
     var ef = document.getElementById('eq-fl'); if (ef) ef.addEventListener('click', function (e) { var b = e.target.closest('[data-ef]'); if (!b) return; eqF = b.dataset.ef; Array.prototype.forEach.call(ef.querySelectorAll('button'), function (x) { var on = x === b; x.className = on ? 'on' : ''; x.setAttribute('aria-pressed', on); }); document.getElementById('eq-list').innerHTML = eqCards(t, ep ? ep.value : ''); });
+    var oq = document.getElementById('op-q'); if (oq) oq.addEventListener('input', function () { document.getElementById('op-list').innerHTML = opCards(t, oq.value); });
+    var ofl = document.getElementById('op-fl'); if (ofl) ofl.addEventListener('click', function (e) { var b = e.target.closest('[data-of]'); if (!b) return; opF = b.dataset.of; Array.prototype.forEach.call(ofl.querySelectorAll('button'), function (x) { var on = x === b; x.className = on ? 'on' : ''; x.setAttribute('aria-pressed', on); }); document.getElementById('op-list').innerHTML = opCards(t, oq ? oq.value : ''); });
     var fl = document.getElementById('ro-fl'); if (fl) fl.addEventListener('click', function (e) { var b = e.target.closest('[data-rf]'); if (!b) return; roF = b.dataset.rf; Array.prototype.forEach.call(fl.querySelectorAll('button'), function (x) { var on = x === b; x.className = on ? 'on' : ''; x.setAttribute('aria-pressed', on); }); document.getElementById('ro-list').innerHTML = roCards(t, rz ? rz.value : ''); });
     var zoomList = Array.prototype.slice.call(app.querySelectorAll('img[data-zoom]'));
     (function () { var st = document.querySelector('.stick'); if (st) document.documentElement.style.setProperty('--stk', Math.round(st.getBoundingClientRect().height) + 'px'); })();
@@ -622,7 +711,7 @@
     hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964'], bn: ["ভিডিও দেখুন: HSE পরিচিতি", "বন্ধ করুন", "এই ভিডিওটি ইংরেজিতে।"]
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=179', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=179' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=180', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=180' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
