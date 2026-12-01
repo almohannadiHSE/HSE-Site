@@ -10,7 +10,7 @@ body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "N
 .lang { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
 .lang button { min-height:36px; min-width:44px; border:0; background:none; font:inherit; color:var(--ink2); cursor:pointer; }
 .lang button.on { background:var(--navy); color:#fff; }
-.burger { min-width:44px; min-height:44px; border:0; background:none; font-size:24px; cursor:pointer; color:var(--ink); }
+.burger { min-width:44px; min-height:52px; border:2px solid #1a3a6b; border-radius:8px; background:#fff; font-size:24px; cursor:pointer; color:var(--ink); display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:0 10px; }
 .menu { display:none; flex-direction:column; width:100%; padding-bottom:10px; }
 .menu.open { display:flex; }
 .menu a { display:flex; align-items:center; gap:6px; min-height:44px; text-decoration:none; color:var(--ink2); }
@@ -275,6 +275,7 @@ html.dark .hero h1, html.dark .hero p, html.dark .wel-h, html.dark .vid-in h2 { 
 html.dark .ro-det dt, html.dark .srch-none, html.dark .zsrch span, html.dark .srch-res a span, html.dark .label { color:#aab4c3; }
 html.dark .ro-det div, html.dark .ro-doc, html.dark .note, html.dark .tbt { background:#1a2230; border-color:#2f3a4d; color:#e8ecf3; }
 html.dark .srch input, html.dark .zsrch input, html.dark input[type=search] { background:#0f1520; color:#e8ecf3; border-color:#4a78b8; }
+html.dark .burger { background:#0f1520; color:#e8ecf3; border-color:#4a78b8; }
 html.dark .srch-go { background:#4a78b8; border-color:#4a78b8; }
 html.dark input::placeholder { color:#7f8aa0; }
 html.dark .lang { border-color:#3a4760; } html.dark .lang button { color:#aab4c3; } html.dark .lang button.on { background:#2a5a96; color:#fff; }
