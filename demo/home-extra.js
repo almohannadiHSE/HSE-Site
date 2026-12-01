@@ -20,7 +20,7 @@
   };
   VT.ur = ['ویڈیو دیکھیں: HSE تعارف', 'بند کریں', 'یہ ویڈیو انگریزی میں ہے۔'];
   window.__videoSection = function (lang) {
-    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=201', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=201' };
+    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=202', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=202' };
     return '<section class="hsec hvid" id="home-video"><h2 class="hsec-h">' + esc(l[0]) + '</h2><div class="hvid-box"><video controls playsinline preload="none" poster="' + s.p + '" src="' + s.v + '"></video></div>' + (l[2] ? '<p class="hvid-note">' + esc(l[2]) + '</p>' : '') + '</section>';
   };
 
