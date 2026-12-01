@@ -521,6 +521,18 @@ window.SITE={
  },
  "tbt": [
   {
+   "id": 6,
+   "src": "assets/tbt-env-028-waste-segregation.jpg",
+   "pdf": "assets/tbt-env-028-waste-segregation.pdf",
+   "ref": "MAJV-ENV-TBT-28",
+   "rev": "01",
+   "date": "01-12-2026",
+   "en": "Environmental Toolbox Talk: Waste Segregation",
+   "ar": "حديث بيئي (Toolbox Talk): فرز النفايات",
+   "hi": "पर्यावरण टूलबॉक्स टॉक: अपशिष्ट पृथक्करण",
+   "bn": "Environmental Toolbox Talk: Waste Segregation"
+  },
+  {
    "id": 5,
    "src": "assets/tbt-adverse-weather.jpg",
    "pdf": "assets/tbt-adverse-weather.pdf",
