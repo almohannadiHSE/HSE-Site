@@ -14,23 +14,23 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=184)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=185)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
   function welcomeSlide() { var W = { en: ['Welcome to the HSE Department website \u2013 MRTC AKTOR JV', 'Project No. RF002', 'ltr'], ar: ['\u0645\u0631\u062d\u0628\u0627\u064b \u0628\u0643\u0645 \u0641\u064a \u0645\u0648\u0642\u0639 \u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0648\u0627\u0644\u0628\u064a\u0626\u0629 \u2013 MRTC AKTOR JV', '\u0645\u0634\u0631\u0648\u0639 \u0631\u0642\u0645 RF002', 'rtl'], hi: ['HSE \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u0935\u0947\u092c\u0938\u093e\u0907\u091f \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948 \u2013 MRTC AKTOR JV', '\u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0928\u0902. RF002', 'ltr'], bn: ["HSE বিভাগের ওয়েবসাইটে স্বাগতম – MRTC AKTOR JV", "প্রকল্প নং RF002", "ltr"] }[lang] || null; W = W || ['Welcome to the HSE Department website \u2013 MRTC AKTOR JV', 'Project No. RF002', 'ltr']; return '<div class="sl on sl-welcome" dir="' + W[2] + '" lang="' + lang + '"><div class="wel-in"><span class="wel-bar"></span><h2 class="wel-h">' + W[0] + '</h2><p class="wel-s">' + W[1] + '</p></div></div>'; }
   function home(t) {
     var HE = window.__homeExtra(lang);
-    return HE.hero + HE.dash + '<section class="show" aria-roledescription="carousel" aria-label="' + esc(t.title) + '"><h1 class="show-title">' + esc(({ en: 'HSE \u2013 Safety First, Everyone\u2019s Responsibility', ar: 'HSE \u2013 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0623\u0648\u0644\u0627\u064b\u060c \u0645\u0633\u0624\u0648\u0644\u064a\u0629 \u0627\u0644\u062c\u0645\u064a\u0639', hi: 'HSE \u2013 \u0938\u0941\u0930\u0915\u094d\u0937\u093e \u092a\u0939\u0932\u0947, \u0939\u0930 \u0915\u093f\u0938\u0940 \u0915\u0940 \u091c\u093c\u093f\u092e\u094d\u092e\u0947\u0926\u093e\u0930\u0940', bn: "HSE – আগে নিরাপত্তা, প্রত্যেকের দায়িত্ব" })[lang]) + '</h1><div class="show-box" id="show-box">' +
+    return HE.hero + /* icon grid removed (Ali, 1 Dec 2026): hamburger menu is the navigation */ '<section class="show" aria-roledescription="carousel" aria-label="' + esc(t.title) + '"><h1 class="show-title">' + esc(({ en: 'HSE \u2013 Safety First, Everyone\u2019s Responsibility', ar: 'HSE \u2013 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0623\u0648\u0644\u0627\u064b\u060c \u0645\u0633\u0624\u0648\u0644\u064a\u0629 \u0627\u0644\u062c\u0645\u064a\u0639', hi: 'HSE \u2013 \u0938\u0941\u0930\u0915\u094d\u0937\u093e \u092a\u0939\u0932\u0947, \u0939\u0930 \u0915\u093f\u0938\u0940 \u0915\u0940 \u091c\u093c\u093f\u092e\u094d\u092e\u0947\u0926\u093e\u0930\u0940', ur: 'HSE \u2013 \u062d\u0641\u0627\u0638\u062a \u0627\u0648\u0644\u0627\u064b\u060c \u06c1\u0631 \u0627\u06cc\u06a9 \u06a9\u06cc \u0630\u0645\u06c1 \u062f\u0627\u0631\u06cc', bn: "HSE – আগে নিরাপত্তা, প্রত্যেকের দায়িত্ব" })[lang] || ({ en: 'HSE \u2013 Safety First, Everyone\u2019s Responsibility' }).en) + '</h1><div class="show-box" id="show-box">' +
       S.slides.map(function (src, n) { return '<div class="sl" style="--bg:url(' + src + ')"><img src="' + src + '" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '"' + (n ? ' loading="lazy"' : '') + '></div>'; }).join('') +
-      '</div><p class="show-cap" id="show-cap">' + '' + '</p><div class="show-dots" id="show-dots">' + S.slides.map(function (x, i) { return i; }).map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + (n + 1) + '"' + (n ? '' : ' class="on"') + '></button>'; }).join('') + '</div></section>' + HE.rest;
+      '</div><p class="show-cap" id="show-cap">' + '' + '</p><div class="show-dots" id="show-dots">' + (function () { var dn = Math.min(S.slides.length, 7), out = ''; for (var i = 0; i < dn; i++) { var n = Math.floor(i * S.slides.length / dn); out += '<button type="button" data-n="' + n + '" aria-label="' + (i + 1) + ' / ' + dn + '"' + (i ? '' : ' class="on"') + '></button>'; } return out; })() + '</div></section>' + HE.rest;
   }
   function startShow() {
     if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
     var box = document.getElementById('show-box'); if (!box) return;
     var imgs = box.querySelectorAll('.sl'), dots = document.querySelectorAll('#show-dots button'), cur = 0, x0 = null;
-    function go(n) { cur = (n + imgs.length) % imgs.length; imgs.forEach(function (im, k) { im.classList.toggle('on', k === cur); if (k === cur) im.firstChild.loading = 'eager'; }); dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); }); var cp = document.getElementById('show-cap'); if (cp) cp.textContent = capOf(S.slides[cur]) || ''; }
-    function restart() { clearInterval(slideTimer); slideTimer = setInterval(function () { go(cur + 1); }, 5000); }
+    var dn = Math.min(imgs.length, 7); function go(n) { cur = (n + imgs.length) % imgs.length; imgs.forEach(function (im, k) { im.classList.toggle('on', k === cur); if (k === cur) im.firstChild.loading = 'eager'; }); var di = Math.min(dn - 1, Math.floor(cur * dn / imgs.length)); dots.forEach(function (d, k) { d.classList.toggle('on', k === di); }); var cp = document.getElementById('show-cap'); if (cp) cp.textContent = capOf(S.slides[cur]) || ''; }
+    function restart() { clearInterval(slideTimer); if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; slideTimer = setInterval(function () { go(cur + 1); }, 8000); }
     dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.n); restart(); }); });
     box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); } });
@@ -125,7 +125,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=184" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=184">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=185" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=185">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -172,7 +172,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div>' + '<h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=184" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=184">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=185" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=185">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'], bn: ["নোট", "সংরক্ষিত পারমিট কপির সিস্টেমের লিংক পরে যোগ করা হবে।"] , ur: ["نوٹ", "محفوظ شدہ پرمٹ کاپیوں کے سسٹم کا لنک بعد میں شامل کیا جائے گا۔"] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -699,6 +699,19 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
   document.getElementById('home-btn').addEventListener('click', function () { closeMenu(); srchEl.hidden = true; window.scrollTo(0, 0); });
   window.addEventListener('resize', function () { var st = document.querySelector('.stick'); if (st) document.documentElement.style.setProperty('--stk', Math.round(st.getBoundingClientRect().height) + 'px'); });
+  /* v185: collapse the logo strip when scrolling down, restore on scroll up */
+  var _lastY = window.scrollY || 0, _tk = false;
+  window.addEventListener('scroll', function () {
+    if (_tk) return; _tk = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY || 0;
+      if (y > 140 && y > _lastY + 4) document.body.classList.add('hide-logo');
+      else if (y < _lastY - 4 || y <= 80) document.body.classList.remove('hide-logo');
+      _lastY = y;
+      var st = document.querySelector('.stick'); if (st) document.documentElement.style.setProperty('--stk', Math.round(st.getBoundingClientRect().height) + 'px');
+      _tk = false;
+    });
+  }, { passive: true });
   window.addEventListener('hashchange', function () { closeMenu(); render(); window.scrollTo(0, 0); });
   render();
 })();
@@ -711,7 +724,7 @@
     hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964'], bn: ["ভিডিও দেখুন: HSE পরিচিতি", "বন্ধ করুন", "এই ভিডিওটি ইংরেজিতে।"]
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=184', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=184' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=185', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=185' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
