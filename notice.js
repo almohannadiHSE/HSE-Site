@@ -8,7 +8,11 @@
     if (!box) {
       box = document.createElement('div'); box.id = 'notice'; box.setAttribute('role', 'status');
       var st = document.querySelector('.stick'); st.parentNode.insertBefore(box, st);
-      box.addEventListener('click', function () { box.classList.toggle('paused'); });
+      box.addEventListener('click', function () {
+      box.classList.toggle('paused');
+      if (cfg.link) window.open(cfg.link, '_blank', 'noopener');
+    });
+    if (cfg.link) { box.style.cursor = 'pointer'; box.setAttribute('role', 'link'); box.title = tx; }
     }
     box.innerHTML = '<span class="nt-track"></span>';
     var tr = box.firstChild; tr.textContent = tx; tr.dir = /[\u0600-\u06FF]/.test(tx) ? 'rtl' : 'ltr';
