@@ -8,7 +8,7 @@
   };
   T.ur = {"upd": "نیا ورژن دستیاب ہے۔ اپڈیٹ کے لیے ٹیپ کریں۔", "save": "آف لائن کے لیے محفوظ کریں", "ing": "محفوظ ہو رہا ہے...", "on": "آف لائن محفوظ ہے", "date": "محفوظ کرنے کی تاریخ", "rm": "ہٹائیں", "warn": "محفوظ شدہ کاپی۔ آن لائن ہو کر چیک کریں کہ یہ پرمٹ ابھی بھی درست ہے۔", "err": "محفوظ نہیں ہو سکا۔ اپنا کنیکشن چیک کریں۔", "off": "آپ آف لائن ہیں۔ سائٹ اور محفوظ شدہ فائلیں چلتی رہیں گی۔", "q": "سگنل نہیں۔ آپ کی تجویز محفوظ کر لی گئی ہے اور آن لائن آنے پر خودبخود بھیج دی جائے گی۔", "wait": "بھیجنے کے انتظار میں"}
   function L() { return T[document.documentElement.lang] || T.en; }
-  var KEY = 'hse-off', QK = 'hse-sgq', NTFY = 'https://ntfy.sh/hse-rf002-sug-4kvzcfzw87td28zpf0o83rxkr3x4';
+  var KEY = 'hse-off', QK = 'hse-sgq', NTFY = 'about:blank#demo-suggestions-disabled' /* DEMO COPY: live topic removed; queue() is a no-op so this is never reached */;
   function jget(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function absUrl(f) { var u = new URL(f, location.href); return u.origin + u.pathname; }
