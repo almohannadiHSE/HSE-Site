@@ -172,7 +172,7 @@ body.is-home .foot { margin-top:auto; }
 }
 
 .dmeta { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 8px; font-size:13px; color:var(--ink2); }
-.dst { font-weight:700; padding:1px 8px; border-radius:10px; } .dst.app { background:#e3f4e8; color:#1b6b34; } .dst.sup { background:#fdecea; color:#a32a1f; }
+.dst { font-weight:700; padding:1px 8px; border-radius:10px; } .dst.app { background:#e3f4e8; color:#1b6b34; } .dst.sup { background:#fdecea; color:#a32a1f; } .dst.can { background:#fdecea; color:#a32a1f; }
 [hidden] { display:none !important; } /* !important kept on purpose: the hidden attribute must keep elements hidden even when a class rule sets display. */
 /* v60 tablet/desktop tile menu + press effect */
 .menu a { transition:transform .12s ease, background .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color:transparent; }
@@ -278,7 +278,7 @@ html.dark .btn.alt { background:transparent; color:#9cc3f5; border-color:#9cc3f5
 html.dark .menu a { background:#1d2636; color:#cfe0f5; border-color:#2f3a4d; } html.dark .menu a .mi { color:#8fbbf0; }
 html.dark .menu a.cur { background:#25375a; border-color:#6fa3e0; } html.dark .menu a:active, html.dark .menu a:hover { background:#2a3e66; }
 html.dark .show-dots button { background:#3a4658; } html.dark .show-dots button.on { background:#9cc3f5; }
-html.dark .dst.app { background:#173a24; color:#8fdca8; } html.dark .dst.sup { background:#43201d; color:#f3a59d; }
+html.dark .dst.app { background:#173a24; color:#8fdca8; } html.dark .dst.sup { background:#43201d; color:#f3a59d; } html.dark .dst.can { background:#43201d; color:#f3a59d; }
 html.dark .gal img { background:#1a2230; } html.dark .ro-prev { border-color:#2f3a4d; }
 html.dark .vid-in button { background:#e8ecf3; color:#1a3a6b; }
 /* v78 bulb button lives at the end of the fixed footer */
