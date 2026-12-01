@@ -8,6 +8,7 @@
     if (!box) {
       box = document.createElement('div'); box.id = 'notice'; box.setAttribute('role', 'status');
       var st = document.querySelector('.stick'); st.parentNode.insertBefore(box, st);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { box.classList.toggle('paused', !es[0].isIntersecting); }, { threshold: 0 }).observe(box);
       box.addEventListener('click', function () {
       box.classList.toggle('paused');
       if (cfg.link) window.open(cfg.link, '_blank', 'noopener');
