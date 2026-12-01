@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=176)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-4.jpg?v=177)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -125,7 +125,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=176" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=176">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=177" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=177">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -167,7 +167,7 @@
         '<h3 class="subh">' + esc(ROH[lang] || ROH.en) + '</h3><div id="ro-list">' + roCards(t, '') + '</div></div>' + tdpBlock(t) + '</section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=176" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=176">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=177" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=177">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'], bn: ["নোট", "সংরক্ষিত পারমিট কপির সিস্টেমের লিংক পরে যোগ করা হবে।"] , ur: ["نوٹ", "محفوظ شدہ پرمٹ کاپیوں کے سسٹم کا لنک بعد میں شامل کیا جائے گا۔"] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -276,7 +276,7 @@
   var PLANT_KW = { Compactors: 'Husqvarna LFV100 hand plate compactor', Generators: 'Honda EZ 6500CXS gasoline petrol generator', Equipment: 'mini excavator istimara insurance milling machine bomag truck mounted attenuator TMA sinotruk fitness inspection report' };
   function guidesBlock(t) {
     var kw = ['en', 'ar', 'hi', 'bn', 'ur'].map(function (l) { return GUIDES[l] + ' ' + WZ[l]; }).join(' ');
-    return '<div class="dgrp"><h3 class="subh">' + esc(GUIDES[lang] || GUIDES.en) + '</h3>' + docCard(t, WZ[lang] || WZ.en, 'work-zone-traffic-management-guide.pdf', kw + ' guide manual traffic management temporary traffic TTM AECOM signs pdf', WZ.en) + docCard(t, TRN.fire[lang] || TRN.fire.en, 'training-fire-prevention.pdf', 'training awareness fire prevention slides presentation pdf') + docCard(t, TRN.exc[lang] || TRN.exc.en, 'training-excavation-safety.pdf', 'training awareness excavation safety trench slides presentation pdf') + docCard(t, TRN.map[lang] || TRN.map.en, 'route-map.pdf', 'route map project road satellite image pdf') + '</div>';
+    return '<div class="dgrp"><h3 class="subh">' + esc(GUIDES[lang] || GUIDES.en) + '</h3>' + docCard(t, WZ[lang] || WZ.en, 'work-zone-traffic-management-guide.pdf', kw + ' guide manual traffic management temporary traffic TTM AECOM signs pdf', WZ.en) + docCard(t, TRN.fire[lang] || TRN.fire.en, 'training-fire-prevention.pdf', 'training awareness fire prevention slides presentation pdf') + docCard(t, TRN.exc[lang] || TRN.exc.en, 'training-excavation-safety.pdf', 'training awareness excavation safety trench slides presentation pdf') + '</div>';
   }
   function plantBlock(t) {
     var p = PLANT[lang] || PLANT.en, top = ['en', 'ar', 'hi', 'bn', 'ur'].map(function (l) { return PLANT[l][0]; }).join(' ');
@@ -320,8 +320,8 @@
   PGL.ur = function (p, s) { return p + ' صفحات، ' + s; };
   var WZ = { en: 'Work Zone Traffic Management Guide', ar: '\u062f\u0644\u064a\u0644 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0641\u064a \u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0645\u0644', hi: '\u0935\u0930\u094d\u0915 \u091c\u093c\u094b\u0928 \u091f\u094d\u0930\u0948\u092b\u093c\u093f\u0915 \u092a\u094d\u0930\u092c\u0902\u0927\u0928 \u0917\u093e\u0907\u0921', bn: "ওয়ার্ক জোন ট্রাফিক ম্যানেজমেন্ট গাইড" };
   WZ.ur = "ورک زون ٹریفک مینجمنٹ گائیڈ";
-  var TRN = { fire: { en: 'Fire Prevention Awareness Training (slides)', ar: 'تدريب التوعية بالوقاية من الحريق (شرائح)', hi: 'अग्नि निवारण जागरूकता प्रशिक्षण (स्लाइड)', bn: 'অগ্নি প্রতিরোধ সচেতনতা প্রশিক্ষণ (স্লাইড)' }, exc: { en: 'Excavation Safety Awareness training (slides)', ar: 'تدريب التوعية بسلامة الحفريات (شرائح)', hi: 'खुदाई सुरक्षा जागरूकता प्रशिक्षण (स्लाइड)', bn: 'খনন নিরাপত্তা সচেতনতা প্রশিক্ষণ (স্লাইড)' }, map: { en: 'Route map', ar: 'خريطة المسار', hi: 'रूट मैप', bn: 'রুট ম্যাপ' } };
-  TRN.fire.ur = 'آگ سے بچاؤ کی آگاہی کی تربیت (سلائیڈز)'; TRN.exc.ur = 'کھدائی کی حفاظت کی آگاہی کی تربیت (سلائیڈز)'; TRN.map.ur = 'روٹ نقشہ';
+  var TRN = { fire: { en: 'Fire Prevention Awareness Training (slides)', ar: 'تدريب التوعية بالوقاية من الحريق (شرائح)', hi: 'अग्नि निवारण जागरूकता प्रशिक्षण (स्लाइड)', bn: 'অগ্নি প্রতিরোধ সচেতনতা প্রশিক্ষণ (স্লাইড)' }, exc: { en: 'Excavation Safety Awareness training (slides)', ar: 'تدريب التوعية بسلامة الحفريات (شرائح)', hi: 'खुदाई सुरक्षा जागरूकता प्रशिक्षण (स्लाइड)', bn: 'খনন নিরাপত্তা সচেতনতা প্রশিক্ষণ (স্লাইড)' } };
+  TRN.fire.ur = 'آگ سے بچاؤ کی آگاہی کی تربیت (سلائیڈز)'; TRN.exc.ur = 'کھدائی کی حفاظت کی آگاہی کی تربیت (سلائیڈز)';
   var GUIDES = { en: 'Guides and manuals', ar: '\u0623\u062f\u0644\u0629 \u0648\u0643\u062a\u064a\u0628\u0627\u062a', hi: '\u0917\u093e\u0907\u0921 \u0914\u0930 \u092e\u0948\u0928\u0941\u0905\u0932', bn: "গাইড ও ম্যানুয়াল" };
   GUIDES.ur = "گائیڈز اور مینولز";
   var DOC_WORD = { 'disciplinary-action-form.pdf': 'disciplinary-action-form.docx' };
@@ -523,7 +523,7 @@
     hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964'], bn: ["ভিডিও দেখুন: HSE পরিচিতি", "বন্ধ করুন", "এই ভিডিওটি ইংরেজিতে।"]
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=176', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=176' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=177', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=177' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
