@@ -638,23 +638,7 @@ window.SITE={
   "/ro": null
  },
  "slides": [
-  "assets/photo-4.jpg",
-  "assets/photo-2.jpg",
-  "assets/photo-3.jpg",
-  "assets/photo-5.jpg",
-  "assets/photo-6.jpg",
-  "assets/photo-7.jpg",
-  "assets/photo-8.jpg",
-  "assets/photo-9.jpg",
-  "assets/photo-10.jpg",
-  "assets/photo-11.jpg",
-  "assets/photo-12.jpg",
-  "assets/photo-13.jpg",
-  "assets/photo-14.jpg",
-  "assets/photo-15.jpg",
-  "assets/photo-16.jpg",
-  "assets/photo-17.jpg",
-  "assets/photo-18.jpg"
+  "assets/photo-million-manhours.jpg"
  ],
  "captions": {"assets/photo-11.jpg": "Traffic safety Awareness Session",
   "assets/photo-17.jpg": {"en": "Safety briefing for workers during Sustainability Week Qatar", "ar": "\u062a\u0648\u0639\u064a\u0629 \u0627\u0644\u0639\u0645\u0627\u0644 \u0623\u062b\u0646\u0627\u0621 \u0623\u0633\u0628\u0648\u0639 \u0627\u0644\u0627\u0633\u062a\u062f\u0627\u0645\u0629 \u0642\u0637\u0631", "hi": "\u0938\u0938\u094d\u091f\u0947\u0928\u0947\u092c\u093f\u0932\u093f\u091f\u0940 \u0935\u0940\u0915 \u0915\u093c\u0924\u0930 \u0915\u0947 \u0926\u094c\u0930\u093e\u0928 \u0915\u0930\u094d\u092e\u091a\u093e\u0930\u093f\u092f\u094b\u0902 \u0915\u094b \u0938\u0941\u0930\u0915\u094d\u0937\u093e \u092c\u094d\u0930\u0940\u092b\u093f\u0902\u0917", "bn": "\u09b8\u09be\u09b8\u099f\u09c7\u0987\u09a8\u09c7\u09ac\u09bf\u09b2\u09bf\u099f\u09bf \u0989\u0987\u0995 \u0995\u09be\u09a4\u09be\u09b0\u09c7\u09b0 \u09b8\u09ae\u09af\u09bc \u0995\u09b0\u09cd\u09ae\u09c0\u09a6\u09c7\u09b0 \u09a8\u09bf\u09b0\u09be\u09aa\u09a4\u09cd\u09a4\u09be \u09ac\u09cd\u09b0\u09bf\u09ab\u09bf\u0982"},
