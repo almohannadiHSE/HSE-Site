@@ -18,12 +18,43 @@
     var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=170', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=170' };
     return '<section class="hsec hvid" id="home-video"><h2 class="hsec-h">' + esc(l[0]) + '</h2><div class="hvid-box"><video controls playsinline preload="none" poster="' + s.p + '" src="' + s.v + '"></video></div>' + (l[2] ? '<p class="hvid-note">' + esc(l[2]) + '</p>' : '') + '</section>';
   };
+
+  /* v171 home dashboard: six-tile control center (Ali's Phase 1 sketch, EN+AR labels; HI/BN machine-written, pending native review) */
+  var DASH_HEAD = { en: 'HSE Control Center', ar: '\u0645\u0631\u0643\u0632 \u062a\u062d\u0643\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', hi: 'HSE \u0915\u0902\u091f\u094d\u0930\u094b\u0932 \u0938\u0947\u0902\u091f\u0930', bn: 'HSE \u0995\u09a8\u099f\u09cd\u09b0\u09cb\u09b2 \u09b8\u09c7\u09a8\u09cd\u099f\u09be\u09b0' };
+  var DASH = [
+    { r: '/documents', i: '<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>',
+      t: { en: 'HSE Documents', ar: '\u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a \u0648\u0627\u0644\u0646\u0645\u0627\u0630\u062c', hi: 'HSE \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c', bn: 'HSE \u09a1\u0995\u09c1\u09ae\u09c7\u09a8\u09cd\u099f' }, l: [] },
+    { r: '/permits', i: '<path d="M6 3h8l4 4v14H6z"/><path d="M9 14l2 2 4-4"/>',
+      t: { en: 'Permits & RO', ar: '\u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0648\u0641\u062a\u062d \u0627\u0644\u0637\u0631\u0642', hi: '\u092a\u0930\u092e\u093f\u091f \u0914\u0930 RO', bn: '\u09aa\u09be\u09b0\u09ae\u09bf\u099f \u0993 RO' },
+      l: [{ r: '/ro', t: { en: 'RO & TDP', ar: 'RO \u0648 TDP', hi: 'RO \u0914\u0930 TDP', bn: 'RO \u0993 TDP' } }] },
+    { r: '/report', i: '<path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.01"/>',
+      t: { en: 'Report a Hazard', ar: '\u0627\u0644\u0625\u0628\u0644\u0627\u063a \u0639\u0646 \u0627\u0644\u0645\u062e\u0627\u0637\u0631', hi: '\u0916\u0924\u0930\u0947 \u0915\u0940 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902', bn: '\u099d\u09c1\u0981\u0995\u09bf \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u0995\u09b0\u09c1\u09a8' },
+      l: [{ r: '/reporting', t: { en: 'Reporting', ar: '\u0627\u0644\u0625\u0628\u0644\u0627\u063a', hi: '\u0930\u093f\u092a\u094b\u0930\u094d\u091f\u093f\u0902\u0917', bn: '\u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f\u09bf\u0982' } }] },
+    { r: '/tbt', i: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
+      t: { en: 'HSE Training', ar: '\u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0648\u0627\u062e\u062a\u0628\u0627\u0631\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629', hi: 'HSE \u092a\u094d\u0930\u0936\u093f\u0915\u094d\u0937\u093e', bn: 'HSE \u09aa\u09cd\u09b0\u09b6\u09bf\u0995\u09cd\u09b7\u09a3' },
+      l: [{ r: '/quiz', t: { en: 'Safety Quiz', ar: '\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', hi: '\u0938\u0941\u0930\u0915\u094d\u0937\u093e \u0915\u094d\u0935\u093f\u091c\u093c', bn: '\u09b8\u09c7\u09ab\u099f\u09bf \u0995\u09c1\u0987\u099c' } }] },
+    { r: '/articles', i: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 17h5"/>',
+      t: { en: 'Safety Procedures', ar: '\u0627\u0644\u0625\u062c\u0631\u0627\u0621\u0627\u062a \u0648\u0627\u0644\u062a\u0639\u0644\u064a\u0645\u0627\u062a', hi: '\u0938\u0941\u0930\u0915\u094d\u0937\u093e \u092a\u094d\u0930\u0915\u094d\u0930\u093f\u092f\u093e\u090f\u0902', bn: '\u09a8\u09bf\u09b0\u09be\u09aa\u09a4\u09cd\u09a4\u09be \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf' },
+      l: [{ r: '/ppe', t: { en: 'PPE and stock', ar: '\u0645\u0647\u0645\u0627\u062a \u0627\u0644\u0648\u0642\u0627\u064a\u0629 (PPE)', hi: 'PPE and stock', bn: 'PPE and stock' } }] },
+    { r: '/maps', i: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+      t: { en: 'Site Information', ar: '\u0627\u0644\u062e\u0631\u0627\u0626\u0637 \u0648\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u0645\u0648\u0642\u0639', hi: '\u0938\u093e\u0907\u091f \u091c\u093e\u0928\u0915\u093e\u0930\u0940', bn: '\u09b8\u09be\u0987\u099f\u09c7\u09b0 \u09a4\u09a5\u09cd\u09af' },
+      l: [{ r: '/photos', t: { en: 'Project Photos', ar: '\u0635\u0648\u0631 \u0627\u0644\u0645\u0634\u0631\u0648\u0639', hi: '\u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0915\u0940 \u0924\u0938\u094d\u0935\u0940\u0930\u0947\u0902', bn: '\u09aa\u09cd\u09b0\u0995\u09b2\u09cd\u09aa\u09c7\u09b0 \u099b\u09ac\u09bf' } },
+          { r: '/contact', t: { en: 'Contact Us', ar: '\u0627\u062a\u0635\u0644 \u0628\u0646\u0627', hi: '\u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0902', bn: '\u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8' } }] }
+  ];
+  function dashSection(lang) {
+    var svg = function (p) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+    return '<section class="hsec dash"><h2 class="hsec-h">' + esc(DASH_HEAD[lang] || DASH_HEAD.en) + '</h2><div class="dgrid">' + DASH.map(function (d) {
+      var main = d.t[lang] || d.t.en, sub = lang === 'en' ? d.t.ar : d.t.en;
+      var links = d.l.map(function (x) { return '<a class="dlink" href="#' + x.r + '">' + esc(x.t[lang] || x.t.en) + '</a>'; }).join('');
+      return '<div class="dtile"><a class="dt-main" href="#' + d.r + '"><span class="dt-i">' + svg(d.i) + '</span><span class="dt-t"><b>' + esc(main) + '</b><span class="dt-sub" dir="auto">' + esc(sub) + '</span></span></a>' + (links ? '<div class="dlinks">' + links + '</div>' : '') + '</div>';
+    }).join('') + '</div></section>';
+  }
   window.__homeExtra = function (lang) {
     var X = HX[lang] || HX.en; X.__lang = HX[lang] ? lang : 'en'; var svg = function (p) { return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
     var hero = '<section class="hhero"><div class="hhero-in"><h2>' + esc(X.h) + '</h2><span class="hhero-bar"></span><p>' + esc(X.s) + '</p></div></section>';
     var com = '<section class="hsec"><h2 class="hsec-h">' + esc(X.ct) + '</h2><div class="hcom">' + X.c.map(function (c, i) { var tag = c[2] ? 'a' : 'div'; return '<' + tag + ' class="hc' + (i === 4 ? ' hc-emg' : '') + '"' + (c[2] ? ' href="#' + c[2] + '"' : '') + '><span class="hc-i">' + svg(IC[i]) + '</span><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span>' + (i === 4 ? tels(X) : '') + '</' + tag + '>'; }).join('') + '</div></section>';
     var pri = '<section class="hsec"><h2 class="hsec-h">' + esc(X.pt) + '</h2><div class="hpri">' + X.p.map(function (p, i) { return '<div class="hp"><span class="hp-n" dir="ltr">' + (i + 1) + '</span><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></div>'; }).join('') + '</div></section>';
     var vid = window.__videoSection ? window.__videoSection(lang) : '';
-    return { hero: hero, rest: vid + com + pri };
+    return { hero: hero, dash: dashSection(lang), rest: vid + com + pri };
   };
 })();
