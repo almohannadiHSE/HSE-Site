@@ -5,7 +5,7 @@
 (function () {
   var pushed = false, pushHash = '', ignoring = false, SEL = '.menu.open, .srch:not([hidden]), .lb, .vid-modal, .inst-pop, [role=dialog], body > div[style*="99999"]';
   var root = document.documentElement, base = location.pathname + location.search;
-  function open() { return [].slice.call(document.querySelectorAll(SEL)); }
+  function open() { return [].slice.call(document.querySelectorAll(SEL)).filter(function (el) { return !(el.id === 'srch' && !el.querySelector('#srch-res a, #srch-res p')); }); }
   function closeAll() {
     var b = document.getElementById('burger'), m = document.getElementById('menu'), s = document.getElementById('srch'), sb = document.getElementById('srch-btn');
     if (m && m.classList.contains('open') && b) b.click();
