@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=204)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=205)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -125,7 +125,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=204" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=204">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=205" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=205">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -175,14 +175,14 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div>' + '<h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=204" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=204">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=205" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=205">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'], hi: ['\u0928\u094b\u091f', '\u0938\u0939\u0947\u091c\u0940 \u0917\u0908 \u092a\u0930\u092e\u093f\u091f \u0915\u0949\u092a\u093f\u092f\u094b\u0902 \u0935\u093e\u0932\u0947 \u0938\u093f\u0938\u094d\u091f\u092e \u0915\u093e \u0932\u093f\u0902\u0915 \u092c\u093e\u0926 \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u093e \u091c\u093e\u090f\u0917\u093e\u0964'], bn: ["নোট", "সংরক্ষিত পারমিট কপির সিস্টেমের লিংক পরে যোগ করা হবে।"] , ur: ["نوٹ", "محفوظ شدہ پرمٹ کاپیوں کے سسٹم کا لنک بعد میں شامل کیا جائے گا۔"] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
     }
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
-  var ROD = [['846800', [32, 33, 62, 64], '03-Dec-2026'], ['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
+  var ROD = [['845568', [71], '08-Dec-2026'], ['846917', [54, 55], '09-Dec-2026'], ['846927', [31, 67], '10-Dec-2026'], ['845369', [30, 68], '11-Dec-2026'], ['847651', [38, 39], '14-Dec-2026'], ['847655', [51, 52], '15-Dec-2026'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
   function shareBtn(f, title) { return '<button type="button" class="btn alt" data-share="' + esc(f) + '" data-t="' + esc(title) + '">' + esc(({ en: 'Share', ar: '\u0645\u0634\u0627\u0631\u0643\u0629', hi: '\u0936\u0947\u092f\u0930 \u0915\u0930\u0947\u0902', bn: '\u09b6\u09c7\u09af\u09bc\u09be\u09b0' })[lang] || 'Share') + '</button>'; }
   var MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
   function dMs(x) { var p = x.split('-'); return Date.UTC(+p[2], MON[p[1]], +p[0]); }
@@ -191,7 +191,7 @@
   window.__HSE_RO = { list: function () { return ROD; }, isExp: isExp };
   /* ROs whose PDFs were removed after expiry: [no, zones, end date]. Shown as an "expired" line until a new RO covers the zone. */
   var EXPRO = []; /* Ali, 1 Dec 2026 (2:27pm): an expired RO is removed from the site entirely - no chip count, no expired line, superseding the Nov 30 / Dec 1 8:23am orphan-zone rule. expLine machinery kept in case Ali reinstates it. Removed: 843066 (zones 13,22,23), 853657 (31), 857187 (35), all expired 30-Nov-2026. */
-  var BASERO = ['846800', '845568', '846917', '846927', '845369', '847651', '847655', '849819', '852274'];
+  var BASERO = ['845568', '846917', '846927', '845369', '847651', '847655', '849819', '852274'];
   var EXPL = { en: function (n, d) { return 'RO ' + n + ': Expired on ' + d; }, ar: function (n, d) { return 'RO ' + n + ': \u0627\u0646\u062a\u0647\u0649 \u0641\u064a ' + d; }, hi: function (n, d) { return 'RO ' + n + ': ' + d + ' \u0915\u094b \u0938\u092e\u093e\u092a\u094d\u0924'; }, bn: function (n, d) { return 'RO ' + n + ': ' + d + ' \u09a4\u09be\u09b0\u09bf\u0996\u09c7 \u09ae\u09c7\u09af\u09bc\u09be\u09a6 \u09b6\u09c7\u09b7' ; } };
   EXPL.ur = function (n, d) { return 'RO ' + n + ': ' + d + ' کو میعاد ختم'; };
   function expLine(d) { return '<p class="ro-exp" dir="' + ((lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr') + '">' + esc((EXPL[lang] || EXPL.en)(d[0], d[2])).replace('RO ' + d[0], '<bdi>RO ' + d[0] + '</bdi>').replace(d[2], '<bdi>' + d[2] + '</bdi>') + '</p>'; }
@@ -566,7 +566,7 @@
     hi: { search: 'खोजें', ph: 'साइट में खोजें (RO नंबर, ज़ोन, फ़ॉर्म, विषय...)', none: 'कोई परिणाम नहीं। दूसरा शब्द आज़माएँ।', go: 'खोलें', close: 'खोज बंद करें', zlabel: 'ज़ोन नंबर से RO खोजें', zph: 'ज़ोन नंबर, जैसे 65', znone: 'इस ज़ोन को कोई RO कवर नहीं करता।', zhint: 'ऊपर ज़ोन नंबर लिखें, उसे कवर करने वाला RO दिखेगा।' }, bn: {search: "খুঁজুন", ph: "সাইটে খুঁজুন (RO নম্বর, জোন, ফর্ম, বিষয়...)", none: "কোনো ফলাফল নেই। অন্য শব্দ দিয়ে চেষ্টা করুন।", go: "খুলুন", close: "খোঁজা বন্ধ করুন", zlabel: "জোন নম্বর দিয়ে RO খুঁজুন", zph: "জোন নম্বর, যেমন 65", znone: "কোনো RO এই জোনের আওতায় নেই।", zhint: "উপরে জোন নম্বর লিখুন, সেই জোন যে RO-র আওতায় পড়ে সেটি দেখানো হবে।"}
   };
   SL.ur = {"search": "تلاش", "ph": "سائٹ میں تلاش کریں (RO نمبر، زون، فارم، موضوع...)", "none": "کوئی نتیجہ نہیں۔ کوئی اور لفظ آزمائیں۔", "go": "کھولیں", "close": "تلاش بند کریں", "zlabel": "زون نمبر سے RO تلاش کریں", "zph": "زون نمبر، مثلاً 65", "znone": "اس زون کا کوئی RO نہیں۔", "zhint": "اوپر زون نمبر لکھیں، اسے کور کرنے والا RO نظر آئے گا۔"};
-  var SRO = [['846800', '32, 33, 62, 64', '', '03-Dec-2026', 'G12 Corrective Maintenance for Outer Doha'], ['845568', '71', '', '08-Dec-2026', 'G-20 Local Roads Maintenance Works Outer Doha'], ['846917', '54, 55', '', '09-Dec-2026', 'G10 Corrective Maintenance for Inner Doha'], ['846927', '31, 67', '', '10-Dec-2026', 'G-13 Local Roads Maintenance Works Inner Doha'], ['845369', '30, 68', '', '11-Dec-2026', 'G16 Local Roads Maintenance Works Inner Doha'], ['847651', '38, 39', '', '14-Dec-2026', 'G-09 Local Roads Maintenance Works'], ['847655', '51, 52', '', '15-Dec-2026', 'G-17 Corrective Maintenance for Outer Doha'], ['849819', '12, 20, 34, 35, 36, 37', '', '01-Jan-2027', 'G-11 Local Roads Maintenance Works'], ['852274', '60, 61, 63, 65, 66', '', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
+  var SRO = [['845568', '71', '', '08-Dec-2026', 'G-20 Local Roads Maintenance Works Outer Doha'], ['846917', '54, 55', '', '09-Dec-2026', 'G10 Corrective Maintenance for Inner Doha'], ['846927', '31, 67', '', '10-Dec-2026', 'G-13 Local Roads Maintenance Works Inner Doha'], ['845369', '30, 68', '', '11-Dec-2026', 'G16 Local Roads Maintenance Works Inner Doha'], ['847651', '38, 39', '', '14-Dec-2026', 'G-09 Local Roads Maintenance Works'], ['847655', '51, 52', '', '15-Dec-2026', 'G-17 Corrective Maintenance for Outer Doha'], ['849819', '12, 20, 34, 35, 36, 37', '', '01-Jan-2027', 'G-11 Local Roads Maintenance Works'], ['852274', '60, 61, 63, 65, 66', '', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
   function norm(x) { return String(x).normalize('NFC').toLowerCase().replace(/\u093C/g, '').replace(/[\u2010-\u2015_]/g, ' ').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647'); }
   function allT(key) { return ['en', 'ar', 'hi', 'bn', 'ur'].map(function (l) { return S.T[l][key] || ''; }).join(' '); }
   function buildIndex(t) {
@@ -735,7 +735,7 @@
     hi: ['\u0935\u0940\u0921\u093f\u092f\u094b \u0926\u0947\u0916\u0947\u0902: HSE \u092a\u0930\u093f\u091a\u092f', '\u092c\u0902\u0926 \u0915\u0930\u0947\u0902', '\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0939\u0948\u0964'], bn: ["ভিডিও দেখুন: HSE পরিচিতি", "বন্ধ করুন", "এই ভিডিওটি ইংরেজিতে।"]
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=204', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=204' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=205', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=205' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
