@@ -747,3 +747,9 @@ html.dark .maplab b { color:#5be08f; }
 .opbox h4 { margin:0 0 6px; font-size:16px; }
 .opimgs { display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px; }
 .opimg { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; cursor:zoom-in; }
+
+.sh { padding:6px 4px; }
+.sh-h { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink2); padding:4px 8px; }
+.sh-c { background:none; border:0; color:var(--ink); font:inherit; text-decoration:underline; padding:8px; min-height:36px; }
+.sh-i { display:flex; align-items:center; gap:10px; width:100%; text-align:start; background:none; border:0; border-top:1px solid var(--line); padding:13px 8px; font:inherit; font-size:16px; color:inherit; min-height:46px; }
+.sh-i svg { flex:none; opacity:.6; }
