@@ -717,3 +717,6 @@ html.dark .maplab b { color:#5be08f; }
 .maptbl tr.mapsel td { background:rgba(0,200,83,.18); }
 .mapchips.mapone { display:block; }
 .mapchips.mapone .mapchip { width:100%; }
+
+.plist { margin:8px 0 14px; padding-inline-start:22px; }
+.plist li { margin:6px 0; line-height:1.55; }
