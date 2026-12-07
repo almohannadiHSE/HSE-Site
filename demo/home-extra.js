@@ -16,7 +16,7 @@
   };
   
   window.__videoSection = function (lang) {
-    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=218', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=218' };
+    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=220', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=220' };
     return '<section class="hsec hvid" id="home-video"><h2 class="hsec-h">' + esc(l[0]) + '</h2><div class="hvid-box"><video controls playsinline preload="none" poster="' + s.p + '" src="' + s.v + '"></video></div>' + (l[2] ? '<p class="hvid-note">' + esc(l[2]) + '</p>' : '') + '</section>';
   };
 
@@ -50,7 +50,7 @@
       var main = d.t[lang] || d.t.en, sub = lang === 'en' ? d.t.ar : d.t.en;
       var links = d.l.map(function (x) { return '<a class="dlink" href="#' + x.r + '">' + esc(x.t[lang] || x.t.en) + '</a>'; }).join('');
       return '<div class="dtile"><a class="dt-main" href="#' + d.r + '"><span class="dt-i">' + svg(d.i) + '</span><span class="dt-t"><b>' + esc(main) + '</b><span class="dt-sub" dir="auto">' + esc(sub) + '</span></span></a>' + (links ? '<div class="dlinks">' + links + '</div>' : '') + '</div>';
-    }).join('') + '</div></section>';
+    }).join('') + '</div><a class="dchat" href="#/chat">' + svg('<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>') + '<b>' + esc(({en:'Group chat: ask a question or share information',ar:'دردشة المجموعة: اسأل أو شارك معلومة'})[lang] || 'Group chat: ask a question or share information') + '</b></a></section>';
   }
   window.__homeExtra = function (lang) {
     var X = HX[lang] || HX.en; X.__lang = HX[lang] ? lang : 'en'; var svg = function (p) { return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
