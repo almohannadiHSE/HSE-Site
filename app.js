@@ -1,7 +1,7 @@
 (function () {
   /* v77 always open on Home when the page is opened or reloaded fresh */
   /* v160 a link that names a known section opens it; reloads, other hashes and plain opens still go to Home */
-  var DEEP = /^#\/(ro|tdp|report|reporting|documents|equipment|permits|observations|photos|maps|tbt|quiz|ppe|contact|suggest|articles(\/[a-z0-9-]+)?)$/;
+  var DEEP = /^#\/(ro|tdp|report|reporting|documents|equipment|permits|observations|photos|maps|tbt|quiz|ppe|msds|contact|suggest|articles(\/[a-z0-9-]+)?)$/;
   var navT = ''; try { navT = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
   if (location.hash && location.hash !== "#/" && !(navT === 'navigate' && DEEP.test(location.hash))) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = "#/"; } }
   var S = window.SITE, app = document.getElementById('app'), menu = document.getElementById('menu');
@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=217)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=218)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -133,7 +133,7 @@
       var ov = '', lab = '';
       if (Z) { ov = '<svg class="mapov" viewBox="0 0 1238 928" preserveAspectRatio="none" aria-hidden="true">' + rows.map(function (x) { var p = MAPP[a][x[1]]; return p ? '<polygon points="' + p.join(' ').replace(/(\S+) (\S+)/g, '$1,$2') + '"/>' : ''; }).join('') + '</svg>'; lab = '<div class="maplab"><b>' + esc(mz[0] + ' ' + Z) + '</b> ' + rows.map(function (x) { return esc(mapName(x[0][1])); }).join(' | ') + '</div>'; }
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' + lab +
-        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=217" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=217">' + ov + '</div>' +
+        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=218" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=218">' + ov + '</div>' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         rows.map(function (x) { var r = x[0]; return '<tr' + (Z ? ' class="mapsel"' : '') + '><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -169,7 +169,7 @@
   function section(t, s) {
     var url = S.links[s[0]];
     var btn = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s[0] === '/observations' ? t.formBtn : s[0] === '/policies' ? t.openFolder : t.openLink) + '</a>' : '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.linkSoon) + '</div>';
-    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docSearchBox() + '<div id="doc-groups">' + formsBlock(t) + lettersBlock(t) + guidesBlock(t) + chemBlock(t) + '</div><p class="srch-none" id="doc-none" hidden>' + esc(SL[lang].none) + '</p></section>';
+    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docSearchBox() + '<div id="doc-groups">' + formsBlock(t) + lettersBlock(t) + guidesBlock(t) + '</div><p class="srch-none" id="doc-none" hidden>' + esc(SL[lang].none) + '</p></section>';
     if (s[0] === '/policies') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + letterCards(t) + '</section>';
     if (s[0] === '/tdp') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + ({ en: 'Traffic Diversion Plan (TDP)', ar: '\u062e\u0637\u0629 \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u0631\u0648\u0631\u064a\u0629 (TDP)' })[lang] + '</h2>' + docCard(t, 'NEW-TDP-G39-FT-2630655', 'tdp-g39-2630655.pdf') + docCard(t, 'NEW-TDP-G38-FT-2630652', 'tdp-g38-2630652.pdf') + docCard(t, 'NEW-TDP-G39-FT-2630653', 'tdp-g39-2630653.pdf') + docCard(t, 'NEW-TDP-G63-FT-2634363', 'tdp-g63-2634363.pdf') + docCard(t, 'NEW-TDP-G51-FT-2631325', 'tdp-g51-2631325.pdf') + docCard(t, 'NEW-TDP-G51-FT-2631317', 'tdp-g51-2631317.pdf') + docCard(t, 'NEW-TDP-G51-FT-2631319', 'tdp-g51-2631319.pdf') + docCard(t, 'NEW-TDP-G80-FT-2630690', 'tdp-g80-2630690.pdf') + docCard(t, 'NEW-TDP-G80-FT-2630680', 'tdp-g80-2630680.pdf') + '</section>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
@@ -183,7 +183,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=217" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=217">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=218" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=218">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -459,6 +459,16 @@
       return docCard(t, chemTitle(d, lang), d[0], d[3] + ' sds msds coshh chemical hazardous substance safety data sheet assessment ' + chemTitle(d, 'ar'), chemTitle(d, 'en'));
     }).join('') + '</div>';
   }
+  var MSH = { en: ['MSDS (Material Safety Data Sheets)', 'Safety data sheets and COSHH assessments for the materials used on site. Open the original document. Paints, oils and other materials will be added when the documents are provided.'], ar: ['\u0635\u062d\u0627\u0626\u0641 \u0628\u064a\u0627\u0646\u0627\u062a \u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0645\u0648\u0627\u062f (MSDS)', '\u0635\u062d\u0627\u0626\u0641 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u062a\u0642\u064a\u064a\u0645\u0627\u062a COSHH \u0644\u0644\u0645\u0648\u0627\u062f \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u0629 \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639. \u0627\u0641\u062a\u062d \u0627\u0644\u0645\u0633\u062a\u0646\u062f \u0627\u0644\u0623\u0635\u0644\u064a. \u0633\u062a\u064f\u0636\u0627\u0641 \u0627\u0644\u062f\u0647\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u0632\u064a\u0648\u062a \u0648\u063a\u064a\u0631\u0647\u0627 \u0639\u0646\u062f \u062a\u0648\u0641\u0631 \u0645\u0633\u062a\u0646\u062f\u0627\u062a\u0647\u0627.'] };
+  var MSG = [[{ en: 'Diesel', ar: '\u0627\u0644\u062f\u064a\u0632\u0644' }, 'diesel'], [{ en: 'Petrol', ar: '\u0627\u0644\u0628\u0646\u0632\u064a\u0646' }, 'petrol'], [{ en: 'Bitumen / Asphalt', ar: '\u0627\u0644\u0628\u064a\u062a\u0648\u0645\u064a\u0646 / \u0627\u0644\u0623\u0633\u0641\u0644\u062a' }, 'bitumen']];
+  function msdsPage(t) {
+    var H = MSH[lang] || MSH.en;
+    return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(H[0]) + '</h2><p>' + esc(H[1]) + '</p>' + MSG.map(function (g) {
+      return '<div class="dgrp"><h3 class="subh">' + esc(g[0][lang] || g[0].en) + '</h3>' + CHD.filter(function (d) { return d[3].indexOf(g[1]) === 0 || d[3].indexOf(g[1]) > -1; }).map(function (d) {
+        return docCard(t, chemTitle(d, lang), d[0], d[3] + ' sds msds coshh chemical ' + chemTitle(d, 'ar'), chemTitle(d, 'en'));
+      }).join('') + '</div>';
+    }).join('') + '</section>';
+  }
   function lettersBlock(t) { return '<div class="dgrp"><h3 class="subh">' + esc(LTH[lang] || LTH.en) + '</h3>' + letterCards(t) + '</div>'; }
   var PLANT = { en: ['Plant and equipment certificates', 'Files will be added here soon.'], ar: ['\u0634\u0647\u0627\u062f\u0627\u062a \u0627\u0644\u0645\u0639\u062f\u0627\u062a \u0648\u0627\u0644\u0622\u0644\u064a\u0627\u062a', '\u0633\u062a\u064f\u0636\u0627\u0641 \u0627\u0644\u0645\u0644\u0641\u0627\u062a \u0647\u0646\u0627 \u0642\u0631\u064a\u0628\u064b\u0627.'] };
   
@@ -598,7 +608,7 @@
       add('/equipment', d[0], MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' operator driver licence assessment ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'op-q|' + d[0]);
     });
     TDPS.forEach(function (d) { add('/ro', d[0], 'TDP ' + t.roZone + ' ' + d[2].join(', '), 'TDP traffic diversion plan tdp zone ' + d[2].join(' ') + ' tdp' + d[2].join(' tdp') + ' ' + d[1] + ' ' + allT('docOpen'), 0, 'tdp-zone|' + d[2][0]); });
-    CHD.forEach(function (d) { add('/documents', chemTitle(d, lang), t.docOpen, d[3] + ' sds msds coshh chemical safety data sheet ' + chemTitle(d, 'en') + ' ' + chemTitle(d, 'ar') + ' ' + allT('docOpen')); });
+    CHD.forEach(function (d) { add('/msds', chemTitle(d, lang), t.docOpen, d[3] + ' sds msds coshh chemical safety data sheet ' + chemTitle(d, 'en') + ' ' + chemTitle(d, 'ar') + ' ' + allT('docOpen')); });
     LETTERS.forEach(function (l) { add('/documents', l[1] + ': ' + (l[2][lang] || l[2].en), t.docOpen, l[1] + ' ' + l[2].en + ' ' + l[2].ar + ' ' + '' + ' ' + '' + ' letter pdf official ' + allT('docOpen')); });
     S.tbt.forEach(function (x) { add('/tbt', x[lang] || x.en, t.tbtSheet + ' ' + x.id, x.en + ' ' + x.ar + ' ' + '' + ' TBT toolbox'); });
     [
@@ -609,6 +619,7 @@
       ["/ro", {"en": "RO (Road Opening) & TDP (Traffic Diversion Plan)", "ar": "\u062a\u0635\u0627\u0631\u064a\u062d \u0641\u062a\u062d \u0627\u0644\u0637\u0631\u0642 (RO) \u0648\u062e\u0637\u0629 \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u0631\u0648\u0631\u064a\u0629 (TDP)"}, "RO TDP road opening permit permits traffic diversion plan roads \u062a\u0635\u0631\u064a\u062d \u062a\u0635\u0627\u0631\u064a\u062d \u0641\u062a\u062d \u0627\u0644\u0637\u0631\u0642 \u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0645\u0631\u0648\u0631\u064a\u0629 \u0637\u0631\u064a\u0642 \u0633\u0921\u093c\u0915 \u0905\u0928\u0941\u092e\u0924\u093f \u091f\u094d\u0930\u0948\u092b\u093c\u093f\u0915 \u0921\u093e\u092f\u0935\u0930\u094d\u091c\u0928 \u092a\u094d\u0932\u093e\u0928"],
       ["/permits", {"en": "Permit Copies", "ar": "\u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d"}, "permit permits permit to work PTW work permit \u062a\u0635\u0631\u064a\u062d \u062a\u0635\u0627\u0631\u064a\u062d \u0625\u0630\u0646 \u0639\u0645\u0644 \u092a\u0930\u092e\u093f\u091f \u0905\u0928\u0941\u092e\u0924\u093f \u0915\u093e\u092e"],
       ["/articles", {"en": "Articles", "ar": "\u0645\u0642\u0627\u0644\u0627\u062a"}, "articles article blog reading safety topics \u0645\u0642\u0627\u0644 \u0645\u0642\u0627\u0644\u0627\u062a \u0645\u0648\u0627\u0636\u064a\u0639"],
+      ["/msds", {"en": "MSDS (Material Safety Data Sheets)", "ar": "\u0635\u062d\u0627\u0626\u0641 \u0628\u064a\u0627\u0646\u0627\u062a \u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0645\u0648\u0627\u062f (MSDS)"}, "msds sds coshh material safety data sheet chemical chemicals hazardous substance diesel petrol bitumen paint oil \u0645\u0648\u0627\u062f \u0643\u064a\u0645\u0627\u0648\u064a\u0629 \u0635\u062d\u0627\u0626\u0641"],
       ["/ppe", {"en": "PPE and stock", "ar": "\u0645\u0647\u0645\u0627\u062a \u0627\u0644\u0648\u0642\u0627\u064a\u0629 \u0627\u0644\u0634\u062e\u0635\u064a\u0629 (PPE)"}, "ppe personal protective equipment stock inventory coverall coveralls shoes boots safety shoes glasses gloves ear plug earplugs helmet helmets water cooler fire extinguisher extinguishers co2 \u0645\u0647\u0645\u0627\u062a \u0648\u0642\u0627\u064a\u0629 \u0627\u0644\u0648\u0642\u0627\u064a\u0629 \u0645\u062e\u0632\u0648\u0646 \u0623\u0641\u0631\u0648\u0644 \u062d\u0630\u0627\u0621 \u0623\u062d\u0630\u064a\u0629 \u062e\u0648\u0630\u0629 \u0642\u0641\u0627\u0632\u0627\u062a \u0646\u0638\u0627\u0631\u0627\u062a \u0637\u0641\u0627\u064a\u0629 \u0637\u0641\u0627\u064a\u0627\u062a \u062d\u0631\u064a\u0642"],
       ["/tbt", {"en": "Toolbox Talks", "ar": "\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629"}, "tbt toolbox tool box talk talks safety meeting briefing \u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u062a\u0648\u0639\u064a\u0629 \u0625\u0631\u0634\u0627\u062f \u062a\u0648\u0644 \u0628\u0648\u0643\u0633 \u091f\u0942\u0932\u092c\u0949\u0915\u094d\u0938 \u091f\u0949\u0915 \u092c\u0948\u0920\u0915"],
       ["/suggest", {"en": "Your Suggestions", "ar": "\u0631\u0623\u064a\u0643 \u0648\u0627\u0642\u062a\u0631\u0627\u062d\u0643"}, "suggestion suggestions suggest idea ideas feedback opinion comment \u0627\u0642\u062a\u0631\u0627\u062d \u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a \u0631\u0623\u064a \u0641\u0643\u0631\u0629 \u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0938\u0941\u091d\u093e\u0935 \u0938\u0932\u093e\u0939 \u0935\u093f\u091a\u093e\u0930 \u0930\u093e\u092f"],
@@ -654,6 +665,7 @@
     '/observations': { l: { en: 'Daily Observations', ar: '\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u064a\u0648\u0645\u064a\u0629' }, i: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>' },
     '/photos': { l: { en: 'Project Photos', ar: '\u0635\u0648\u0631 \u0627\u0644\u0645\u0634\u0631\u0648\u0639' }, i: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M21 17l-5-5-9 8"/>' },
     '/articles': { l: { en: 'Articles', ar: '\u0645\u0642\u0627\u0644\u0627\u062a' }, i: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 17h5"/>' },
+    '/msds': { l: { en: 'MSDS (Material Safety Data Sheets)', ar: '\u0635\u062d\u0627\u0626\u0641 \u0628\u064a\u0627\u0646\u0627\u062a \u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0645\u0648\u0627\u062f (MSDS)' }, i: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/>' },
     '/ppe': { l: { en: 'PPE and stock', ar: '\u0645\u0647\u0645\u0627\u062a \u0627\u0644\u0648\u0642\u0627\u064a\u0629 \u0627\u0644\u0634\u062e\u0635\u064a\u0629 (PPE)' }, i: '<path d="M4 14a8 8 0 0116 0z"/><path d="M3 14h18v3H3z"/><path d="M12 6v4"/>' },
     '/tbt': { l: { en: 'Toolbox Talks', ar: '\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629' }, i: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>' },
     '/reporting': { l: { en: 'Reporting', ar: '\u0627\u0644\u0625\u0628\u0644\u0627\u063a' }, i: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>' },
@@ -673,8 +685,8 @@
     srchEl.hidden = false; srchBtn.setAttribute('aria-expanded', 'true');
     if (!srchEl.hidden) doSearch();
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
-    var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false], ['/suggest', '', false], ['/maps', '', false], ['/articles', '', false], ['/ppe', '', false], ['/quiz', '', false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
-    var ord = ['/ro', '/tdp', '/report', '/documents', '/equipment', '/permits', '/observations', '/photos', '/maps', '/tbt', '/quiz', '/ppe', '/articles', '/contact', '/suggest'];
+    var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false], ['/suggest', '', false], ['/maps', '', false], ['/articles', '', false], ['/ppe', '', false], ['/msds', '', false], ['/quiz', '', false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
+    var ord = ['/ro', '/tdp', '/report', '/documents', '/msds', '/equipment', '/permits', '/observations', '/photos', '/maps', '/tbt', '/quiz', '/ppe', '/articles', '/contact', '/suggest'];
     items = items.filter(function (i) { return i[0] !== '/'; }).sort(function (x, y) { return ord.indexOf(x[0]) - ord.indexOf(y[0]); });
     menu.setAttribute('aria-label', t.navLabel);
     items = items.filter(function (i) { return i[0] !== '/tdp'; });
@@ -689,6 +701,7 @@
     else if (r === '/maps') body = mapsPage(t);
     else if (r === '/articles') body = articlesPage(t);
     else if (r === '/ppe') body = ppePage(t);
+    else if (r === '/msds') body = msdsPage(t);
     else if (r === '/quiz') body = window.HSEQuiz.page(lang);
     else if (sec) body = (r === '/tbt' ? tbt(t, sec) : section(t, sec));
     else body = home(t);
@@ -745,7 +758,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=217', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=217' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=218', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=218' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }

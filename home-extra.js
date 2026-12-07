@@ -16,7 +16,7 @@
   };
   
   window.__videoSection = function (lang) {
-    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=217', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=217' };
+    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=218', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=218' };
     return '<section class="hsec hvid" id="home-video"><h2 class="hsec-h">' + esc(l[0]) + '</h2><div class="hvid-box"><video controls playsinline preload="none" poster="' + s.p + '" src="' + s.v + '"></video></div>' + (l[2] ? '<p class="hvid-note">' + esc(l[2]) + '</p>' : '') + '</section>';
   };
 
@@ -37,7 +37,7 @@
       l: [{ r: '/quiz', t: { en: 'Safety Quiz', ar: '\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0633\u0644\u0627\u0645\u0629' } }] },
     { r: '/articles', i: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 17h5"/>',
       t: { en: 'Safety Procedures', ar: '\u0627\u0644\u0625\u062c\u0631\u0627\u0621\u0627\u062a \u0648\u0627\u0644\u062a\u0639\u0644\u064a\u0645\u0627\u062a' },
-      l: [{ r: '/ppe', t: { en: 'PPE and stock', ar: '\u0645\u0647\u0645\u0627\u062a \u0627\u0644\u0648\u0642\u0627\u064a\u0629 (PPE)' } }] },
+      l: [{ r: '/msds', t: { en: 'MSDS (Material Safety Data Sheets)', ar: '\u0635\u062d\u0627\u0626\u0641 \u0628\u064a\u0627\u0646\u0627\u062a \u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0645\u0648\u0627\u062f (MSDS)' } }, { r: '/ppe', t: { en: 'PPE and stock', ar: '\u0645\u0647\u0645\u0627\u062a \u0627\u0644\u0648\u0642\u0627\u064a\u0629 (PPE)' } }] },
     { r: '/maps', i: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
       t: { en: 'Site Information', ar: '\u0627\u0644\u062e\u0631\u0627\u0626\u0637 \u0648\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u0645\u0648\u0642\u0639' },
       l: [{ r: '/photos', t: { en: 'Project Photos', ar: '\u0635\u0648\u0631 \u0627\u0644\u0645\u0634\u0631\u0648\u0639' } },
