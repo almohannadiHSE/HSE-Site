@@ -16,7 +16,7 @@
   };
   
   window.__videoSection = function (lang) {
-    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=220', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=220' };
+    var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=221', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=221' };
     return '<section class="hsec hvid" id="home-video"><h2 class="hsec-h">' + esc(l[0]) + '</h2><div class="hvid-box"><video controls playsinline preload="none" poster="' + s.p + '" src="' + s.v + '"></video></div>' + (l[2] ? '<p class="hvid-note">' + esc(l[2]) + '</p>' : '') + '</section>';
   };
 
@@ -50,7 +50,7 @@
       var main = d.t[lang] || d.t.en, sub = lang === 'en' ? d.t.ar : d.t.en;
       var links = d.l.map(function (x) { return '<a class="dlink" href="#' + x.r + '">' + esc(x.t[lang] || x.t.en) + '</a>'; }).join('');
       return '<div class="dtile"><a class="dt-main" href="#' + d.r + '"><span class="dt-i">' + svg(d.i) + '</span><span class="dt-t"><b>' + esc(main) + '</b><span class="dt-sub" dir="auto">' + esc(sub) + '</span></span></a>' + (links ? '<div class="dlinks">' + links + '</div>' : '') + '</div>';
-    }).join('') + '</div><a class="dchat" href="#/chat">' + svg('<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>') + '<b>' + esc(({en:'Group chat: ask a question or share information',ar:'دردشة المجموعة: اسأل أو شارك معلومة'})[lang] || 'Group chat: ask a question or share information') + '</b></a></section>';
+    }).join('') + '</div></section>';
   }
   window.__homeExtra = function (lang) {
     var X = HX[lang] || HX.en; X.__lang = HX[lang] ? lang : 'en'; var svg = function (p) { return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
@@ -58,6 +58,7 @@
     var com = '<section class="hsec"><h2 class="hsec-h">' + esc(X.ct) + '</h2><div class="hcom">' + X.c.map(function (c, i) { var tag = c[2] ? 'a' : 'div'; return '<' + tag + ' class="hc' + (i === 4 ? ' hc-emg' : '') + '"' + (c[2] ? ' href="#' + c[2] + '"' : '') + '><span class="hc-i">' + svg(IC[i]) + '</span><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span>' + (i === 4 ? tels(X) : '') + '</' + tag + '>'; }).join('') + '</div></section>';
     var pri = '<section class="hsec"><h2 class="hsec-h">' + esc(X.pt) + '</h2><div class="hpri">' + X.p.map(function (p, i) { return '<div class="hp"><span class="hp-n" dir="ltr">' + (i + 1) + '</span><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></div>'; }).join('') + '</div></section>';
     /* v176: intro video section removed from home per Ali (12:06 1-Dec); video stays via header play button (app.js overlay) */
-    return { hero: hero, dash: dashSection(lang), rest: com + pri };
+    var chatb = '<a class="dchat" href="#/chat">' + svg('<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>') + '<b>' + esc(({en:'Group chat: ask a question or share information',ar:'دردشة المجموعة: اسأل أو شارك معلومة'})[lang] || 'Group chat: ask a question or share information') + '</b></a>';
+    return { hero: hero, dash: dashSection(lang), rest: chatb + com + pri };
   };
 })();
