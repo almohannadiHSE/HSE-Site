@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=213)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=214)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -125,7 +125,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=213" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=213">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=214" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=214">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -175,7 +175,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div>' + '<h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=213" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=213">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=214" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=214">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -299,6 +299,7 @@
     ['Gasoline generator C12', '', '', '', '2027-07-04', 'fitness-gen-c12.pdf'],
     ['Gasoline generator C13', '', '', '', '2027-07-04', 'fitness-gen-c13.pdf'],
     ['Milling machine (Bomag BM1000/20) C1', '', '', '', '2027-08-09', 'fitness-milling-c1.pdf'],
+    ['Truck mounted attenuator (TMA), Scorpion 10.000', '103048', '2026-12-14', '', '2027-08-16', 'fitness-tma-103048.pdf'],
     ['Truck mounted attenuator (TMA), Sinotruk', '65055', '', '', '', 'inspection-tma-65055.pdf', '21-Sep-2026'],
     ['Pickup HINO', '188589', '2027-01-07', '2027-01-07', '', 'istimara-hino-188589.pdf']
   ];
@@ -365,6 +366,7 @@
     ['Mosaraf Hossan M. S. Ullah', 'roller', '2031-02-21', '2027-05-03'],
     ['Rashad Mahmud H. Hossain', 'roller', '2027-02-19', '2027-05-03'],
     ['Mohammed Mofizul Islam Abdul Kuddos', 'roller compactor', '2026-12-11', '2027-02-17'],
+    ['Ram Prasad Chaudhary', 'TMA', '2028-10-25', '2027-04-15', '', '-'],
     ['Rohul Amin M. B. Miah', 'roller compactor', '2025-10-28', '2027-02-17'],
     ['Keshab Khatiwada', 'pneumatic tyre roller', '2027-03-27', '2026-05-17'],
     ['Amal C. K. S. Gamage', 'pneumatic tyre roller', '2029-05-18', '2026-05-17'],
@@ -429,7 +431,7 @@
       if (d[3]) rows += '<div><dt>' + esc(L[3]) + '</dt><dd' + (eqMs(d[3]) < todayMs() ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + d[3] + '</bdi></dd></div>';
       if (d[4]) rows += '<div class="wide"><dt>' + esc(L[3]) + '</dt><dd>' + esc(OPNC[lang] || OPNC.en) + '</dd></div>';
       return '<div class="ro-doc"><h3>' + esc(d[0]) + ' ' + badge + '</h3>' +
-        '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0]) +
+        (d[5] === '-' ? '' : '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0])) +
         '<dl class="ro-det">' + rows + '</dl></div>';
     }).join('');
   }
@@ -737,7 +739,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=213', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=213' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=214', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=214' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
