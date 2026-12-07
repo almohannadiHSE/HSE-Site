@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=214)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=215)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -125,7 +125,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=214" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=214">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=215" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=215">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -171,11 +171,11 @@
     }
     if (s[0] === '/equipment') {
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' +
-        '<div id="eq-sec"><label class="zsrch"><span>' + esc(EQL[lang] || EQL.en) + '</span><input type="search" id="eq-plate" inputmode="numeric" autocomplete="off" placeholder="' + esc(EQPH[lang] || EQPH.en) + '"></label>' + eqChips() +
-        '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div>' + '<h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></section>';
+        '<div id="eq-sec"><div id="eq-part"><label class="zsrch"><span>' + esc(EQL[lang] || EQL.en) + '</span><input type="search" id="eq-plate" inputmode="numeric" autocomplete="off" placeholder="' + esc(EQPH[lang] || EQPH.en) + '"></label>' + eqChips() +
+        '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=214" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=214">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=215" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=215">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -244,7 +244,6 @@
   function roCards(t, q) {
     roTT = t;
     var z = (String(q).match(/\d+/g) || []).map(Number);
-    if (!z.length && roF === 'all') return '';
     var cov = function (d) { return z.every(function (n) { return d[1].indexOf(n) > -1; }); };
     var list = ROD.filter(function (d) { return cov(d) && !isExp(d) && (roF === 'all' || roSt(d) === roF); });
     var exp;
@@ -335,9 +334,8 @@
     return '<div class="ro-fl" id="eq-fl" role="group">' + K.map(function (k, i) { return '<button type="button" data-ef="' + k + '" aria-pressed="' + (eqF === k) + '" class="' + (eqF === k ? 'on' : '') + '">' + esc(L[i]) + ' <bdi dir="ltr">' + cn[k] + '</bdi></button>'; }).join('') + '</div>';
   }
   function eqCards(t, q) {
-    var z = String(q).replace(/\D/g, '');
-    if (!z && eqF === 'all') return '';
-    var list = EQD.filter(function (d) { var ok = !z || d[1].indexOf(z) > -1; return ok && (eqF === 'all' || eqSt(d) === eqF); });
+    var raw = String(q).trim().toLowerCase(), isNum = /^\d*$/.test(raw), ew = raw.split(/\s+/).filter(Boolean);
+    var list = EQD.filter(function (d) { var ok = !raw || (isNum ? d[1].indexOf(raw) > -1 : ew.every(function (w) { return (d[0] + ' ' + d[1]).toLowerCase().indexOf(w) > -1; })); return ok && (eqF === 'all' || eqSt(d) === eqF); });
     if (!list.length) return '<p class="srch-none">' + esc(EQN[lang] || EQN.en) + '</p>';
     return list.map(function (d) {
       var f = 'assets/' + d[5], st = eqSt(d), L = EQT[lang] || EQT.en;
@@ -416,7 +414,6 @@
   }
   function opCards(t, q) {
     var ws = String(q).toLowerCase().split(/\s+/).filter(Boolean);
-    if (!ws.length && opF === 'all') return '';
     var list = OPD.filter(function (d) {
       var hay = (d[0] + ' ' + d[1]).toLowerCase();
       var ok = ws.every(function (w) { return hay.indexOf(w) > -1; });
@@ -492,7 +489,6 @@
   
   function tdpCards(t, q) {
     var z = (String(q).match(/\d+/g) || []).map(Number), F = TZF[lang] || TZF.en;
-    if (!z.length) return '';
     var zs = []; TDPS.forEach(function (d) { d[2].forEach(function (n) { if (zs.indexOf(n) < 0 && z.every(function (x) { return x === n; })) zs.push(n); }); }); zs.sort(function (a, b) { return a - b; });
     if (!zs.length) return '<p class="srch-none">' + esc(F[2]) + '</p>';
     return zs.map(function (n) {
@@ -589,7 +585,7 @@
       add('/documents', d[0], t.docOpen, d[1] + ' pdf form document ' + allT('docOpen'));
     });
     EQD.forEach(function (d) {
-      add('/equipment', d[0] + (d[1] ? ' ' + d[1] : ''), MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' ' + d[5].replace('.pdf', '') + ' equipment machine plate istimara insurance fitness inspection certificate ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'eq-plate|' + d[0]);
+      add('/equipment', d[0] + (d[1] ? ' ' + d[1] : ''), MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' ' + d[5].replace('.pdf', '') + ' equipment machine plate istimara insurance fitness inspection certificate ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'eq-plate|' + (d[1] || d[0]));
     });
     OPD.forEach(function (d) {
       add('/equipment', d[0], MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' operator driver licence assessment ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'op-q|' + d[0]);
@@ -618,7 +614,7 @@
   }
   var srchEl = document.getElementById('srch'), srchIn = document.getElementById('srch-in'), srchRes = document.getElementById('srch-res'), srchBtn = document.getElementById('srch-btn');
   var PRE = '';
-  function preApply() { if (!PRE) return; var a = PRE.split('|'), el = document.getElementById(a[0]); PRE = ''; if (!el) return; el.value = a.slice(1).join('|'); el.dispatchEvent(new Event('input')); try { el.scrollIntoView({ block: 'center' }); } catch (e) {} }
+  function preApply() { if (!PRE) return; var a = PRE.split('|'), el = document.getElementById(a[0]); PRE = ''; if (!el) return; el.value = a.slice(1).join('|'); el.dispatchEvent(new Event('input')); try { var tg = document.getElementById({ 'ro-zone': 'ro-list', 'eq-plate': 'eq-list', 'op-q': 'op-list', 'tdp-zone': 'tdp-list', 'doc-q': 'doc-groups' }[a[0]]) || el; tg.scrollIntoView({ block: 'start' }); } catch (e) {} }
   function doSearch() {
     var t = S.T[lang], q = norm(srchIn.value).split(/\s+/).filter(Boolean);
     if (!q.length) { srchRes.innerHTML = ''; return; }
@@ -697,12 +693,12 @@
     });
     var tz = document.getElementById('tdp-zone'); if (tz) tz.addEventListener('input', function () { document.getElementById('tdp-list').innerHTML = tdpCards(t, tz.value); var rs = document.getElementById('ro-sec'); if (rs) rs.style.display = tz.value.trim() ? 'none' : ''; });
     var rz = document.getElementById('ro-zone'); if (rz) rz.addEventListener('input', function () { document.getElementById('ro-list').innerHTML = roCards(t, rz.value); var ts = document.querySelector('.tdp-sec'); if (ts) ts.style.display = rz.value.trim() ? 'none' : ''; });
-    var ep = document.getElementById('eq-plate'); if (ep) ep.addEventListener('input', function () { document.getElementById('eq-list').innerHTML = eqCards(t, ep.value); });
-    preApply();
+    var ep = document.getElementById('eq-plate'); if (ep) ep.addEventListener('input', function () { document.getElementById('eq-list').innerHTML = eqCards(t, ep.value); var op = document.getElementById('op-part'); if (op) op.style.display = ep.value.trim() ? 'none' : ''; });
     var ef = document.getElementById('eq-fl'); if (ef) ef.addEventListener('click', function (e) { var b = e.target.closest('[data-ef]'); if (!b) return; eqF = b.dataset.ef; Array.prototype.forEach.call(ef.querySelectorAll('button'), function (x) { var on = x === b; x.className = on ? 'on' : ''; x.setAttribute('aria-pressed', on); }); document.getElementById('eq-list').innerHTML = eqCards(t, ep ? ep.value : ''); });
-    var oq = document.getElementById('op-q'); if (oq) oq.addEventListener('input', function () { document.getElementById('op-list').innerHTML = opCards(t, oq.value); });
+    var oq = document.getElementById('op-q'); if (oq) oq.addEventListener('input', function () { document.getElementById('op-list').innerHTML = opCards(t, oq.value); var ep2 = document.getElementById('eq-part'); if (ep2) ep2.style.display = oq.value.trim() ? 'none' : ''; });
     var ofl = document.getElementById('op-fl'); if (ofl) ofl.addEventListener('click', function (e) { var b = e.target.closest('[data-of]'); if (!b) return; opF = b.dataset.of; Array.prototype.forEach.call(ofl.querySelectorAll('button'), function (x) { var on = x === b; x.className = on ? 'on' : ''; x.setAttribute('aria-pressed', on); }); document.getElementById('op-list').innerHTML = opCards(t, oq ? oq.value : ''); });
     var fl = document.getElementById('ro-fl'); if (fl) fl.addEventListener('click', function (e) { var b = e.target.closest('[data-rf]'); if (!b) return; roF = b.dataset.rf; Array.prototype.forEach.call(fl.querySelectorAll('button'), function (x) { var on = x === b; x.className = on ? 'on' : ''; x.setAttribute('aria-pressed', on); }); document.getElementById('ro-list').innerHTML = roCards(t, rz ? rz.value : ''); });
+    preApply();
     var zoomList = Array.prototype.slice.call(app.querySelectorAll('img[data-zoom]'));
     (function () { var st = document.querySelector('.stick'); if (st) document.documentElement.style.setProperty('--stk', Math.round(st.getBoundingClientRect().height) + 'px'); })();
     app.querySelectorAll('[data-mapgo]').forEach(function (b) { b.addEventListener('click', function () { var e = document.getElementById('map-a' + b.dataset.mapgo); if (e) e.scrollIntoView({ behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }); });
@@ -739,7 +735,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=214', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=214' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=215', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=215' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }

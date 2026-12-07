@@ -717,3 +717,6 @@ body { padding-bottom:0 !important; }
 .gc-b { min-width:110px; min-height:46px; border:0; border-radius:10px; background:#1a3a6b; color:#fff; font:inherit; font-weight:700; cursor:pointer; }
 html.dark .gc-list { background:rgba(255,255,255,.04); border-color:#3a4760; } html.dark .gc-m { background:#1d2636; border-color:#3a4760; } html.dark .gc-h b { color:#8fb4ff; }
 html.dark .gc-f input, html.dark .gc-f textarea { background:#141b27; color:#e6edf7; border-color:#3b6fe0; } html.dark .gc-b { background:#3b6fe0; }
+
+/* v215: in-section search boxes removed (Ali, 8 Dec); search lives on Home only. Inputs stay in the DOM so Home search results can prefill and filter. */
+.zsrch { display:none !important; }

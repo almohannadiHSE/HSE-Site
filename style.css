@@ -699,3 +699,6 @@ html.dark #emg-pop { background:#1a2230; color:#e8edf5; }
 * { animation:none !important; }
 body .foot, body.is-home .foot { position:static !important; }
 body { padding-bottom:0 !important; }
+
+/* v215: in-section search boxes removed (Ali, 8 Dec); search lives on Home only. Inputs stay in the DOM so Home search results can prefill and filter. */
+.zsrch { display:none !important; }
