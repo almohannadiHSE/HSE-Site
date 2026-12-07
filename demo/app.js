@@ -1,7 +1,7 @@
 (function () {
   /* v77 always open on Home when the page is opened or reloaded fresh */
   /* v160 a link that names a known section opens it; reloads, other hashes and plain opens still go to Home */
-  var DEEP = /^#\/(ro|tdp|report|reporting|documents|equipment|permits|observations|photos|maps|tbt|quiz|ppe|contact|suggest|articles(\/[a-z0-9-]+)?)$/;
+  var DEEP = /^#\/(ro|tdp|report|reporting|documents|equipment|permits|observations|photos|maps|tbt|quiz|chat|ppe|contact|suggest|articles(\/[a-z0-9-]+)?)$/;
   var navT = ''; try { navT = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
   if (location.hash && location.hash !== "#/" && !(navT === 'navigate' && DEEP.test(location.hash))) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = "#/"; } }
   var S = window.SITE, app = document.getElementById('app'), menu = document.getElementById('menu');
@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=212)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=213)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -125,7 +125,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=212" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=212">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=213" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=213">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -175,7 +175,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div>' + '<h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=212" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=212">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=213" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=213">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -571,6 +571,7 @@
     function add(route, title, sub, extra, pg, q) { var h = norm([title, sub, extra].join(' ')); idx.push({ pg: pg, q: q || '', route: route, title: title, sub: sub || '', tn: norm(title), tc: norm(title).replace(/[\s\-.,:()&|\/]+/g, ''), hay: h + ' ' + h.replace(/[\s\-.,:()&|\/]+/g, '') }); }
     add('/', t.navAbout, '', 'home ' + allT('navAbout'));
     add('/suggest', (SGT[lang] || SGT.en)[0], '', 'suggestion suggestions feedback idea \u0627\u0642\u062a\u0631\u0627\u062d \u0631\u0623\u064a \u0633\u0644\u0627\u0645\u0629 \u0938\u0941\u091d\u093e\u0935 ' + SGT.en[0] + ' ' + SGT.ar[0] + ' ' + ''[0] + ' ' + ''[0]);
+    add('/chat', MENU['/chat'].l[lang], '', 'group chat message messages ask question share information discussion \u062f\u0631\u062f\u0634\u0629 \u0645\u062c\u0645\u0648\u0639\u0629 \u0631\u0633\u0627\u0626\u0644 \u0633\u0624\u0627\u0644 ' + ['en', 'ar'].map(function (l) { return MENU['/chat'].l[l]; }).join(' '));
     add('/quiz', MENU['/quiz'].l[lang], '', 'quiz test safety knowledge questions exam game \u0627\u062e\u062a\u0628\u0631 \u0645\u0639\u0644\u0648\u0645\u0627\u062a\u0643 \u0627\u062e\u062a\u0628\u0627\u0631 \u0623\u0633\u0626\u0644\u0629 ' + ['en', 'ar'].map(function (l) { return MENU['/quiz'].l[l]; }).join(' '));
     add('/reporting', MENU['/reporting'].l[lang], '', 'reporting forms \u0627\u0644\u0625\u0628\u0644\u0627\u063a \u0631\u093f\u092a\u094b\u0930\u094d\u091f\u093f\u0902\u0917 ' + allT('navReportShort'));
     t.sections.forEach(function (s, n) {
@@ -648,6 +649,7 @@
     '/tbt': { l: { en: 'Toolbox Talks', ar: '\u0627\u062c\u062a\u0645\u0627\u0639\u0627\u062a \u0627\u0644\u0633\u0644\u0627\u0645\u0629' }, i: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>' },
     '/reporting': { l: { en: 'Reporting', ar: '\u0627\u0644\u0625\u0628\u0644\u0627\u063a' }, i: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>' },
     '/suggest': { l: { en: 'Your Suggestions', ar: '\u0631\u0623\u064a\u0643 \u0648\u0627\u0642\u062a\u0631\u0627\u062d\u0643' }, i: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>' },
+    '/chat': { l: { en: 'Group chat', ar: '\u062f\u0631\u062f\u0634\u0629 \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629' }, i: '<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>' },
     '/quiz': { l: { en: 'Test Your Safety Knowledge', ar: '\u0627\u062e\u062a\u0628\u0631 \u0645\u0639\u0644\u0648\u0645\u0627\u062a\u0643' }, i: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17v.01"/>' },
     '/contact': { l: { en: 'Contact Us', ar: '\u0627\u062a\u0635\u0644 \u0628\u0646\u0627' }, i: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>' }
   };
@@ -663,8 +665,8 @@
     srchEl.hidden = false; srchBtn.setAttribute('aria-expanded', 'true');
     if (!srchEl.hidden) doSearch();
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
-    var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false], ['/suggest', '', false], ['/maps', '', false], ['/articles', '', false], ['/ppe', '', false], ['/quiz', '', false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
-    var ord = ['/ro', '/tdp', '/report', '/documents', '/equipment', '/permits', '/observations', '/photos', '/maps', '/tbt', '/quiz', '/ppe', '/articles', '/contact', '/suggest'];
+    var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false], ['/suggest', '', false], ['/maps', '', false], ['/articles', '', false], ['/ppe', '', false], ['/quiz', '', false], ['/chat', '', false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
+    var ord = ['/ro', '/tdp', '/report', '/documents', '/equipment', '/permits', '/observations', '/photos', '/maps', '/tbt', '/quiz', '/chat', '/ppe', '/articles', '/contact', '/suggest'];
     items = items.filter(function (i) { return i[0] !== '/'; }).sort(function (x, y) { return ord.indexOf(x[0]) - ord.indexOf(y[0]); });
     menu.setAttribute('aria-label', t.navLabel);
     items = items.filter(function (i) { return i[0] !== '/tdp'; });
@@ -680,9 +682,10 @@
     else if (r === '/articles') body = articlesPage(t);
     else if (r === '/ppe') body = ppePage(t);
     else if (r === '/quiz') body = window.HSEQuiz.page(lang);
+    else if (r === '/chat') body = window.HSEChat.page(lang);
     else if (sec) body = (r === '/tbt' ? tbt(t, sec) : section(t, sec));
     else body = home(t);
-    document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/reporting' || r === '/suggest' || r === '/contact' || r === '/maps' || r === '/quiz' || sec))); app.innerHTML = body; var _fh = app.querySelector('h1,h2'); if (_fh) { _fh.setAttribute('tabindex', '-1'); _fh.focus({ preventScroll: true }); } var _sk = document.getElementById('skip'); if (_sk) _sk.textContent = ({ en: 'Skip to main content', ar: 'تخط إلى المحتوى الرئيسي' })[lang] || 'Skip to main content'; startShow(); if (r === '/quiz') window.HSEQuiz.mount(lang);
+    document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/reporting' || r === '/suggest' || r === '/contact' || r === '/maps' || r === '/quiz' || r === '/chat' || sec))); app.innerHTML = body; if (r === '/chat') window.HSEChat.mount(lang); var _fh = app.querySelector('h1,h2'); if (_fh) { _fh.setAttribute('tabindex', '-1'); _fh.focus({ preventScroll: true }); } var _sk = document.getElementById('skip'); if (_sk) _sk.textContent = ({ en: 'Skip to main content', ar: 'تخط إلى المحتوى الرئيسي' })[lang] || 'Skip to main content'; startShow(); if (r === '/quiz') window.HSEQuiz.mount(lang);
     var ft = document.getElementById('foot'); ft.textContent = t.closing; var la = document.createElement('a'); la.href = S.linkedinUrl; la.target = '_blank'; la.rel = 'noopener'; la.setAttribute('aria-label', t.linkedin); la.title = t.linkedin; la.innerHTML = '<span class="fu">' + esc({ en: 'Follow us', ar: '\u062a\u0627\u0628\u0639\u0646\u0627' }[lang] || 'Follow us') + '</span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM11 9.6h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-3.9c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.2V18H11z"/></svg>'; la.className = 'foot-li'; ft.appendChild(la);
     var dq = document.getElementById('doc-q'); if (dq) dq.addEventListener('input', function () {
       var q = norm(dq.value).split(/\s+/).filter(Boolean), any = false;
@@ -734,7 +737,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=212', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=212' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=213', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=213' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }

@@ -699,3 +699,21 @@ html.dark #emg-pop { background:#1a2230; color:#e8edf5; }
 * { animation:none !important; }
 body .foot, body.is-home .foot { position:static !important; }
 body { padding-bottom:0 !important; }
+
+/* Group chat (demo) */
+.gc { padding-bottom:70px; } .gc-sub { margin:0 0 12px; color:var(--ink2); }
+.gc-list { height:min(34vh,300px); overflow-y:auto; border:1px solid var(--line,#d5dbe5); border-radius:12px; padding:10px; background:rgba(120,140,170,.07); display:flex; flex-direction:column; gap:8px; }
+.gc-m { background:#fff; border:1px solid var(--line,#d5dbe5); border-radius:12px; padding:8px 12px; max-width:92%; align-self:flex-start; }
+.gc-h { display:flex; gap:8px; align-items:center; font-size:13px; }
+.gc-h b { color:#1a3a6b; } .gc-h span { color:#7a8496; font-size:12px; } .gc-h .gc-x { margin-inline-start:auto; border:0; background:none; color:#b3261e; font-size:22px; line-height:1; min-width:36px; min-height:32px; cursor:pointer; }
+.gc-m p { margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.gc-none { margin:auto; color:#7a8496; text-align:center; }
+.gc-st { min-height:20px; margin:6px 0 0; color:#b3261e; font-size:14px; }
+.gc-f { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+.gc-f input, .gc-f textarea { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:10px 12px; border:2px solid #1a3a6b; border-radius:10px; background:#fff; color:#16233a; }
+.gc-f textarea { resize:vertical; min-height:70px; }
+.gc-r { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.gc-c { font-size:13px; color:#7a8496; }
+.gc-b { min-width:110px; min-height:46px; border:0; border-radius:10px; background:#1a3a6b; color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+html.dark .gc-list { background:rgba(255,255,255,.04); border-color:#3a4760; } html.dark .gc-m { background:#1d2636; border-color:#3a4760; } html.dark .gc-h b { color:#8fb4ff; }
+html.dark .gc-f input, html.dark .gc-f textarea { background:#141b27; color:#e6edf7; border-color:#3b6fe0; } html.dark .gc-b { background:#3b6fe0; }
