@@ -101,7 +101,7 @@ ul { padding-inline-start:22px; }
 .ro-det dd, .ro-det div:first-child dd { font-size:16px; } .ro-det dd { white-space:nowrap; } .ro-det div:first-child dd { white-space:normal; }
 
 .srch-btn { min-width:44px; min-height:44px; border:0; background:none; cursor:pointer; color:var(--ink); display:inline-flex; align-items:center; justify-content:center; }
-.srch { flex:1 1 0; min-width:0; order:2; padding:0; background:#fff; }
+.srch { flex:1 1 240px; min-width:240px; order:2; padding:0; background:#fff; }
 .burger { order:1; } .menu { order:3; }
 .srch[hidden] { display:none; }
 .srch-row { display:flex; gap:8px; align-items:stretch; }
