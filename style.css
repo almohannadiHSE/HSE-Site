@@ -707,3 +707,13 @@ body { padding-bottom:0 !important; }
 body.searching #app, body.searching #foot, body.searching .ticker, body.searching .tick { display:none !important; }
 body.searching .srch-res { max-height:none; }
 body.searching { min-height:100vh; }
+
+.mapwrap { position:relative; }
+.mapov { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; }
+.mapov polygon { fill:rgba(0,200,83,.28); stroke:#00c853; stroke-width:5; vector-effect:non-scaling-stroke; }
+.maplab { margin:0 0 10px; padding:10px 12px; border:2px solid #00c853; border-radius:8px; background:rgba(0,200,83,.12); font-size:16px; }
+.maplab b { color:#00873a; margin-inline-end:6px; }
+html.dark .maplab b { color:#5be08f; }
+.maptbl tr.mapsel td { background:rgba(0,200,83,.18); }
+.mapchips.mapone { display:block; }
+.mapchips.mapone .mapchip { width:100%; }
