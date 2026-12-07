@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=215)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=216)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -125,7 +125,7 @@
     h += '</div></div><p class="mapintro">' + esc(M('intro')) + '</p>';
     for (a = 0; a < 4; a++) {
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' +
-        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=215" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=215">' +
+        '<img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=216" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=216">' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         MAPS[a].map(function (r) { return '<tr><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -175,7 +175,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=215" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=215">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=216" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=216">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -589,7 +589,7 @@
     OPD.forEach(function (d) {
       add('/equipment', d[0], MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' operator driver licence assessment ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'op-q|' + d[0]);
     });
-    TDPS.map(function (d) { return d[0]; }).forEach(function (n) { add('/ro', n, 'TDP', 'TDP pdf ' + allT('docOpen')); });
+    TDPS.forEach(function (d) { add('/ro', d[0], 'TDP ' + t.roZone + ' ' + d[2].join(', '), 'TDP traffic diversion plan tdp zone ' + d[2].join(' ') + ' tdp' + d[2].join(' tdp') + ' ' + d[1] + ' ' + allT('docOpen'), 0, 'tdp-zone|' + d[2][0]); });
     CHD.forEach(function (d) { add('/documents', chemTitle(d, lang), t.docOpen, d[3] + ' sds msds coshh chemical safety data sheet ' + chemTitle(d, 'en') + ' ' + chemTitle(d, 'ar') + ' ' + allT('docOpen')); });
     LETTERS.forEach(function (l) { add('/documents', l[1] + ': ' + (l[2][lang] || l[2].en), t.docOpen, l[1] + ' ' + l[2].en + ' ' + l[2].ar + ' ' + '' + ' ' + '' + ' letter pdf official ' + allT('docOpen')); });
     S.tbt.forEach(function (x) { add('/tbt', x[lang] || x.en, t.tbtSheet + ' ' + x.id, x.en + ' ' + x.ar + ' ' + '' + ' TBT toolbox'); });
@@ -616,6 +616,7 @@
   function preApply() { if (!PRE) return; var a = PRE.split('|'), el = document.getElementById(a[0]); PRE = ''; if (!el) return; el.value = a.slice(1).join('|'); el.dispatchEvent(new Event('input')); try { var tg = document.getElementById({ 'ro-zone': 'ro-list', 'eq-plate': 'eq-list', 'op-q': 'op-list', 'tdp-zone': 'tdp-list', 'doc-q': 'doc-groups' }[a[0]]) || el; tg.scrollIntoView({ block: 'start' }); } catch (e) {} }
   function doSearch() {
     var t = S.T[lang], q = norm(srchIn.value).split(/\s+/).filter(Boolean);
+    document.body.classList.toggle('searching', q.length > 0);
     if (!q.length) { srchRes.innerHTML = ''; return; }
     var hits = buildIndex(t).filter(function (e) { return q.every(function (w) { return /^[a-z0-9]{1,3}$/.test(w) ? (' ' + e.hay).indexOf(' ' + w) > -1 : e.hay.indexOf(w) > -1; }); });
     var qj = q.join(' '); hits.forEach(function (e, n) { var qc = qj.replace(/\s+/g, ''); e.r = (e.tn === qj || e.tc === qc ? 0 : e.tn.indexOf(qj) === 0 || e.tc.indexOf(qc) === 0 ? 1 : e.tn.indexOf(qj) > -1 || e.tc.indexOf(qc) > -1 ? 2 : 3) * 1000 + n - (e.pg ? 1500 : 0); }); hits.sort(function (x, y) { return x.r - y.r; });
@@ -625,7 +626,7 @@
   function srchOpen(o) {
     if (!o) { srchIn.focus(); return; }
     srchEl.hidden = !o; srchBtn.setAttribute('aria-expanded', o);
-    if (o) { menu.classList.remove('open'); srchIn.focus(); doSearch(); } else { srchIn.blur(); }
+    if (o) { menu.classList.remove('open'); srchIn.focus(); doSearch(); } else { srchIn.blur(); srchIn.value = ''; doSearch(); }
   }
   function srchLabels() { srchIn.placeholder = SL[lang].ph; srchBtn.setAttribute('aria-label', SL[lang].search); srchIn.setAttribute('aria-label', SL[lang].search); }
   srchBtn.addEventListener('click', function () { srchOpen(srchEl.hidden); });
@@ -732,7 +733,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=215', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=215' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=216', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=216' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }

@@ -702,3 +702,8 @@ body { padding-bottom:0 !important; }
 
 /* v215: in-section search boxes removed (Ali, 8 Dec); search lives on Home only. Inputs stay in the DOM so Home search results can prefill and filter. */
 .zsrch { display:none !important; }
+
+/* v216: while the Home search has text, show only the results (Ali, 8 Dec) */
+body.searching #app, body.searching #foot, body.searching .ticker, body.searching .tick { display:none !important; }
+body.searching .srch-res { max-height:none; }
+body.searching { min-height:100vh; }
