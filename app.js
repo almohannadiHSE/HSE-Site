@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=222)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=223)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -133,7 +133,7 @@
       var ov = '', lab = '';
       if (Z) { ov = '<svg class="mapov" viewBox="0 0 1238 928" preserveAspectRatio="none" aria-hidden="true">' + rows.map(function (x) { var p = MAPP[a][x[1]]; return p ? '<polygon points="' + p.join(' ').replace(/(\S+) (\S+)/g, '$1,$2') + '"/>' : ''; }).join('') + '</svg>'; lab = '<div class="maplab"><b>' + esc(mz[0] + ' ' + Z) + '</b> ' + rows.map(function (x) { return esc(mapName(x[0][1])); }).join(' | ') + '</div>'; }
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' + lab +
-        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=222" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=222">' + ov + '</div>' +
+        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=223" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=223">' + ov + '</div>' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         rows.map(function (x) { var r = x[0]; return '<tr' + (Z ? ' class="mapsel"' : '') + '><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -183,7 +183,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=222" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=222">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=223" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=223">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -321,8 +321,16 @@
   
   var EQT = { en: ['Plate', 'Istimara', 'Insurance', 'Fitness', 'Inspection', 'Operator'], ar: ['\u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u062d\u0629', '\u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0629', '\u0627\u0644\u062a\u0623\u0645\u064a\u0646', '\u0627\u0644\u0644\u064a\u0627\u0642\u0629', '\u0627\u0644\u0641\u062d\u0635', '\u0627\u0644\u0645\u0634\u063a\u0644'] };
   /* equipment plate -> current operator (name only). When a driver changes, Ali sends the new details and this entry is replaced. */
-  var EQOP = { '103048': 'Ram Prasad Chaudhary' };
-  function eqOp(d) { return (d[1] && EQOP[d[1]]) || ''; }
+  var EQOP = { '103048': { n: 'Ram Prasad Chaudhary', c: 'HIM 28848-26-C5', ce: '2027-04-15', le: '2028-10-25', ci: 'op-ram-prasad-card.jpg', li: 'op-ram-prasad-licence.jpg' } };
+  var EQOL = {"en": ["Operator card", "Card no.", "Card expiry", "Driving licence expiry", "Operator card (image)", "Driving licence (image)"], "ar": ["\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0634\u063a\u0644", "\u0631\u0642\u0645 \u0627\u0644\u0628\u0637\u0627\u0642\u0629", "\u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0628\u0637\u0627\u0642\u0629", "\u0627\u0646\u062a\u0647\u0627\u0621 \u0631\u062e\u0635\u0629 \u0627\u0644\u0642\u064a\u0627\u062f\u0629", "\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0634\u063a\u0644 (\u0635\u0648\u0631\u0629)", "\u0631\u062e\u0635\u0629 \u0627\u0644\u0642\u064a\u0627\u062f\u0629 (\u0635\u0648\u0631\u0629)"]};
+  function eqOpD(d) { return (d[1] && EQOP[d[1]]) || null; }
+  function eqOp(d) { var o = eqOpD(d); return o ? o.n : ''; }
+  function eqOpBlock(d) {
+    var o = eqOpD(d); if (!o) return '';
+    var L = EQOL[lang] || EQOL.en, T = EQT[lang] || EQT.en, xd = function (x) { return eqMs(x) < todayMs() ? ' class="eq-x"' : ''; };
+    var img = function (src, al) { return '<a href="assets/' + src + '?v=223" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=223" alt="' + esc(al) + '"></a>'; };
+    return '<div class="opbox"><h4>' + esc(T[5]) + ': ' + esc(o.n) + '</h4><dl class="ro-det"><div><dt>' + esc(L[1]) + '</dt><dd><bdi dir="ltr">' + o.c + '</bdi></dd></div><div><dt>' + esc(L[2]) + '</dt><dd' + xd(o.ce) + '><bdi dir="ltr">' + o.ce + '</bdi></dd></div><div class="wide"><dt>' + esc(L[3]) + '</dt><dd' + xd(o.le) + '><bdi dir="ltr">' + o.le + '</bdi></dd></div></dl><div class="opimgs">' + img(o.ci, L[4]) + img(o.li, L[5]) + '</div></div>';
+  }
   
   function eqDates(d) { return [d[2], d[3], d[4]].filter(Boolean); }
   function eqMs(x) { return Date.parse(x + 'T00:00:00Z'); }
@@ -357,10 +365,9 @@
       if (d[3]) rows += '<div><dt>' + esc(L[2]) + '</dt><dd' + xd(d[3]) + '><bdi dir="ltr">' + d[3] + '</bdi></dd></div>';
       if (d[4]) rows += '<div><dt>' + esc(L[3]) + '</dt><dd' + xd(d[4]) + '><bdi dir="ltr">' + d[4] + '</bdi></dd></div>';
       if (d[6]) rows += '<div><dt>' + esc(L[4]) + '</dt><dd><bdi dir="ltr">' + d[6] + '</bdi></dd></div>';
-      if (eqOp(d)) rows += '<div class="wide"><dt>' + esc(L[5]) + '</dt><dd dir="auto"><b>' + esc(eqOp(d)) + '</b></dd></div>';
       return '<div class="ro-doc"><h3>' + esc(d[0]) + (d[1] ? ' <bdi dir="ltr">' + d[1] + '</bdi>' : '') + ' ' + badge + '</h3>' +
         '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0] + (d[1] ? ' ' + d[1] : '')) +
-        '<dl class="ro-det">' + rows + '</dl></div>';
+        '<dl class="ro-det">' + rows + '</dl>' + eqOpBlock(d) + '</div>';
     }).join('');
   }
   /* Operators' licences & assessments (Ali, 1 Dec): pages 34-58 of equipment-certificates.pdf. Same status logic as machines; expired stay listed (nothing deleted). Jahangir Alam has no formal assessment certificate. */
@@ -768,7 +775,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=222', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=222' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=223', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=223' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }

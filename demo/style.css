@@ -742,3 +742,8 @@ html.dark .maplab b { color:#5be08f; }
 .dchat { display:flex; align-items:center; gap:12px; margin-top:12px; padding:14px 16px; border-radius:16px; background:#1f9d55; color:#fff !important; text-decoration:none; font-size:17px; }
 .dchat b { color:#fff; font-weight:700; }
 .dchat { margin:16px 12px 4px; }
+
+.opbox { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+.opbox h4 { margin:0 0 6px; font-size:16px; }
+.opimgs { display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px; }
+.opimg { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; cursor:zoom-in; }

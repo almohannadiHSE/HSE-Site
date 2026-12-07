@@ -720,3 +720,8 @@ html.dark .maplab b { color:#5be08f; }
 
 .plist { margin:8px 0 14px; padding-inline-start:22px; }
 .plist li { margin:6px 0; line-height:1.55; }
+
+.opbox { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+.opbox h4 { margin:0 0 6px; font-size:16px; }
+.opimgs { display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px; }
+.opimg { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; cursor:zoom-in; }
