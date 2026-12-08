@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=227)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=228)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -133,7 +133,7 @@
       var ov = '', lab = '';
       if (Z) { ov = '<svg class="mapov" viewBox="0 0 1238 928" preserveAspectRatio="none" aria-hidden="true">' + rows.map(function (x) { var p = MAPP[a][x[1]]; return p ? '<polygon points="' + p.join(' ').replace(/(\S+) (\S+)/g, '$1,$2') + '"/>' : ''; }).join('') + '</svg>'; lab = '<div class="maplab"><b>' + esc(mz[0] + ' ' + Z) + '</b> ' + rows.map(function (x) { return esc(mapName(x[0][1])); }).join(' | ') + '</div>'; }
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' + lab +
-        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=227" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=227">' + ov + '</div>' +
+        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=228" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=228">' + ov + '</div>' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         rows.map(function (x) { var r = x[0]; return '<tr' + (Z ? ' class="mapsel"' : '') + '><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -183,7 +183,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=227" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=227">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=228" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=228">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -328,7 +328,7 @@
   function eqOpBlock(d) {
     var o = eqOpD(d); if (!o) return '';
     var L = EQOL[lang] || EQOL.en, T = EQT[lang] || EQT.en, xd = function (x) { return eqMs(x) < todayMs() ? ' class="eq-x"' : ''; };
-    var img = function (src, al) { return '<a href="assets/' + src + '?v=227" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=227" alt="' + esc(al) + '"></a>'; };
+    var img = function (src, al) { return '<a href="assets/' + src + '?v=228" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=228" alt="' + esc(al) + '"></a>'; };
     return '<div class="opbox"><h4>' + esc(T[5]) + ': ' + esc(o.n) + '</h4><dl class="ro-det">' + (o.c ? '<div><dt>' + esc(L[1]) + '</dt><dd><bdi dir="ltr">' + o.c + '</bdi></dd></div><div><dt>' + esc(L[2]) + '</dt><dd' + xd(o.ce) + '><bdi dir="ltr">' + o.ce + '</bdi></dd></div>' : '') + '<div class="wide"><dt>' + esc(L[3]) + '</dt><dd' + xd(o.le) + '><bdi dir="ltr">' + o.le + '</bdi></dd></div></dl><div class="opimgs">' + (o.ci ? img(o.ci, L[4]) : '') + img(o.li, L[5]) + (o.x || []).map(function (e) { return img(e[0], lang === 'ar' ? e[2] : e[1]); }).join('') + '</div></div>';
   }
   
@@ -598,6 +598,7 @@
   var SRO = [['845568', '71', '', '08-Dec-2026', 'G-20 Local Roads Maintenance Works Outer Doha'], ['846917', '54, 55', '', '09-Dec-2026', 'G10 Corrective Maintenance for Inner Doha'], ['846927', '31, 67', '', '10-Dec-2026', 'G-13 Local Roads Maintenance Works Inner Doha'], ['845369', '30, 68', '', '11-Dec-2026', 'G16 Local Roads Maintenance Works Inner Doha'], ['847651', '38, 39', '', '14-Dec-2026', 'G-09 Local Roads Maintenance Works'], ['847655', '51, 52', '', '15-Dec-2026', 'G-17 Corrective Maintenance for Outer Doha'], ['849819', '12, 20, 34, 35, 36, 37', '', '01-Jan-2027', 'G-11 Local Roads Maintenance Works'], ['852274', '60, 61, 63, 65, 66', '', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
   function norm(x) { return String(x).normalize('NFC').toLowerCase().replace(/\u093C/g, '').replace(/[\u2010-\u2015_]/g, ' ').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647'); }
   function allT(key) { return ['en', 'ar'].map(function (l) { return S.T[l][key] || ''; }).join(' '); }
+  var XC = {};
   function buildIndex(t) {
     var idx = [], i;
     function add(route, title, sub, extra, pg, q) { var h = norm([title, sub, extra].join(' ')); idx.push({ pg: pg, q: q || '', route: route, title: title, sub: sub || '', tn: norm(title), tc: norm(title).replace(/[\s\-.,:()&|\/]+/g, ''), hay: h + ' ' + h.replace(/[\s\-.,:()&|\/]+/g, '') }); }
@@ -648,6 +649,13 @@
     add('/maps', MENU['/maps'].l[lang], '', 'maps map areas area north section ashghal \u062e\u0631\u0627\u0626\u0637 \u062e\u0631\u064a\u0637\u0629 \u0645\u0646\u0627\u0637\u0642 \u0646\u0642\u0634\u0647 \u091c\u093c\u094b\u0928 ' + Object.keys(MAPL).map(function (k) { return MAPL[k].en + ' ' + MAPL[k].ar + ' ' + ''; }).join(' '));
     add('/photos', t.photoAlt || 'Photos', '', 'photos gallery pictures events ' + allT('photoAlt'));
     add('/contact', t.navContact, '', 'contact LinkedIn ' + allT('navContact'));
+    if (!XC[lang]) {
+      var n0 = idx.length, fl = function (o) { return JSON.stringify(o).replace(/[\[\]{}":,]/g, ' '); };
+      ART.forEach(function (x) { add('/articles', x.title[lang] || x.title.en, (ARTT[lang] || ARTT.en)[0], fl(x.title) + ' ' + fl(x.body) + ' articles article'); });
+      PPE.forEach(function (g) { g.r.forEach(function (r) { var gt = g.t[lang] || g.t.en; add('/ppe', gt.split(' (')[0] + ' - ' + (r[0][lang] || r[0].en), (MENU['/ppe'].l[lang] || MENU['/ppe'].l.en) + ': ' + r[1], fl(g.t) + ' ' + fl(r[0]) + ' ' + r[1] + (r[1] ? '' : ' out of stock \u0646\u0641\u062f')); }); });
+      add('/plan-people', (PPL[lang] || PPL.en).t, '', fl(PPL.en) + ' ' + fl(PPL.ar) + ' people first hse plan');
+      XC[lang] = idx.slice(n0);
+    } else Array.prototype.push.apply(idx, XC[lang]);
     return idx;
   }
   var srchEl = document.getElementById('srch'), srchIn = document.getElementById('srch-in'), srchRes = document.getElementById('srch-res'), srchBtn = document.getElementById('srch-btn');
@@ -668,7 +676,7 @@
     var t = S.T[lang], q = norm(srchIn.value).split(/\s+/).filter(Boolean);
     document.body.classList.toggle('searching', q.length > 0);
     if (!q.length) { srchRes.innerHTML = shHtml(); return; }
-    var hits = buildIndex(t).filter(function (e) { return q.every(function (w) { return /^[a-z0-9]{1,3}$/.test(w) ? (' ' + e.hay).indexOf(' ' + w) > -1 : e.hay.indexOf(w) > -1; }); });
+    var hits = buildIndex(t).filter(function (e) { return q.every(function (w) { return /^[a-z0-9]{1,3}$/.test(w) ? ((' ' + e.hay).indexOf(' ' + w) > -1 || e.hay.indexOf('(' + w) > -1) : e.hay.indexOf(w) > -1; }); });
     var qj = q.join(' '); hits.forEach(function (e, n) { var qc = qj.replace(/\s+/g, ''); e.r = (e.tn === qj || e.tc === qc ? 0 : e.tn.indexOf(qj) === 0 || e.tc.indexOf(qc) === 0 ? 1 : e.tn.indexOf(qj) > -1 || e.tc.indexOf(qc) > -1 ? 2 : 3) * 1000 + n - (e.pg ? 1500 : 0); }); hits.sort(function (x, y) { return x.r - y.r; });
     var seen = {}; hits = hits.filter(function (e) { var k = e.route + '|' + e.title; if (seen[k]) return false; seen[k] = 1; return true; });
     srchRes.innerHTML = hits.length ? hits.map(function (e) { return '<a href="#' + e.route + '"' + (e.q ? ' data-q="' + esc(e.q) + '"' : '') + '><b>' + esc(e.title) + '</b>' + (e.sub ? '<span>' + esc(e.sub) + '</span>' : '') + '</a>'; }).join('') : '<p class="srch-none">' + esc(SL[lang].none) + '</p>';
@@ -796,7 +804,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=227', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=227' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=228', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=228' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
