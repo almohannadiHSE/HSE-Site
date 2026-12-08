@@ -731,3 +731,7 @@ html.dark .maplab b { color:#5be08f; }
 .sh-c { background:none; border:0; color:var(--ink); font:inherit; text-decoration:underline; padding:8px; min-height:36px; }
 .sh-i { display:flex; align-items:center; gap:10px; width:100%; text-align:start; background:none; border:0; border-top:1px solid var(--line); padding:13px 8px; font:inherit; font-size:16px; color:inherit; min-height:46px; }
 .sh-i svg { flex:none; opacity:.6; }
+
+a.hp { text-decoration:none; }
+a.hp:active { opacity:.85; }
+.plist + .dmeta a { color:var(--navy); font-weight:600; }
