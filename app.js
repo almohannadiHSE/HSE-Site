@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=229)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=230)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -133,7 +133,7 @@
       var ov = '', lab = '';
       if (Z) { ov = '<svg class="mapov" viewBox="0 0 1238 928" preserveAspectRatio="none" aria-hidden="true">' + rows.map(function (x) { var p = MAPP[a][x[1]]; return p ? '<polygon points="' + p.join(' ').replace(/(\S+) (\S+)/g, '$1,$2') + '"/>' : ''; }).join('') + '</svg>'; lab = '<div class="maplab"><b>' + esc(mz[0] + ' ' + Z) + '</b> ' + rows.map(function (x) { return esc(mapName(x[0][1])); }).join(' | ') + '</div>'; }
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' + lab +
-        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=229" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=229">' + ov + '</div>' +
+        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=230" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=230">' + ov + '</div>' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         rows.map(function (x) { var r = x[0]; return '<tr' + (Z ? ' class="mapsel"' : '') + '><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -183,10 +183,10 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=229" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=229">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=230" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=230">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
-      return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
+      return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + qptwCard(t) + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
     }
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
   }
@@ -328,7 +328,7 @@
   function eqOpBlock(d) {
     var o = eqOpD(d); if (!o) return '';
     var L = EQOL[lang] || EQOL.en, T = EQT[lang] || EQT.en, xd = function (x) { return eqMs(x) < todayMs() ? ' class="eq-x"' : ''; };
-    var img = function (src, al) { return '<a href="assets/' + src + '?v=229" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=229" alt="' + esc(al) + '"></a>'; };
+    var img = function (src, al) { return '<a href="assets/' + src + '?v=230" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=230" alt="' + esc(al) + '"></a>'; };
     return '<div class="opbox"><h4>' + esc(T[5]) + ': ' + esc(o.n) + '</h4><dl class="ro-det">' + (o.c ? '<div><dt>' + esc(L[1]) + '</dt><dd><bdi dir="ltr">' + o.c + '</bdi></dd></div><div><dt>' + esc(L[2]) + '</dt><dd' + xd(o.ce) + '><bdi dir="ltr">' + o.ce + '</bdi></dd></div>' : '') + '<div class="wide"><dt>' + esc(L[3]) + '</dt><dd' + xd(o.le) + '><bdi dir="ltr">' + o.le + '</bdi></dd></div></dl><div class="opimgs">' + (o.ci ? img(o.ci, L[4]) : '') + img(o.li, L[5]) + (o.x || []).map(function (e) { return img(e[0], lang === 'ar' ? e[2] : e[1]); }).join('') + '</div></div>';
   }
   
@@ -575,6 +575,15 @@
     var _dm = DOC_META[file], _dh = _dm ? [_dm.ref, _dm.rev, _dm.updated, _dm.date].filter(Boolean).join(' ') : '';
     return '<div class="ro-doc" data-hay="' + esc(norm([title, file, _dh, hay || ''].join(' '))) + '"><h3>' + esc(title) + '</h3>' + (orig && orig !== title ? '<p class="dmeta"><span dir="auto">' + esc(orig) + '</span></p>' : '') + docMeta(file) + '<a class="btn" href="assets/' + file + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="assets/' + file + '" download>' + esc(t.docDl) + '</a>' + (DOC_WORD[file] ? ' <a class="btn alt" href="assets/' + DOC_WORD[file] + '" download>' + esc(WORDL[lang] || WORDL.en) + '</a>' : '') + '</div>';
   }
+  var QP = { t: 'Qatar Rail Permit to Work PMTG-QRC-PTW-05680', exp: '10-Dec-2026',
+    L: { en: ['Station', 'Work (ERO 856189)', 'Validity', 'Person in charge', 'Contractor'], ar: ['\u0627\u0644\u0645\u062d\u0637\u0629', '\u0627\u0644\u0639\u0645\u0644 (ERO 856189)', '\u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629', '\u0627\u0644\u0645\u0633\u0624\u0648\u0644', '\u0627\u0644\u0645\u0642\u0627\u0648\u0644'] },
+    V: ['AL SADD STATION (Gold Line UG)', 'Interlock depression repair (Shelter Entrance#2)', '08-Dec-2026 to 10-Dec-2026 (max 48 hours)', 'Yahia Elalfy', 'Al-Mohannadi for Roads Trading & Contracting'] };
+  function qptwOn() { return todayMs() <= dMs(QP.exp); }
+  function qptwCard(t) {
+    if (!qptwOn()) return '';
+    var L = QP.L[lang] || QP.L.en;
+    return docCard(t, QP.t, 'qr-ptw-05680.pdf', 'qatar rail permit to work ptw 05680 al sadd station ERO 856189 interlock yahia elalfy gold line', QP.t).replace('<a class="btn"', '<dl class="ro-det">' + QP.V.map(function (v, i) { return '<div' + (i !== 3 ? ' class="wide"' : '') + '><dt>' + esc(L[i === 0 ? 0 : i === 1 ? 1 : i === 2 ? 2 : i === 3 ? 3 : 4]) + '</dt><dd dir="ltr">' + esc(v) + '</dd></div>'; }).join('') + '</dl><a class="btn"');
+  }
   function docSearchBox() { var L = DOCL[lang] || DOCL.en; return '<label class="zsrch"><span>' + esc(L.sl) + '</span><input type="search" id="doc-q" autocomplete="off" placeholder="' + esc(L.sph) + '"></label>'; }
   function formsBlock(t) {
     var L = DOCL[lang] || DOCL.en, kw = 'forms form pdf ' + L.forms + ' ' + DOCL.ar.forms + ' ' + ''.forms;
@@ -628,6 +637,7 @@
     TDPS.forEach(function (d) { add('/ro', d[0], 'TDP ' + t.roZone + ' ' + d[2].join(', '), 'TDP traffic diversion plan tdp zone ' + d[2].join(' ') + ' tdp' + d[2].join(' tdp') + ' ' + d[1] + ' ' + allT('docOpen'), 0, 'tdp-zone|' + d[2][0]); });
     CHD.forEach(function (d) { add('/msds', chemTitle(d, lang), t.docOpen, d[3] + ' sds msds coshh chemical safety data sheet ' + chemTitle(d, 'en') + ' ' + chemTitle(d, 'ar') + ' ' + allT('docOpen')); });
     add('/documents', IMSP, t.docOpen, 'ims policy qhse integrated management system statement majv company policy pdf official ' + allT('docOpen'));
+    if (qptwOn()) add('/permits', QP.t, QP.V[0] + ' | ' + QP.V[2], 'qatar rail permit to work ptw 05680 PMTG-QRC-PTW-05680 al sadd alsadd station ERO 856189 interlock depression yahia elalfy gold line pdf ' + allT('docOpen'));
     LETTERS.forEach(function (l) { add('/documents', l[1] + ': ' + (l[2][lang] || l[2].en), t.docOpen, l[1] + ' ' + l[2].en + ' ' + l[2].ar + ' ' + '' + ' ' + '' + ' letter pdf official ' + allT('docOpen')); });
     S.tbt.forEach(function (x) { add('/tbt', x[lang] || x.en, t.tbtSheet + ' ' + x.id, x.en + ' ' + x.ar + ' ' + '' + ' TBT toolbox'); });
     [
@@ -803,7 +813,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=229', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=229' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=230', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=230' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
