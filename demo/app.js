@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=241)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=242)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -133,7 +133,7 @@
       var ov = '', lab = '';
       if (Z) { ov = '<svg class="mapov" viewBox="0 0 1238 928" preserveAspectRatio="none" aria-hidden="true">' + rows.map(function (x) { var p = MAPP[a][x[1]]; return p ? '<polygon points="' + p.join(' ').replace(/(\S+) (\S+)/g, '$1,$2') + '"/>' : ''; }).join('') + '</svg>'; lab = '<div class="maplab"><b>' + esc(mz[0] + ' ' + Z) + '</b> ' + rows.map(function (x) { return esc(mapName(x[0][1])); }).join(' | ') + '</div>'; }
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' + lab +
-        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=241" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=241">' + ov + '</div>' +
+        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=242" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=242">' + ov + '</div>' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         rows.map(function (x) { var r = x[0]; return '<tr' + (Z ? ' class="mapsel"' : '') + '><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -169,7 +169,7 @@
   function section(t, s) {
     var url = S.links[s[0]];
     var btn = url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s[0] === '/observations' ? t.formBtn : s[0] === '/policies' ? t.openFolder : t.openLink) + '</a>' : '<div class="note"><b>' + esc(t.placeholder) + '</b>' + esc(t.linkSoon) + '</div>';
-    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docSearchBox() + '<div id="doc-groups">' + formsBlock(t) + lettersBlock(t) + guidesBlock(t) + '</div><p class="srch-none" id="doc-none" hidden>' + esc(SL[lang].none) + '</p></section>';
+    if (s[0] === '/documents') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + docSearchBox() + '<div id="doc-groups">' + formsBlock(t) + lettersBlock(t) + guidesBlock(t) + personnelBlock(t) + '</div><p class="srch-none" id="doc-none" hidden>' + esc(SL[lang].none) + '</p></section>';
     if (s[0] === '/policies') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + letterCards(t) + '</section>';
     if (s[0] === '/tdp') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + ({ en: 'Traffic Diversion Plan (TDP)', ar: '\u062e\u0637\u0629 \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u0631\u0648\u0631\u064a\u0629 (TDP)' })[lang] + '</h2>' + docCard(t, 'NEW-TDP-G39-FT-2630655', 'tdp-g39-2630655.pdf') + docCard(t, 'NEW-TDP-G38-FT-2630652', 'tdp-g38-2630652.pdf') + docCard(t, 'NEW-TDP-G39-FT-2630653', 'tdp-g39-2630653.pdf') + docCard(t, 'NEW-TDP-G63-FT-2634363', 'tdp-g63-2634363.pdf') + docCard(t, 'NEW-TDP-G51-FT-2631325', 'tdp-g51-2631325.pdf') + docCard(t, 'NEW-TDP-G51-FT-2631317', 'tdp-g51-2631317.pdf') + docCard(t, 'NEW-TDP-G51-FT-2631319', 'tdp-g51-2631319.pdf') + '</section>';
     var warn = s[0] === '/observations' ? '<div class="note"><b>' + esc(t.formNoteTitle) + '</b>' + esc(t.formNote) + '</div>' : '';
@@ -183,7 +183,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=241" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=241">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=242" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=242">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -306,6 +306,10 @@
     ['Gasoline generator C12', '', '', '', '2027-07-04', 'fitness-gen-c12.pdf'],
     ['Gasoline generator C13', '', '', '', '2027-07-04', 'fitness-gen-c13.pdf'],
     ['Milling machine (Bomag BM1000/20) C1', '', '', '', '2027-08-09', 'fitness-milling-c1.pdf'],
+    ['Wind blower BILLY GOAT F1402V (Marathon Sealing)', '', '', '', '2027-08-03', 'fitness-wind-blower-113.pdf'],
+    ['Sealant kettle CRAFCO SuperShot SS60 (Marathon Sealing)', '', '', '', '2027-08-03', 'fitness-sealant-kettle-110.pdf'],
+    ['Asphalt crack router MARATHON MEI 000605 (Marathon Sealing)', '', '', '', '2027-08-03', 'fitness-crack-router-112.pdf'],
+    ['Asphalt crack router MARATHON MEI 000588 (Marathon Sealing)', '', '', '', '2027-08-03', 'fitness-crack-router-111.pdf'],
     ['Truck mounted attenuator (TMA), Scorpion 10.000', '103048', '2026-12-14', '', '2027-08-16', 'fitness-tma-103048.pdf'],
     ['Truck mounted attenuator (TMA), Sinotruk', '65055', '', '', '', 'inspection-tma-65055.pdf', '21-Sep-2026'],
     ['Pickup HINO', '188589', '2027-01-07', '2027-01-07', '', 'istimara-hino-188589.pdf']
@@ -328,7 +332,7 @@
   function eqOpBlock(d) {
     var o = eqOpD(d); if (!o) return '';
     var L = EQOL[lang] || EQOL.en, T = EQT[lang] || EQT.en, xd = function (x) { return eqMs(x) < todayMs() ? ' class="eq-x"' : ''; };
-    var img = function (src, al) { return '<a href="assets/' + src + '?v=241" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=241" alt="' + esc(al) + '"></a>'; };
+    var img = function (src, al) { return '<a href="assets/' + src + '?v=242" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=242" alt="' + esc(al) + '"></a>'; };
     return '<div class="opbox"><h4>' + esc(T[5]) + ': ' + esc(o.n) + '</h4><dl class="ro-det">' + (o.c ? '<div><dt>' + esc(L[1]) + '</dt><dd><bdi dir="ltr">' + o.c + '</bdi></dd></div><div><dt>' + esc(L[2]) + '</dt><dd' + xd(o.ce) + '><bdi dir="ltr">' + o.ce + '</bdi></dd></div>' : '') + '<div class="wide"><dt>' + esc(L[3]) + '</dt><dd' + xd(o.le) + '><bdi dir="ltr">' + o.le + '</bdi></dd></div></dl><div class="opimgs">' + (o.ci ? img(o.ci, L[4]) : '') + img(o.li, L[5]) + (o.x || []).map(function (e) { return img(e[0], lang === 'ar' ? e[2] : e[1]); }).join('') + '</div></div>';
   }
   
@@ -511,7 +515,7 @@
   var PLANT_KW = { Compactors: 'Husqvarna LFV100 hand plate compactor', Generators: 'Honda EZ 6500CXS gasoline petrol generator', Equipment: 'mini excavator istimara insurance milling machine bomag truck mounted attenuator TMA sinotruk fitness inspection report' };
   function guidesBlock(t) {
     var kw = ['en', 'ar'].map(function (l) { return GUIDES[l] + ' ' + WZ[l]; }).join(' ');
-    return '<div class="dgrp"><h3 class="subh">' + esc(GUIDES[lang] || GUIDES.en) + '</h3>' + docCard(t, WZ[lang] || WZ.en, 'work-zone-traffic-management-guide.pdf', kw + ' guide manual traffic management temporary traffic TTM AECOM signs pdf', WZ.en) + docCard(t, TRN.fire[lang] || TRN.fire.en, 'training-fire-prevention.pdf', 'training awareness fire prevention slides presentation pdf') + docCard(t, TRN.exc[lang] || TRN.exc.en, 'training-excavation-safety.pdf', 'training awareness excavation safety trench slides presentation pdf') + '</div>';
+    return '<div class="dgrp"><h3 class="subh">' + esc(GUIDES[lang] || GUIDES.en) + '</h3>' + docCard(t, WZ[lang] || WZ.en, 'work-zone-traffic-management-guide.pdf', kw + ' guide manual traffic management temporary traffic TTM AECOM signs pdf', WZ.en) + docCard(t, TRN.fire[lang] || TRN.fire.en, 'training-fire-prevention.pdf', 'training awareness fire prevention slides presentation pdf') + docCard(t, TRN.exc[lang] || TRN.exc.en, 'training-excavation-safety.pdf', 'training awareness excavation safety trench slides presentation pdf') + docCard(t, TRN.law[lang] || TRN.law.en, 'moi-traffic-law-19-2026-awareness.pdf', 'traffic law 19 2026 moi ministry of interior awareness children e-scooter scooter registration road safety pdf', TRN.law.en) + '</div>';
   }
   function plantBlock(t) {
     var p = PLANT[lang] || PLANT.en, top = ['en', 'ar'].map(function (l) { return PLANT[l][0]; }).join(' ');
@@ -551,12 +555,15 @@
       '<div id="tdp-list">' + tdpCards(t, '') + '</div></div>';
   }
 
-  var DOC_META = { 'internal-permit-to-work.pdf': { rev: '00', updated: '10-DEC-2025' }, 'tool-box-talk.pdf': { rev: '00', updated: '10-DEC-2025' }, 'starrt-talk.pdf': { updated: '10-DEC-2025' }, 'disciplinary-action-form.pdf': { rev: '1', updated: '01-04-2024' }, 'training-fire-prevention.pdf': { pages: 28, size: '1.8 MB' }, 'sds-qatarenergy-ulsd.pdf': { pages: 12, size: '0.2 MB' }, 'sds-unleaded-91.pdf': { pages: 17, size: '0.2 MB' }, 'sds-bitumen-asphalt.pdf': { pages: 9, size: '0.2 MB' }, 'coshh-majv-01-diesel.pdf': { ref: 'MAJV-COSHH-01', date: '27-APR-2026', pages: 3, size: '0.2 MB' }, 'coshh-majv-02-petrol.pdf': { ref: 'MAJV-COSHH-02', date: '28-APR-2026', pages: 2, size: '0.3 MB' }, 'coshh-majv-03-bitumen.pdf': { ref: 'MAJV-COSHH-03', date: '29-APR-2026', pages: 2, size: '0.2 MB' }, 'training-excavation-safety.pdf': { pages: 27, size: '3.6 MB' }, 'work-zone-traffic-management-guide.pdf': { rev: '1.2', updated: 'November 2015', pages: 365, size: '47 MB' } };
+  var DOC_META = { 'internal-permit-to-work.pdf': { rev: '00', updated: '10-DEC-2025' }, 'tool-box-talk.pdf': { rev: '00', updated: '10-DEC-2025' }, 'starrt-talk.pdf': { updated: '10-DEC-2025' }, 'disciplinary-action-form.pdf': { rev: '1', updated: '01-04-2024' }, 'training-fire-prevention.pdf': { pages: 28, size: '1.8 MB' }, 'sds-qatarenergy-ulsd.pdf': { pages: 12, size: '0.2 MB' }, 'sds-unleaded-91.pdf': { pages: 17, size: '0.2 MB' }, 'sds-bitumen-asphalt.pdf': { pages: 9, size: '0.2 MB' }, 'coshh-majv-01-diesel.pdf': { ref: 'MAJV-COSHH-01', date: '27-APR-2026', pages: 3, size: '0.2 MB' }, 'coshh-majv-02-petrol.pdf': { ref: 'MAJV-COSHH-02', date: '28-APR-2026', pages: 2, size: '0.3 MB' }, 'coshh-majv-03-bitumen.pdf': { ref: 'MAJV-COSHH-03', date: '29-APR-2026', pages: 2, size: '0.2 MB' }, 'training-excavation-safety.pdf': { pages: 27, size: '3.6 MB' }, 'work-zone-traffic-management-guide.pdf': { rev: '1.2', updated: 'November 2015', pages: 365, size: '47 MB' }, 'moi-traffic-law-19-2026-awareness.pdf': { pages: 22, size: '3.9 MB' } };
   var PGL = { en: function (p, s) { return p + ' pages, ' + s; }, ar: function (p, s) { return p + ' \u0635\u0641\u062d\u0629\u060c ' + s; } };
   
   var WZ = { en: 'Work Zone Traffic Management Guide', ar: '\u062f\u0644\u064a\u0644 \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0641\u064a \u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0645\u0644' };
   
-  var TRN = { fire: { en: 'Fire Prevention Awareness Training (slides)', ar: 'تدريب التوعية بالوقاية من الحريق (شرائح)' }, exc: { en: 'Excavation Safety Awareness training (slides)', ar: 'تدريب التوعية بسلامة الحفريات (شرائح)' } };
+  var TRN = { fire: { en: 'Fire Prevention Awareness Training (slides)', ar: 'تدريب التوعية بالوقاية من الحريق (شرائح)' }, exc: { en: 'Excavation Safety Awareness training (slides)', ar: 'تدريب التوعية بسلامة الحفريات (شرائح)' }, law: { en: 'Traffic Law No. 19 of 2026 Awareness (Qatar MOI)', ar: 'التوعية بقانون المرور رقم 19 لسنة 2026 (وزارة الداخلية)' } };
+  var PCDH = { en: 'Personnel training cards', ar: 'بطاقات تدريب الأفراد' };
+  var PCD = [['card-muhammed-anas-lifting-supervisor.pdf', 'Lifting Supervisor card: Muhammed Anas Thalthodika (HIM T 14055-26-C1, expires 04.10.2028)', 'muhammed anas thalthodika lifting supervisor himalaya HIM T 14055-26-C1 marathon sealing training card'], ['card-arman-khan-lifting-supervisor.pdf', 'Lifting Supervisor card: Arman Khan Izhar Khan (HIM T 14055-26-C2, expires 04.10.2028)', 'arman khan izhar lifting supervisor himalaya HIM T 14055-26-C2 marathon sealing training card']];
+  function personnelBlock(t) { return '<div class="dgrp"><h3 class="subh">' + esc(PCDH[lang] || PCDH.en) + '</h3>' + PCD.map(function (d) { return docCard(t, d[1], d[0], d[2] + ' personnel training card'); }).join('') + '</div>'; }
    
   var GUIDES = { en: 'Guides and manuals', ar: '\u0623\u062f\u0644\u0629 \u0648\u0643\u062a\u064a\u0628\u0627\u062a' };
   
@@ -820,7 +827,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=241', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=241' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=242', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=242' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
