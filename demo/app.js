@@ -14,7 +14,7 @@
   function sha(s) { var b = new TextEncoder().encode(s); return crypto.subtle.digest('SHA-256', b).then(function (d) { return Array.from(new Uint8Array(d)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
 
   function head(t) {
-    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=252)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
+    return '<section class="hero" style="background-image:linear-gradient(rgba(10,30,60,.35),rgba(10,30,60,.78)),url(assets/photo-million-manhours.jpg?v=253)"><div class="hero-in"><h1>' + esc(t.title) + '</h1><p>' + esc(t.heroTag) + '</p></div></section>' +
       '<div class="head"><p class="fact">' + esc(t.fact) + '</p><p>' + esc(t.intro) + '</p></div>';
   }
   var slideTimer = null;
@@ -134,7 +134,7 @@
       var ov = '', lab = '';
       if (Z) { ov = '<svg class="mapov" viewBox="0 0 1238 928" preserveAspectRatio="none" aria-hidden="true">' + rows.map(function (x) { var p = MAPP[a][x[1]]; return p ? '<polygon points="' + p.join(' ').replace(/(\S+) (\S+)/g, '$1,$2') + '"/>' : ''; }).join('') + '</svg>'; lab = '<div class="maplab"><b>' + esc(mz[0] + ' ' + Z) + '</b> ' + rows.map(function (x) { return esc(mapName(x[0][1])); }).join(' | ') + '</div>'; }
       h += '<div class="mapblk" id="map-a' + a + '"><h3><i style="background:' + MAPCOL[a] + '"></i>' + esc(M('area') + ' ' + (a + 1)) + '</h3>' + lab +
-        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=252" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=252">' + ov + '</div>' +
+        '<div class="mapwrap"><img class="mapimg" src="assets/map-area' + (a + 1) + '.jpg?v=253" alt="' + esc(M('alt') + ' - ' + M('area') + ' ' + (a + 1)) + '" data-zoom="assets/map-area' + (a + 1) + '.jpg?v=253">' + ov + '</div>' +
         '<table class="maptbl"><thead><tr><th>' + esc(M('zone')) + '</th><th>' + esc(M('dist')) + '</th></tr></thead><tbody>' +
         rows.map(function (x) { var r = x[0]; return '<tr' + (Z ? ' class="mapsel"' : '') + '><td>' + r[0] + '</td><td dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc(mapName(r[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     }
@@ -184,7 +184,7 @@
         '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
-      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=252" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=252">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
+      S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=253" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=253">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
     if (s[0] === '/permits' && !url) {
       var PN = { en: ['Note', 'The link to the saved permit copies system will be added later.'], ar: ['\u0645\u0644\u0627\u062d\u0638\u0629', '\u0633\u064a\u064f\u0636\u0627\u0641 \u0644\u0627\u062d\u0642\u0627\u064b \u0631\u0627\u0628\u0637 \u0646\u0638\u0627\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629.'] }[lang] || ['Note', 'The link to the saved permit copies system will be added later.'];
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
@@ -269,6 +269,27 @@
   }
   /* Equipment certificates & licences (Ali, 1 Dec): own section, RO-style search by plate number + All/Valid/Expiring soon/Expired chips. Expired machines stay listed and their PDFs stay on site until a replacement is uploaded (equipment rule, differs from RO). Dates ISO; status = nearest expiry of the dates a machine has. */
   var EQD = [
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C9 | S/N GCBBH-1326915', '', '', '', '2027-11-25', 'fitness-him-31549-26-c9.pdf'],
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C10 | S/N GCBBH-1421447', '', '', '', '2027-11-25', 'fitness-him-31549-26-c10.pdf'],
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C11 | S/N GCBBH-1376548', '', '', '', '2027-11-25', 'fitness-him-31549-26-c11.pdf'],
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C12 | S/N GCBBH-1220112', '', '', '', '2027-11-25', 'fitness-him-31549-26-c12.pdf'],
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C13 | S/N GCBBH-1376829', '', '', '', '2027-11-25', 'fitness-him-31549-26-c13.pdf'],
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C14 | S/N GCBBH-1220246', '', '', '', '2027-11-25', 'fitness-him-31549-26-c14.pdf'],
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C15 | S/N GCBBH-1195359', '', '', '', '2027-11-25', 'fitness-him-31549-26-c15.pdf'],
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C16 | S/N GCBBH-1195054', '', '', '', '2027-11-25', 'fitness-him-31549-26-c16.pdf'],
+    ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C17 | S/N GCBBH-1376938', '', '', '', '2027-11-25', 'fitness-him-31549-26-c17.pdf'],
+    ['Asphalt cutting machine (Husqvarna FS410D) | HIM 31549-26-C18 | S/N 965150116', '', '', '', '2027-11-25', 'fitness-him-31549-26-c18.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C19 | S/N 202527100343', '', '', '', '2027-11-25', 'fitness-him-31549-26-c19.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C20 | S/N 202539100106', '', '', '', '2027-11-25', 'fitness-him-31549-26-c20.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C21 | S/N 202539100101', '', '', '', '2027-11-25', 'fitness-him-31549-26-c21.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C22 | S/N 20257100340', '', '', '', '2027-11-25', 'fitness-him-31549-26-c22.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C23 | S/N 202540100019', '', '', '', '2027-11-25', 'fitness-him-31549-26-c23.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C24 | S/N 202527100350', '', '', '', '2027-11-25', 'fitness-him-31549-26-c24.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C25 | S/N 202539100094', '', '', '', '2027-11-25', 'fitness-him-31549-26-c25.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C26 | S/N 202527100347', '', '', '', '2027-11-25', 'fitness-him-31549-26-c26.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C27 | S/N 202540100027', '', '', '', '2027-11-25', 'fitness-him-31549-26-c27.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C28 | S/N 202540100021', '', '', '', '2027-11-25', 'fitness-him-31549-26-c28.pdf'],
+    ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C29 | S/N 20254010015', '', '', '', '2027-11-25', 'fitness-him-31549-26-c29.pdf'],
     ['Milling WIRTGEN W200F', '79876', '2026-11-02', '2026-11-02', '2026-11-10', 'equipment-certificates.pdf'],
     ['Milling WIRTGEN W200F', '74497', '2026-08-26', '2026-09-24', '2026-05-17', 'equipment-certificates.pdf'],
     ['Mini milling WIRTGEN W50DC', '80201', '2026-12-09', '2026-12-09', '2026-12-22', 'equipment-certificates.pdf'],
@@ -334,7 +355,7 @@
   function eqOpBlock(d) {
     var o = eqOpD(d); if (!o) return '';
     var L = EQOL[lang] || EQOL.en, T = EQT[lang] || EQT.en, xd = function (x) { return eqMs(x) < todayMs() ? ' class="eq-x"' : ''; };
-    var img = function (src, al) { return '<a href="assets/' + src + '?v=252" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=252" alt="' + esc(al) + '"></a>'; };
+    var img = function (src, al) { return '<a href="assets/' + src + '?v=253" target="_blank" rel="noopener"><img class="opimg" loading="lazy" src="assets/' + src + '?v=253" alt="' + esc(al) + '"></a>'; };
     return '<div class="opbox"><h4>' + esc(T[5]) + ': ' + esc(o.n) + '</h4><dl class="ro-det">' + (o.c ? '<div><dt>' + esc(L[1]) + '</dt><dd><bdi dir="ltr">' + o.c + '</bdi></dd></div><div><dt>' + esc(L[2]) + '</dt><dd' + xd(o.ce) + '><bdi dir="ltr">' + o.ce + '</bdi></dd></div>' : '') + '<div class="wide"><dt>' + esc(L[3]) + '</dt><dd' + xd(o.le) + '><bdi dir="ltr">' + o.le + '</bdi></dd></div></dl><div class="opimgs">' + (o.ci ? img(o.ci, L[4]) : '') + img(o.li, L[5]) + (o.x || []).map(function (e) { return img(e[0], lang === 'ar' ? e[2] : e[1]); }).join('') + '</div></div>';
   }
   
@@ -360,7 +381,7 @@
   }
   function eqCards(t, q) {
     var raw = String(q).trim().toLowerCase(), isNum = /^\d*$/.test(raw), ew = raw.split(/\s+/).filter(Boolean);
-    var list = EQD.filter(function (d) { var ok = !raw || (isNum ? d[1].indexOf(raw) > -1 : ew.every(function (w) { return (d[0] + ' ' + d[1]).toLowerCase().indexOf(w) > -1; })); return ok && (eqF === 'all' || eqSt(d) === eqF); });
+    var list = EQD.filter(function (d) { var ok = !raw || (isNum ? (d[1].indexOf(raw) > -1 || (!d[1] && d[0].indexOf('S/N ' + raw) > -1)) : ew.every(function (w) { return (d[0] + ' ' + d[1]).toLowerCase().indexOf(w) > -1; })); return ok && (eqF === 'all' || eqSt(d) === eqF); });
     if (!list.length) return '<p class="srch-none">' + esc(EQN[lang] || EQN.en) + '</p>';
     return list.map(function (d) {
       var f = 'assets/' + d[5], st = eqSt(d), L = EQT[lang] || EQT.en;
@@ -510,9 +531,9 @@
   var GENPRE = { en: 'Fitness report: Gasoline generator, certificate ', ar: '\u062a\u0642\u0631\u064a\u0631 \u0644\u064a\u0627\u0642\u0629: \u0645\u0648\u0644\u062f \u0628\u0646\u0632\u064a\u0646\u060c \u0634\u0647\u0627\u062f\u0629 \u0631\u0642\u0645 ' };
   
   var PLANT_FILES = [
-    { h: { en: 'Compactors', ar: 'المدكّات' }, pre: { en: 'Fitness report: Hand plate compactor, certificate ', ar: 'تقرير لياقة: مدكّ لوحي يدوي، شهادة رقم ' }, files: [['fitness-compactor-c4.pdf', 'HIM 29786-26-C4']] },
-    { h: { en: 'Generators', ar: 'المولدات' }, pre: GENPRE, files: [['fitness-gen-c5.pdf', 'HIM 29786-26-C5'], ['fitness-gen-c6.pdf', 'HIM 29786-26-C6'], ['fitness-gen-c7.pdf', 'HIM 29786-26-C7'], ['fitness-gen-c8.pdf', 'HIM 29786-26-C8'], ['fitness-gen-c12.pdf', 'HIM 29786-26-C12'], ['fitness-gen-c13.pdf', 'HIM 29786-26-C13']] },
-    { h: { en: 'Equipment', ar: 'المعدات' }, files: [['equipment-certificates.pdf', { en: 'Equipment certificates', ar: 'شهادات المعدات' }], ['fitness-milling-c1.pdf', { en: 'Fitness report: Milling machine (Bomag BM1000/20), certificate HIM 30184-26-C1', ar: 'تقرير لياقة: آلة كشط الأسفلت (بوماج BM1000/20)، شهادة رقم HIM 30184-26-C1' }], ['inspection-tma-65055.pdf', { en: 'Inspection report: Truck mounted attenuator (TMA), Sinotruk, reg. 65055, report TRG33C2026-3003', ar: 'تقرير فحص: ماصّ صدمات مركّب على شاحنة (TMA)، سينوتروك، رقم التسجيل 65055، تقرير TRG33C2026-3003' }]] }
+    { h: { en: 'Compactors', ar: 'المدكّات' }, pre: { en: 'Fitness report: Hand plate compactor, certificate ', ar: 'تقرير لياقة: مدكّ لوحي يدوي، شهادة رقم ' }, files: [['fitness-him-31549-26-c19.pdf', 'HIM 31549-26-C19'], ['fitness-him-31549-26-c20.pdf', 'HIM 31549-26-C20'], ['fitness-him-31549-26-c21.pdf', 'HIM 31549-26-C21'], ['fitness-him-31549-26-c22.pdf', 'HIM 31549-26-C22'], ['fitness-him-31549-26-c23.pdf', 'HIM 31549-26-C23'], ['fitness-him-31549-26-c24.pdf', 'HIM 31549-26-C24'], ['fitness-him-31549-26-c25.pdf', 'HIM 31549-26-C25'], ['fitness-him-31549-26-c26.pdf', 'HIM 31549-26-C26'], ['fitness-him-31549-26-c27.pdf', 'HIM 31549-26-C27'], ['fitness-him-31549-26-c28.pdf', 'HIM 31549-26-C28'], ['fitness-him-31549-26-c29.pdf', 'HIM 31549-26-C29'], ['fitness-compactor-c4.pdf', 'HIM 29786-26-C4']] },
+    { h: { en: 'Generators', ar: 'المولدات' }, pre: GENPRE, files: [['fitness-him-31549-26-c9.pdf', 'HIM 31549-26-C9'], ['fitness-him-31549-26-c10.pdf', 'HIM 31549-26-C10'], ['fitness-him-31549-26-c11.pdf', 'HIM 31549-26-C11'], ['fitness-him-31549-26-c12.pdf', 'HIM 31549-26-C12'], ['fitness-him-31549-26-c13.pdf', 'HIM 31549-26-C13'], ['fitness-him-31549-26-c14.pdf', 'HIM 31549-26-C14'], ['fitness-him-31549-26-c15.pdf', 'HIM 31549-26-C15'], ['fitness-him-31549-26-c16.pdf', 'HIM 31549-26-C16'], ['fitness-him-31549-26-c17.pdf', 'HIM 31549-26-C17'], ['fitness-gen-c5.pdf', 'HIM 29786-26-C5'], ['fitness-gen-c6.pdf', 'HIM 29786-26-C6'], ['fitness-gen-c7.pdf', 'HIM 29786-26-C7'], ['fitness-gen-c8.pdf', 'HIM 29786-26-C8'], ['fitness-gen-c12.pdf', 'HIM 29786-26-C12'], ['fitness-gen-c13.pdf', 'HIM 29786-26-C13']] },
+    { h: { en: 'Equipment', ar: 'المعدات' }, files: [['fitness-him-31549-26-c18.pdf', { en: 'Fitness report: Asphalt cutting machine, certificate HIM 31549-26-C18', ar: 'تقرير لياقة: آلة قطع الأسفلت، شهادة رقم HIM 31549-26-C18' }], ['equipment-certificates.pdf', { en: 'Equipment certificates', ar: 'شهادات المعدات' }], ['fitness-milling-c1.pdf', { en: 'Fitness report: Milling machine (Bomag BM1000/20), certificate HIM 30184-26-C1', ar: 'تقرير لياقة: آلة كشط الأسفلت (بوماج BM1000/20)، شهادة رقم HIM 30184-26-C1' }], ['inspection-tma-65055.pdf', { en: 'Inspection report: Truck mounted attenuator (TMA), Sinotruk, reg. 65055, report TRG33C2026-3003', ar: 'تقرير فحص: ماصّ صدمات مركّب على شاحنة (TMA)، سينوتروك، رقم التسجيل 65055، تقرير TRG33C2026-3003' }]] }
   ];
   var PLANT_KW = { Compactors: 'Husqvarna LFV100 hand plate compactor', Generators: 'Honda EZ 6500CXS gasoline petrol generator', Equipment: 'mini excavator istimara insurance milling machine bomag truck mounted attenuator TMA sinotruk fitness inspection report' };
   function guidesBlock(t) {
@@ -837,7 +858,7 @@
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
   function L() { return VT[document.documentElement.lang] || VT.en; }
-  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=252', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=252' }; }
+  function src() { var ar = document.documentElement.lang === 'ar'; return { v: 'assets/video-' + (ar ? 'ar' : 'en') + '.mp4?v=253', p: 'assets/video-' + (ar ? 'ar' : 'en') + '-poster.jpg?v=253' }; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var btn = document.getElementById('vid-btn'), box = null;
   function labels() { var l = L(); btn.setAttribute('aria-label', l[0]); btn.title = l[0]; if (box) { box.querySelector('h2').textContent = l[0]; box.querySelector('button').textContent = l[1]; } }
