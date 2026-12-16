@@ -279,7 +279,7 @@
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C15 | S/N GCBBH-1195359', '', '', '', '2027-11-25', 'fitness-him-31549-26-c15.pdf'],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C16 | S/N GCBBH-1195054', '', '', '', '2027-11-25', 'fitness-him-31549-26-c16.pdf'],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C17 | S/N GCBBH-1376938', '', '', '', '2027-11-25', 'fitness-him-31549-26-c17.pdf'],
-    ['Asphalt cutting machine (Husqvarna FS410D) | HIM 31549-26-C18 | S/N 965150116', '', '', '', '2027-11-25', 'fitness-him-31549-26-c18.pdf'],
+    ['Asphalt cutting machine (Husqvarna FS410D) | HIM 31549-26-C18', '', '', '', '2027-11-25', 'fitness-him-31549-26-c18.pdf', '', null, null, ['965150116', '2025 1920010']],
     ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C19 | S/N 202527100343', '', '', '', '2027-11-25', 'fitness-him-31549-26-c19.pdf'],
     ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C20 | S/N 202539100106', '', '', '', '2027-11-25', 'fitness-him-31549-26-c20.pdf'],
     ['Hand plate compactor (Husqvarna LF100) | HIM 31549-26-C21 | S/N 202539100101', '', '', '', '2027-11-25', 'fitness-him-31549-26-c21.pdf'],
@@ -383,21 +383,30 @@
   /* Certificate-number search (Ali, 16 Dec): a query like C4 matches only the exact C-token in the machine name, so C1 never returns C10 or C11. */
   function eqCertTokens(d) { return d[0].toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return /^c\d+$/.test(w); }); }
   function eqHasCert(d, digits) { var n = String(parseInt(digits, 10)); return eqCertTokens(d).some(function (w) { return String(parseInt(w.slice(1), 10)) === n; }); }
+  var EQID = {
+    en: ['Product no. (machine plate)', 'Machine serial (machine plate)', 'The issuer lists the product number under “ENG SER No.” and does not list the machine serial. The site links these identifiers for lookup; the issuer has not verified this serial on the certificate.', 'Next examination due (as printed)'],
+    ar: ['رقم المنتج (لوحة المعدة)', 'الرقم التسلسلي (لوحة المعدة)', 'الشهادة تذكر رقم المنتج في خانة ENG SER No. ولا تذكر الرقم التسلسلي للمعدة. ربط الرقمين هنا لتسهيل البحث، وليس توثيقا للسيريال من الجهة المصدرة.', 'موعد الفحص القادم (كما هو مطبوع)']
+  };
+  function eqIdTerms(d) { return d[9] ? d[9].join(' ') + ' ' + d[9][1].replace(/\s+/g, '') : ''; }
   function eqCards(t, q) {
     var raw = String(q).trim().toLowerCase(), isNum = /^\d*$/.test(raw), ew = raw.split(/\s+/).filter(Boolean);
     var cm = raw.match(/^c[\s-]*(\d+)$/);
-    var list = EQD.filter(function (d) { var ok = !raw || (cm ? eqHasCert(d, cm[1]) : isNum ? (d[1].indexOf(raw) > -1 || (!d[1] && d[0].indexOf('S/N ' + raw) > -1)) : ew.every(function (w) { return (d[0] + ' ' + d[1]).toLowerCase().indexOf(w) > -1; })); return ok && (eqF === 'all' || eqSt(d) === eqF); });
+    var list = EQD.filter(function (d) { var ok = !raw || (d[9] && d[9].some(function (v) { return raw.replace(/\s+/g, '') === v.replace(/\s+/g, ''); })) || (cm ? eqHasCert(d, cm[1]) : isNum ? (d[1].indexOf(raw) > -1 || (!d[1] && d[0].indexOf('S/N ' + raw) > -1)) : ew.every(function (w) { return (d[0] + ' ' + d[1]).toLowerCase().indexOf(w) > -1; })); return ok && (eqF === 'all' || eqSt(d) === eqF); });
     if (!list.length) return '<p class="srch-none">' + esc(EQN[lang] || EQN.en) + '</p>';
     return list.map(function (d) {
       var f = 'assets/' + d[5], st = eqSt(d), L = EQT[lang] || EQT.en;
-      var badge = st === 'u' || d[7] ? '' : '<span class="ro-bdg ' + (st === 'v' ? 'g' : st === 's' ? 'y' : 'r') + '">' + esc(eqTxt(d)) + '</span>';
+      var badge = st === 'u' || d[7] || d[9] ? '' : '<span class="ro-bdg ' + (st === 'v' ? 'g' : st === 's' ? 'y' : 'r') + '">' + esc(eqTxt(d)) + '</span>';
       var rows = '', xd = function (x) { return x && eqMs(x) < todayMs() ? ' class="eq-x"' : ''; };
       if (d[1]) rows += '<div><dt>' + esc(L[0]) + '</dt><dd><bdi dir="ltr">' + d[1] + '</bdi></dd></div>';
       if (d[2]) rows += '<div><dt>' + esc(L[1]) + '</dt><dd' + xd(d[2]) + '><bdi dir="ltr">' + d[2] + '</bdi></dd></div>';
       if (d[3]) rows += '<div><dt>' + esc(L[2]) + '</dt><dd' + xd(d[3]) + '><bdi dir="ltr">' + d[3] + '</bdi></dd></div>';
-      if (d[4]) rows += '<div><dt>' + esc(L[3]) + '</dt><dd' + xd(d[4]) + '><bdi dir="ltr">' + d[4] + '</bdi></dd></div>';
+      if (d[4]) rows += '<div><dt>' + esc(d[9] ? EQID[lang][3] : L[3]) + '</dt><dd' + xd(d[4]) + '><bdi dir="ltr">' + d[4] + '</bdi></dd></div>';
       if (d[6]) rows += '<div><dt>' + esc(L[4]) + '</dt><dd><bdi dir="ltr">' + d[6] + '</bdi></dd></div>';
       var useNote = d[7] ? '<p class="note">' + esc(d[7][lang] || d[7].en) + '</p>' : '';
+      if (d[9]) {
+        d[9].forEach(function (v, i) { rows += '<div><dt>' + esc(EQID[lang][i]) + '</dt><dd><bdi dir="ltr">' + esc(v) + '</bdi></dd></div>'; });
+        useNote += '<p class="note">' + esc(EQID[lang][2]) + '</p>';
+      }
       var tpc = d[8], incomplete = '';
       if (tpc) {
         var N = lang === 'ar' ? ['شهادة الفحص (TPC): غير مكتملة وغير متحقق منها', 'وصلت صفحة 1 من 2 فقط. لم يرفع ملف الشهادة ولا يعتمد هذا السجل لإثبات اللياقة للتشغيل.', 'رقم الشهادة', 'تاريخ الفحص المطبوع', 'موعد الفحص القادم المطبوع'] : ['TPC: incomplete and unverified', 'Only page 1 of 2 was received. No certificate file is attached; this entry does not verify fitness for use.', 'Certificate number', 'Printed inspection date', 'Printed next examination due'];
@@ -684,7 +693,7 @@
     });
     EQD.forEach(function (d) {
       var ct = eqCertTokens(d);
-      add('/equipment', d[0] + (d[1] ? ' ' + d[1] : ''), (MENU['/equipment'].l[lang] || MENU['/equipment'].l.en) + (eqOp(d) ? ' - ' + (EQT[lang] || EQT.en)[5] + ': ' + eqOp(d) : ''), d[0] + ' ' + d[1] + ' ' + eqOp(d) + ' ' + d[5].replace('.pdf', '') + ' equipment machine plate istimara insurance fitness inspection certificate ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'eq-plate|' + (d[1] || (ct.length ? ct[0].toUpperCase() : d[0])));
+      add('/equipment', d[0] + (d[1] ? ' ' + d[1] : ''), (MENU['/equipment'].l[lang] || MENU['/equipment'].l.en) + (eqOp(d) ? ' - ' + (EQT[lang] || EQT.en)[5] + ': ' + eqOp(d) : '') + (d[9] ? ' | ' + EQID[lang][0] + ': ' + d[9][0] + ' | ' + EQID[lang][1] + ': ' + d[9][1] : ''), eqIdTerms(d) + ' ' + d[0] + ' ' + d[1] + ' ' + eqOp(d) + ' ' + d[5].replace('.pdf', '') + ' equipment machine plate istimara insurance fitness inspection certificate ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'eq-plate|' + (d[1] || (ct.length ? ct[0].toUpperCase() : d[0])));
     });
     OPD.forEach(function (d) {
       add('/equipment', d[0], MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' operator driver licence assessment ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'op-q|' + d[0]);
