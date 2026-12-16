@@ -269,6 +269,7 @@
   }
   /* Equipment certificates & licences (Ali, 1 Dec): own section, RO-style search by plate number + All/Valid/Expiring soon/Expired chips. Expired machines stay listed and their PDFs stay on site until a replacement is uploaded (equipment rule, differs from RO). Dates ISO; status = nearest expiry of the dates a machine has. */
   var EQD = [
+    ['Double drum roller BOMAG BW 90 SL-5', '81211', '2027-10-17', '2027-10-17', '', 'istimara-81211-redacted.pdf', '', { en: 'Registration only. The machine is not designated for travel on paved roads. Fitness and driver authorization have not been verified.', ar: 'هذا سجل الاستمارة فقط. المعدة غير مخصصة للسير على الطرق المعبدة. لم يتم التحقق من شهادة اللياقة أو تصريح السائق.' }],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C9 | S/N GCBBH-1326915', '', '', '', '2027-11-25', 'fitness-him-31549-26-c9.pdf'],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C10 | S/N GCBBH-1421447', '', '', '', '2027-11-25', 'fitness-him-31549-26-c10.pdf'],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C11 | S/N GCBBH-1376548', '', '', '', '2027-11-25', 'fitness-him-31549-26-c11.pdf'],
@@ -389,16 +390,17 @@
     if (!list.length) return '<p class="srch-none">' + esc(EQN[lang] || EQN.en) + '</p>';
     return list.map(function (d) {
       var f = 'assets/' + d[5], st = eqSt(d), L = EQT[lang] || EQT.en;
-      var badge = st === 'u' ? '' : '<span class="ro-bdg ' + (st === 'v' ? 'g' : st === 's' ? 'y' : 'r') + '">' + esc(eqTxt(d)) + '</span>';
+      var badge = st === 'u' || d[7] ? '' : '<span class="ro-bdg ' + (st === 'v' ? 'g' : st === 's' ? 'y' : 'r') + '">' + esc(eqTxt(d)) + '</span>';
       var rows = '', xd = function (x) { return x && eqMs(x) < todayMs() ? ' class="eq-x"' : ''; };
       if (d[1]) rows += '<div><dt>' + esc(L[0]) + '</dt><dd><bdi dir="ltr">' + d[1] + '</bdi></dd></div>';
       if (d[2]) rows += '<div><dt>' + esc(L[1]) + '</dt><dd' + xd(d[2]) + '><bdi dir="ltr">' + d[2] + '</bdi></dd></div>';
       if (d[3]) rows += '<div><dt>' + esc(L[2]) + '</dt><dd' + xd(d[3]) + '><bdi dir="ltr">' + d[3] + '</bdi></dd></div>';
       if (d[4]) rows += '<div><dt>' + esc(L[3]) + '</dt><dd' + xd(d[4]) + '><bdi dir="ltr">' + d[4] + '</bdi></dd></div>';
       if (d[6]) rows += '<div><dt>' + esc(L[4]) + '</dt><dd><bdi dir="ltr">' + d[6] + '</bdi></dd></div>';
+      var useNote = d[7] ? '<p class="note">' + esc(d[7][lang] || d[7].en) + '</p>' : '';
       return '<div class="ro-doc"><h3>' + esc(d[0]) + (d[1] ? ' <bdi dir="ltr">' + d[1] + '</bdi>' : '') + ' ' + badge + '</h3>' +
         '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0] + (d[1] ? ' ' + d[1] : '')) +
-        '<dl class="ro-det">' + rows + '</dl>' + eqOpBlock(d) + '</div>';
+        '<dl class="ro-det">' + rows + '</dl>' + useNote + eqOpBlock(d) + '</div>';
     }).join('');
   }
   /* Operators' licences & assessments (Ali, 1 Dec): pages 34-58 of equipment-certificates.pdf. Same status logic as machines; expired stay listed (nothing deleted). Jahangir Alam has no formal assessment certificate. */
