@@ -734,40 +734,43 @@
   function doSearch() {
     var t = S.T[lang], q = norm(srchIn.value).split(/\s+/).filter(Boolean);
     document.body.classList.toggle('searching', q.length > 0);
-    if (!q.length) { srchRes.innerHTML = shHtml(); return; }
+    if (!q.length) {
+      srchRes.innerHTML = srchHistory ? shHtml() : '';
+      srchRes.hidden = !srchRes.firstElementChild;
+      srchBtn.setAttribute('aria-expanded', String(!srchRes.hidden));
+      return;
+    }
+    srchRes.hidden = false; srchBtn.setAttribute('aria-expanded', 'true');
     var hits = buildIndex(t).filter(function (e) { return q.every(function (w) { var cm = /^c(\d+)$/.exec(w); if (cm) return cTok(e.hay, cm[1]); return /^[a-z0-9]{1,3}$/.test(w) ? ((' ' + e.hay).indexOf(' ' + w) > -1 || e.hay.indexOf('(' + w) > -1) : e.hay.indexOf(w) > -1; }); });
     var qj = q.join(' '); hits.forEach(function (e, n) { var qc = qj.replace(/\s+/g, ''); e.r = (e.tn === qj || e.tc === qc ? 0 : e.tn.indexOf(qj) === 0 || e.tc.indexOf(qc) === 0 ? 1 : e.tn.indexOf(qj) > -1 || e.tc.indexOf(qc) > -1 ? 2 : 3) * 1000 + n - (e.pg ? 1500 : 0); }); hits.sort(function (x, y) { return x.r - y.r; });
     var seen = {}; hits = hits.filter(function (e) { var k = e.route + '|' + e.title; if (seen[k]) return false; seen[k] = 1; return true; });
     srchRes.innerHTML = hits.length ? hits.map(function (e) { return '<a href="#' + e.route + '"' + (e.q ? ' data-q="' + esc(e.q) + '"' : '') + '><b>' + esc(e.title) + '</b>' + (e.sub ? '<span>' + esc(e.sub).replace(/\b(?:\d{2}-[A-Za-z]{3}-\d{4}|\d{2}:\d{2}-\d{2}:\d{2})\b/g, '<bdi dir="ltr" style="white-space:nowrap">$&</bdi>') + '</span>' : '') + '</a>'; }).join('') : '<p class="srch-none">' + esc(SL[lang].none) + '</p>';
   }
-  /* Scroll-away dismiss (Ali, 16 Dec): once the search panel is open, a real page scroll closes it so it stops covering the page. Scrolling inside the results list never reaches this listener, and the time/distance guards stop focus and keyboard scrolls from closing it while the search is in use. */
-  var srchY = 0, srchT = 0;
-  function srchClose() { srchEl.hidden = true; srchBtn.setAttribute('aria-expanded', 'false'); srchIn.blur(); srchIn.value = ''; doSearch(); }
+  /* Keep the field visible. Recent searches opens only on field interaction and dismisses on page scroll. */
+  var srchY = 0, srchT = 0, srchHistory = false, srchRoute = '', srchIconFocus = false;
+  function srchClose() { srchHistory = false; srchIn.blur(); srchIn.value = ''; doSearch(); }
   function srchMark() { srchY = window.scrollY || window.pageYOffset || 0; srchT = Date.now(); }
+  function srchShowHistory() { if (!srchHistory && !srchIn.value.trim()) { srchHistory = true; srchMark(); doSearch(); } }
   window.addEventListener('scroll', function () {
-    if (srchEl.hidden) return;
-    if (Date.now() - srchT < 700) { srchY = window.scrollY || window.pageYOffset || 0; return; }
+    if (!srchHistory || srchRes.hidden || srchIn.value.trim()) return;
     var y = window.scrollY || window.pageYOffset || 0;
+    if (Date.now() - srchT < 700) { srchY = y; return; }
     if (Math.abs(y - srchY) > 60) srchClose();
   }, { passive: true });
-  srchIn.addEventListener('focus', srchMark);
-  function srchOpen(o) {
-    if (!o) { srchIn.focus(); return; }
-    srchEl.hidden = !o; srchBtn.setAttribute('aria-expanded', o);
-    if (o) { srchMark(); menu.classList.remove('open'); srchIn.focus(); doSearch(); } else { srchIn.blur(); srchIn.value = ''; doSearch(); }
-  }
+  srchIn.addEventListener('focus', function () { if (!srchIconFocus) srchShowHistory(); });
+  srchIn.addEventListener('click', srchShowHistory);
   function srchLabels() { srchIn.placeholder = SL[lang].ph; srchBtn.setAttribute('aria-label', SL[lang].search); srchIn.setAttribute('aria-label', SL[lang].search); }
-  srchBtn.addEventListener('click', function () { srchOpen(srchEl.hidden); });
+  srchBtn.addEventListener('click', function () { srchIconFocus = true; srchIn.focus(); srchIconFocus = false; });
   srchIn.addEventListener('input', doSearch);
   srchIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') shAdd(srchIn.value); });
   srchRes.addEventListener('click', function (e) {
     var h = e.target.closest('[data-sh]'), x = e.target.closest('[data-shc]');
-    if (x) { try { localStorage.removeItem(SHK); } catch (er) {} srchRes.innerHTML = ''; return; }
+    if (x) { try { localStorage.removeItem(SHK); } catch (er) {} srchHistory = false; doSearch(); return; }
     if (h) { srchIn.value = h.getAttribute('data-sh'); doSearch(); srchIn.focus(); return; }
     if (e.target.closest('a')) shAdd(srchIn.value);
   });
-  srchIn.addEventListener('keydown', function (e) { if (e.key === 'Escape') srchOpen(false); });
-  srchRes.addEventListener('click', function (e) { var qa = e.target.closest('a'); if (qa && qa.dataset.q) { PRE = qa.dataset.q; if (PRE.indexOf('maps-zone|') === 0) { MAPZ = PRE.slice(10); PRE = ''; if (location.hash === qa.getAttribute('href')) setTimeout(render, 0); } if (location.hash === qa.getAttribute('href')) setTimeout(preApply, 0); } if (qa) setTimeout(function () { srchIn.value = ''; doSearch(); }, 60); if (e.target.closest('a')) { srchEl.hidden = true; srchBtn.setAttribute('aria-expanded', false); } });
+  srchIn.addEventListener('keydown', function (e) { if (e.key === 'Escape') srchClose(); });
+  srchRes.addEventListener('click', function (e) { var qa = e.target.closest('a'); if (qa && qa.dataset.q) { PRE = qa.dataset.q; if (PRE.indexOf('maps-zone|') === 0) { MAPZ = PRE.slice(10); PRE = ''; if (location.hash === qa.getAttribute('href')) setTimeout(render, 0); } if (location.hash === qa.getAttribute('href')) setTimeout(preApply, 0); } if (qa) setTimeout(srchClose, 0); });
   var MENU = {
     '/maps': { l: { en: "Project maps and zones", ar: "\u062e\u0631\u0627\u0626\u0637 \u0627\u0644\u0645\u0634\u0631\u0648\u0639 \u0648\u0627\u0644\u0645\u0646\u0627\u0637\u0642" }, i: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>' },
     '/ro': { l: { en: 'RO (Road Opening) & TDP (Traffic Diversion Plan)', ar: '\u062a\u0635\u0627\u0631\u064a\u062d \u0641\u062a\u062d \u0627\u0644\u0637\u0631\u0642 (RO) \u0648\u062e\u0637\u0629 \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u0631\u0648\u0631\u064a\u0629 (TDP)' }, i: '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>' },
@@ -795,8 +798,8 @@
     document.getElementById('brand-text').textContent = t.navAbout;
     document.getElementById('burger-label').textContent = t.menu;
     srchLabels();
-    srchEl.hidden = false; srchBtn.setAttribute('aria-expanded', 'true');
-    if (!srchEl.hidden) doSearch();
+    srchEl.hidden = false;
+    if (srchRoute !== r) { srchRoute = r; srchClose(); } else doSearch();
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
     var items = [['/', t.navAbout, false], ['/report', t.navReportShort, false], ['/suggest', '', false], ['/maps', '', false], ['/articles', '', false], ['/ppe', '', false], ['/msds', '', false], ['/quiz', '', false]].concat(t.sections.map(function (s) { return [s[0], s[1], true]; }), [['/contact', t.navContact, false]]);
     var ord = ['/ro', '/tdp', '/report', '/documents', '/msds', '/equipment', '/permits', '/observations', '/photos', '/maps', '/tbt', '/quiz', '/ppe', '/articles', '/contact', '/suggest'];
@@ -843,11 +846,11 @@
     zoomList.forEach(function (im, i) { im.addEventListener('click', function () { openViewer(t, zoomList, i); }); });
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.dataset.lang; localStorage.setItem('hse-lang', lang); render(); }); });
-  document.getElementById('burger').addEventListener('click', function () { srchEl.hidden = true; var o = menu.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+  document.getElementById('burger').addEventListener('click', function () { srchClose(); var o = menu.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
   function closeMenu() { menu.classList.remove('open'); document.getElementById('burger').setAttribute('aria-expanded', 'false'); }
   document.addEventListener('click', function (e) { if (menu.classList.contains('open') && !e.target.closest('#menu, #burger')) closeMenu(); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
-  document.getElementById('home-btn').addEventListener('click', function () { closeMenu(); srchEl.hidden = true; window.scrollTo(0, 0); });
+  document.getElementById('home-btn').addEventListener('click', function () { closeMenu(); srchClose(); window.scrollTo(0, 0); });
   window.addEventListener('resize', function () { var st = document.querySelector('.stick'); if (st) document.documentElement.style.setProperty('--stk', Math.round(st.getBoundingClientRect().height) + 'px'); });
   /* v185: collapse the logo strip when scrolling down, restore on scroll up */
   var _lastY = window.scrollY || 0, _tm = null;
