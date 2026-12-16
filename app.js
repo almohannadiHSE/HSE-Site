@@ -269,7 +269,7 @@
   }
   /* Equipment certificates & licences (Ali, 1 Dec): own section, RO-style search by plate number + All/Valid/Expiring soon/Expired chips. Expired machines stay listed and their PDFs stay on site until a replacement is uploaded (equipment rule, differs from RO). Dates ISO; status = nearest expiry of the dates a machine has. */
   var EQD = [
-    ['Double drum roller BOMAG BW 90 SL-5', '81211', '2027-10-17', '2027-10-17', '', 'istimara-81211-redacted.pdf', '', { en: 'Registration only. The machine is not designated for travel on paved roads. Fitness and driver authorization have not been verified.', ar: 'هذا سجل الاستمارة فقط. المعدة غير مخصصة للسير على الطرق المعبدة. لم يتم التحقق من شهادة اللياقة أو تصريح السائق.' }],
+    ['Double drum roller BOMAG BW 90 SL-5', '81211', '2027-10-17', '2027-10-17', '', 'istimara-81211-redacted.pdf', '', { en: 'The attached PDF is the registration only. The machine is not designated for travel on paved roads. Driver authorization has not been verified.', ar: 'الملف المرفق هو الاستمارة فقط. المعدة غير مخصصة للسير على الطرق المعبدة. لم يتم التحقق من تصريح السائق.' }, ['HIM 31124-26-C1', '2026-10-27', '2027-10-26']],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C9 | S/N GCBBH-1326915', '', '', '', '2027-11-25', 'fitness-him-31549-26-c9.pdf'],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C10 | S/N GCBBH-1421447', '', '', '', '2027-11-25', 'fitness-him-31549-26-c10.pdf'],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C11 | S/N GCBBH-1376548', '', '', '', '2027-11-25', 'fitness-him-31549-26-c11.pdf'],
@@ -398,9 +398,14 @@
       if (d[4]) rows += '<div><dt>' + esc(L[3]) + '</dt><dd' + xd(d[4]) + '><bdi dir="ltr">' + d[4] + '</bdi></dd></div>';
       if (d[6]) rows += '<div><dt>' + esc(L[4]) + '</dt><dd><bdi dir="ltr">' + d[6] + '</bdi></dd></div>';
       var useNote = d[7] ? '<p class="note">' + esc(d[7][lang] || d[7].en) + '</p>' : '';
+      var tpc = d[8], incomplete = '';
+      if (tpc) {
+        var N = lang === 'ar' ? ['شهادة الفحص (TPC): غير مكتملة وغير متحقق منها', 'وصلت صفحة 1 من 2 فقط. لم يرفع ملف الشهادة ولا يعتمد هذا السجل لإثبات اللياقة للتشغيل.', 'رقم الشهادة', 'تاريخ الفحص المطبوع', 'موعد الفحص القادم المطبوع'] : ['TPC: incomplete and unverified', 'Only page 1 of 2 was received. No certificate file is attached; this entry does not verify fitness for use.', 'Certificate number', 'Printed inspection date', 'Printed next examination due'];
+        incomplete = '<div class="note"><h4>' + esc(N[0]) + '</h4><p>' + esc(N[1]) + '</p><dl class="ro-det">' + tpc.map(function (v, i) { return '<div><dt>' + esc(N[i+2]) + '</dt><dd><bdi dir="ltr">' + esc(v) + '</bdi></dd></div>'; }).join('') + '</dl></div>';
+      }
       return '<div class="ro-doc"><h3>' + esc(d[0]) + (d[1] ? ' <bdi dir="ltr">' + d[1] + '</bdi>' : '') + ' ' + badge + '</h3>' +
         '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0] + (d[1] ? ' ' + d[1] : '')) +
-        '<dl class="ro-det">' + rows + '</dl>' + useNote + eqOpBlock(d) + '</div>';
+        '<dl class="ro-det">' + rows + '</dl>' + useNote + incomplete + eqOpBlock(d) + '</div>';
     }).join('');
   }
   /* Operators' licences & assessments (Ali, 1 Dec): pages 34-58 of equipment-certificates.pdf. Same status logic as machines; expired stay listed (nothing deleted). Jahangir Alam has no formal assessment certificate. */
