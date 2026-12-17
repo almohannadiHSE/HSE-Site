@@ -81,12 +81,17 @@
   }
 
   /* ---------- new-version notice ---------- */
-  var MYV = (function () { var m = /offline\.js\?v=(\d+)/.exec((document.currentScript && document.currentScript.src) || ''); return m ? +m[1] : 0; })(), lastChk = 0;
+  function scriptVer(src, file) {
+    var pattern = file === 'app.js' ? /(?:^|[\/"'])app\.js\?v=(\d+)/ : /(?:^|[\/"'])offline\.js\?v=(\d+)/;
+    var m = pattern.exec(src); return m ? +m[1] : 0;
+  }
+  var MYV = scriptVer((document.currentScript && document.currentScript.src) || '', 'offline.js'), appV = 0, lastChk = 0;
+  for (var i = 0; i < document.scripts.length; i++) appV = Math.max(appV, scriptVer(document.scripts[i].src, 'app.js'));
   function checkVer() {
     if (!MYV || navigator.onLine === false || Date.now() - lastChk < 600000) return;
     lastChk = Date.now();
     fetch('index.html', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (h) {
-      var m = /offline\.js\?v=(\d+)/.exec(h); if (!m || +m[1] <= MYV || document.getElementById('upd-bar')) return;
+      if ((scriptVer(h, 'offline.js') <= MYV && scriptVer(h, 'app.js') <= appV) || document.getElementById('upd-bar')) return;
       var b = document.createElement('button'); b.type = 'button'; b.id = 'upd-bar'; b.textContent = L().upd; b.addEventListener('click', function () { location.reload(); });
       document.body.appendChild(b); document.body.classList.add('has-upd');
     }).catch(function () {});
@@ -94,7 +99,7 @@
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkVer(); });
   setTimeout(checkVer, 4000);
 
-  window.addEventListener('online', function () { banner(); flush(); });
+  window.addEventListener('online', function () { banner(); flush(); lastChk = 0; checkVer(); });
   window.addEventListener('offline', banner);
   function init() { banner(); flush(); clean(); scan(); }
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
