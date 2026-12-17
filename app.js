@@ -301,7 +301,7 @@
     ['Tandem roller BOMAG BW90 SL-5', '80355', '2027-02-07', '2027-02-07', '2027-02-13', 'equipment-certificates.pdf'],
     ['Tandem roller BOMAG BW90 SL-5', '80518', '2027-02-07', '2027-02-07', '2027-02-13', 'equipment-certificates.pdf'],
     ['Tandem roller BOMAG BW90 SL-5', '80519', '2027-02-07', '2027-02-07', '2027-02-13', 'equipment-certificates.pdf'],
-    ['Roller HAMM HD10VT', '69754', '2027-11-27', '2027-11-30', '2027-02-04', 'fitness-trg32c2026-017-redacted.pdf', '2026-02-05', null, null, null, null, { f: 'istimara-69754-redacted.pdf', en: 'Insurance expiry is as printed on the renewed registration; no separate policy was supplied. The roller is not designated for travel on paved roads. The two-page TÜV report TRG32C2026-017 is the same inspection, not a renewal.', ar: 'انتهاء التأمين كما هو مطبوع على الاستمارة المجددة؛ لم ترفق وثيقة تأمين منفصلة. المعدة غير مخصصة للسير على الطرق المعبدة. تقرير TÜV رقم TRG32C2026-017 من صفحتين وهو لنفس الفحص، وليس تجديدا.' }],
+    ['Roller HAMM HD10VT', '69754', '2027-11-27', '2027-11-30', '2027-02-04', 'fitness-trg32c2026-017.pdf', '2026-02-05', null, null, null, null, { f: 'istimara-69754-renewed.pdf', en: 'Insurance expiry is as printed on the renewed registration; no separate policy was supplied. The roller is not designated for travel on paved roads. The two-page TÜV report TRG32C2026-017 is the same inspection, not a renewal.', ar: 'انتهاء التأمين كما هو مطبوع على الاستمارة المجددة؛ لم ترفق وثيقة تأمين منفصلة. المعدة غير مخصصة للسير على الطرق المعبدة. تقرير TÜV رقم TRG32C2026-017 من صفحتين وهو لنفس الفحص، وليس تجديدا.' }],
     ['Tandem roller BOMAG BW90 SL-5', '80520', '2027-02-07', '2027-02-07', '2027-02-13', 'equipment-certificates.pdf'],
     ['Roller BOMAG BW161AD-4', '78823', '2027-04-21', '2027-04-14', '2027-03-10', 'equipment-certificates.pdf'],
     ['PTR BOMAG BW24RH', '79305', '2026-07-29', '2026-07-31', '2026-08-03', 'equipment-certificates.pdf'],
@@ -413,7 +413,7 @@
         d[9].forEach(function (v, i) { rows += '<div><dt>' + esc(EQID[lang][i]) + '</dt><dd><bdi dir="ltr">' + esc(v) + '</bdi></dd></div>'; });
         useNote += '<p class="note">' + esc(EQID[lang][2]) + '</p>';
       }
-      var extra = d[11], docLabel = extra ? (lang === 'ar' ? 'تقرير الفحص (نسخة محجوبة البيانات)' : 'Inspection report (redacted PDF)') : t.docOpen;
+      var extra = d[11], docLabel = extra ? (lang === 'ar' ? 'تقرير الفحص (PDF)' : 'Inspection report (PDF)') : t.docOpen;
       if (extra) useNote += '<p class="note">' + esc(extra[lang] || extra.en) + '</p>';
       var tpc = d[8], incomplete = '';
       if (tpc) {
@@ -422,7 +422,7 @@
       }
       return '<div class="ro-doc"><h3>' + esc(d[0]) + (d[1] ? ' <bdi dir="ltr">' + d[1] + '</bdi>' : '') + ' ' + badge + '</h3>' +
         (d[5] ? '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(docLabel) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0] + (d[1] ? ' ' + d[1] : '')) : '') +
-        (extra ? ' <a class="btn alt" href="assets/' + extra.f + '" target="_blank" rel="noopener">' + esc(lang === 'ar' ? 'الاستمارة المجددة (نسخة محجوبة البيانات)' : 'Renewed registration (redacted PDF)') + '</a>' : '') +
+        (extra ? ' <a class="btn alt" href="assets/' + extra.f + '" target="_blank" rel="noopener">' + esc(lang === 'ar' ? 'الاستمارة المجددة (PDF)' : 'Renewed registration (PDF)') + '</a>' : '') +
         '<dl class="ro-det">' + rows + '</dl>' + useNote + incomplete + eqOpBlock(d) + '</div>';
     }).join('');
   }
