@@ -425,6 +425,7 @@
   }
   /* Operators' licences & assessments (Ali, 1 Dec): pages 34-58 of equipment-certificates.pdf. Same status logic as machines; expired stay listed (nothing deleted). Jahangir Alam has no formal assessment certificate. */
   var OPD = [
+    [EQOP['78547'].n, EQOP['78547'].training.en, EQOP['78547'].le, EQOP['78547'].ce, false, '-', { en: 'Roller Operator', ar: 'مشغل رولر', issued: '2026-11-26', expiry: '2027-11-25' }],
     ['Shan Deo Yadav', 'milling', '2031-01-03', '2026-05-17'],
     ['Shibji Kumar Pandit', 'milling', '2028-12-27', '2027-01-03'],
     ['Mohammad Sohag Sheikh', 'paver', '2027-02-14', '2027-05-03'],
@@ -487,7 +488,7 @@
   function opCards(t, q) {
     var ws = String(q).toLowerCase().split(/\s+/).filter(Boolean);
     var list = OPD.filter(function (d) {
-      var hay = (d[0] + ' ' + d[1]).toLowerCase();
+      var hay = (d[0] + ' ' + d[1] + (d[6] ? ' ' + d[6].en + ' ' + d[6].ar : '')).toLowerCase();
       var ok = ws.every(function (w) { return hay.indexOf(w) > -1; });
       return ok && (opF === 'all' || opSt(d) === opF);
     });
@@ -495,9 +496,16 @@
     return list.map(function (d) {
       var f = 'assets/' + (d[5] || 'equipment-certificates.pdf'), st = opSt(d), L = OPT[lang] || OPT.en;
       var badge = '<span class="ro-bdg ' + (st === 'v' ? 'g' : st === 's' ? 'y' : 'r') + '">' + esc(opTxt(d)) + '</span>';
-      var rows = '<div><dt>' + esc(L[1]) + '</dt><dd>' + esc(d[1]) + '</dd></div>';
+      var training = d[6];
+      if (training) badge = '';
+      var rows = '<div><dt>' + esc(L[1]) + '</dt><dd>' + esc(training ? (EQOP['78547'].training[lang] || d[1]) : d[1]) + '</dd></div>';
       rows += '<div><dt>' + esc(L[2]) + '</dt><dd' + (eqMs(d[2]) < todayMs() ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + d[2] + '</bdi></dd></div>';
       if (d[3]) rows += '<div><dt>' + esc(L[3]) + '</dt><dd' + (eqMs(d[3]) < todayMs() ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + d[3] + '</bdi></dd></div>';
+      if (training) {
+        var R = lang === 'ar' ? ['تدريب إضافي', 'تاريخ إصدار بطاقة التدريب', 'انتهاء بطاقة تدريب الرولر'] : ['Additional training', 'Training card issued', 'Roller training card expiry'];
+        rows += '<div><dt>' + esc(R[0]) + '</dt><dd>' + esc(training[lang] || training.en) + '</dd></div>';
+        [training.issued, training.expiry].forEach(function (date, i) { rows += '<div><dt>' + esc(R[i + 1]) + '</dt><dd' + (i && eqMs(date) < todayMs() ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + esc(date) + '</bdi></dd></div>'; });
+      }
       if (d[4]) rows += '<div class="wide"><dt>' + esc(L[3]) + '</dt><dd>' + esc(OPNC[lang] || OPNC.en) + '</dd></div>';
       return '<div class="ro-doc"><h3>' + esc(d[0]) + ' ' + badge + '</h3>' +
         (d[5] === '-' ? '' : '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(t.docOpen) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0])) +
@@ -702,7 +710,7 @@
       add('/equipment', d[0] + (d[1] ? ' ' + d[1] : ''), (MENU['/equipment'].l[lang] || MENU['/equipment'].l.en) + (eqOp(d) ? ' - ' + (EQT[lang] || EQT.en)[5] + ': ' + eqOp(d) : '') + (d[9] ? ' | ' + EQID[lang][0] + ': ' + d[9][0] + ' | ' + EQID[lang][1] + ': ' + d[9][1] : ''), eqIdTerms(d) + ' ' + d[0] + ' ' + d[1] + ' ' + eqOp(d) + ' ' + (d[5] || '').replace('.pdf', '') + ' equipment machine plate istimara insurance fitness inspection certificate ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'eq-plate|' + (d[10] || d[1] || (ct.length ? ct[0].toUpperCase() : d[0])));
     });
     OPD.forEach(function (d) {
-      add('/equipment', d[0], MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + ' operator driver licence assessment ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'op-q|' + d[0]);
+      add('/equipment', d[0], MENU['/equipment'].l[lang] || MENU['/equipment'].l.en, d[0] + ' ' + d[1] + (d[6] ? ' ' + d[6].en + ' ' + d[6].ar : '') + ' operator driver licence assessment ' + ['en', 'ar'].map(function (l) { return MENU['/equipment'].l[l]; }).join(' '), 0, 'op-q|' + d[0]);
     });
     TDPS.forEach(function (d) { add('/ro', d[0], 'TDP ' + t.roZone + ' ' + d[2].join(', ') + (d[3] ? ' | ' + t.roEnd + ': ' + d[3] : '') + ((TDP_WORK[lang] || TDP_WORK.en)[d[4]] ? ' | ' + (TDP_WORK[lang] || TDP_WORK.en)[d[4]] + (d[5] ? ' (' + d[5] + ')' : '') : ''), 'TDP traffic diversion plan tdp zone ' + d[2].join(' ') + ' tdp' + d[2].join(' tdp') + ' ' + d[1] + ' ' + allT('docOpen'), 0, 'tdp-zone|' + d[2][0]); });
     CHD.forEach(function (d) { add('/msds', chemTitle(d, lang), t.docOpen, d[3] + ' sds msds coshh chemical safety data sheet ' + chemTitle(d, 'en') + ' ' + chemTitle(d, 'ar') + ' ' + allT('docOpen')); });
