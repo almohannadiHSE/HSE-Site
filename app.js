@@ -1,7 +1,7 @@
 (function () {
   /* v77 always open on Home when the page is opened or reloaded fresh */
   /* v160 a link that names a known section opens it; reloads, other hashes and plain opens still go to Home */
-  var DEEP = /^#\/(ro|tdp|report|reporting|documents|equipment|permits|observations|photos|maps|tbt|quiz|ppe|msds|plan-people|plan-principle-[1-4]|plan-training|plan-hazard|contact|suggest|articles(\/[a-z0-9-]+)?)$/;
+  var DEEP = /^#\/(ro-reference|ro|tdp|report|reporting|documents|equipment|permits|observations|photos|maps|tbt|quiz|ppe|msds|plan-people|plan-principle-[1-4]|plan-training|plan-hazard|contact|suggest|articles(\/[a-z0-9-]+)?)$/;
   var navT = ''; try { navT = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
   if (location.hash && location.hash !== "#/" && !(navT === 'navigate' && DEEP.test(location.hash))) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = "#/"; } }
   var S = window.SITE, app = document.getElementById('app'), menu = document.getElementById('menu');
@@ -190,6 +190,15 @@
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2>' + docCard(t, IPTW[lang] || IPTW.en, 'internal-permit-to-work.pdf', undefined, IPTW.en) + '</section>';
     }
     return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' + btn + warn + '</section>';
+  }
+  var RFRO = ['856840', [80], '10-Feb-2027'];
+  var RFRO_TEXT = { en: ['Reference only: status unverified', 'Printed end date', 'Current status of RO 856840 is not verified in QPRO. This copy does not authorize work or road closure. TDP 2638469 is on file; approval of 2638470 and 2638464 is not verified. Confirm the RO and the applicable approved TDP in QPRO before work.', 'Open original RO copy (PDF)'], ar: ['للمرجع فقط: الحالة غير مؤكدة', 'تاريخ الانتهاء المكتوب', 'لم يتم التحقق من سريان RO 856840 في QPRO. هذه النسخة ليست إذنا بالعمل أو بإغلاق الطريق. المخطط 2638469 موجود، ولم يتم التحقق من اعتماد 2638470 و2638464. تحقق من سريان التصريح واعتماد المخطط المناسب في QPRO قبل العمل.', 'افتح نسخة التصريح الأصلية (PDF)'] };
+  function roReference(t) {
+    var L = RFRO_TEXT[lang] || RFRO_TEXT.en, d = RFRO;
+    var html = '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(L[0]) + '</h2>';
+    if (!d || isExp(d)) return html + '<p class="srch-none">' + esc(SL[lang].none) + '</p></section>';
+    var path = 'assets/ro-permit-' + d[0] + '.pdf';
+    return html + '<div id="ro-ref-card"><h3><bdi dir="ltr">RO ' + esc(d[0]) + '</bdi></h3><p class="note">' + esc(L[2]) + '</p><dl class="ro-det"><div><dt>' + esc(t.roZone) + '</dt><dd><bdi dir="ltr">' + esc(d[1].join(', ')) + '</bdi></dd></div><div><dt>' + esc(L[1]) + '</dt><dd><bdi dir="ltr">' + esc(d[2]) + '</bdi></dd></div></dl><a class="btn" href="' + path + '" target="_blank" rel="noopener">' + esc(L[3]) + '</a></div></section>';
   }
   var ROD = [['856835', [51, 52], '13-Feb-2027'], ['856844', [71], '07-Feb-2027'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
   function shareBtn(f, title) { return '<button type="button" class="btn alt" data-share="' + esc(f) + '" data-t="' + esc(title) + '">' + esc(({ en: 'Share', ar: '\u0645\u0634\u0627\u0631\u0643\u0629' })[lang] || 'Share') + '</button>'; }
@@ -709,6 +718,7 @@
       var all = ['en', 'ar'].map(function (l) { return S.T[l].sections[n] ? S.T[l].sections[n].join(' ') : ''; }).join(' ');
       add((s[0] === '/observations' || s[0] === '/report') ? '/reporting' : s[0], s[1], s[2], all + ' ' + s[0].replace('/', ''));
     });
+    if (RFRO && !isExp(RFRO)) add('/ro-reference', 'RO ' + RFRO[0] + ' | ' + (RFRO_TEXT[lang] || RFRO_TEXT.en)[0], t.roZone + ' ' + RFRO[1].join(', '), 'zone منطقة RO permit ' + RFRO[1].join(' '), 0);
     SRO.forEach(function (d) {
       if (dMs(d[3]) < todayMs()) return;
       add('/ro', t.roNo + ' ' + d[0], t.roZone + ' ' + d[1] + ' | ' + t.roEnd + ' ' + d[3], 'RO permit zone ' + d[1] + ' ' + d[0] + ' ' + d[3] + ' ' + d[4] + ' ' + allT('roZone') + ' ' + allT('roEnd'), 0, 'ro-zone|' + d[1]);
@@ -851,7 +861,8 @@
     var cur = r === '/tdp' ? '/ro' : (r === '/report' || r === '/observations') ? '/reporting' : r;
     menu.innerHTML = items.map(function (i) { var m = MENU[i[0]]; return '<a href="#' + i[0] + '"' + (i[0] === cur ? ' class="cur"' : '') + '><svg class="mi" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m.i + '</svg><span>' + esc(m.l[lang] || m.l.en) + '</span></a>'; }).join('');
     var body, sec = t.sections.filter(function (s) { return s[0] === r; })[0];
-    if (r === '/suggest') body = suggestPage(t);
+    if (r === '/ro-reference') body = roReference(t);
+    else if (r === '/suggest') body = suggestPage(t);
     else if (r === '/reporting') body = reportingPage(t);
     else if (r === '/report') body = report(t);
     else if (r === '/contact') body = contact(t);
@@ -864,7 +875,7 @@
     else if (r === '/quiz') body = window.HSEQuiz.page(lang);
     else if (sec) body = (r === '/tbt' ? tbt(t, sec) : section(t, sec));
     else body = home(t);
-    document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/reporting' || r === '/suggest' || r === '/contact' || r === '/maps' || r === '/quiz' || sec))); app.innerHTML = body; var _fh = app.querySelector('h1,h2'); if (_fh) { _fh.setAttribute('tabindex', '-1'); _fh.focus({ preventScroll: true }); } var _sk = document.getElementById('skip'); if (_sk) _sk.textContent = ({ en: 'Skip to main content', ar: 'تخط إلى المحتوى الرئيسي' })[lang] || 'Skip to main content'; startShow(); if (r === '/quiz') window.HSEQuiz.mount(lang);
+    document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/reporting' || r === '/suggest' || r === '/contact' || r === '/maps' || r === '/quiz' || r === '/ro-reference' || sec))); app.innerHTML = body; var _fh = app.querySelector('h1,h2'); if (_fh) { _fh.setAttribute('tabindex', '-1'); _fh.focus({ preventScroll: true }); } var _sk = document.getElementById('skip'); if (_sk) _sk.textContent = ({ en: 'Skip to main content', ar: 'تخط إلى المحتوى الرئيسي' })[lang] || 'Skip to main content'; startShow(); if (r === '/quiz') window.HSEQuiz.mount(lang);
     var ft = document.getElementById('foot'); ft.textContent = t.closing; var la = document.createElement('a'); la.href = S.linkedinUrl; la.target = '_blank'; la.rel = 'noopener'; la.setAttribute('aria-label', t.linkedin); la.title = t.linkedin; la.innerHTML = '<span class="fu">' + esc({ en: 'Follow us', ar: '\u062a\u0627\u0628\u0639\u0646\u0627' }[lang] || 'Follow us') + '</span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM11 9.6h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-3.9c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.2V18H11z"/></svg>'; la.className = 'foot-li'; ft.appendChild(la);
     var dq = document.getElementById('doc-q'); if (dq) dq.addEventListener('input', function () {
       var q = norm(dq.value).split(/\s+/).filter(Boolean), any = false;
