@@ -432,7 +432,11 @@
         useNote += '<p class="note">' + esc(EQID[lang][2]) + '</p>';
       }
       var extra = d[11], docLabel = extra ? (lang === 'ar' ? 'تقرير الفحص (PDF)' : 'Inspection report (PDF)') : t.docOpen;
-      if (/^istimara-.*\.jpe?g$/i.test(d[5])) docLabel = lang === 'ar' ? 'عرض الاستمارة الأصلية' : 'View original registration';
+      var docDownload = t.docDl;
+      if (/^istimara-.*\.jpe?g$/i.test(d[5])) {
+        docLabel = lang === 'ar' ? 'عرض الاستمارة الأصلية' : 'View original registration';
+        docDownload = lang === 'ar' ? 'تحميل الصورة الأصلية' : 'Download original image';
+      }
       if (extra) useNote += '<p class="note">' + esc(extra[lang] || extra.en) + '</p>';
       var tpc = d[8], incomplete = '';
       if (tpc) {
@@ -440,7 +444,7 @@
         incomplete = '<div class="note"><h4>' + esc(N[0]) + '</h4><p>' + esc(N[1]) + '</p><dl class="ro-det">' + tpc.map(function (v, i) { return '<div><dt>' + esc(N[i+2]) + '</dt><dd><bdi dir="ltr">' + esc(v) + '</bdi></dd></div>'; }).join('') + '</dl></div>';
       }
       return '<div class="ro-doc"><h3>' + esc(d[0]) + (d[1] ? ' <bdi dir="ltr">' + d[1] + '</bdi>' : '') + ' ' + badge + '</h3>' +
-        (d[5] ? '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(docLabel) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(t.docDl) + '</a> ' + shareBtn(f, d[0] + (d[1] ? ' ' + d[1] : '')) : '') +
+        (d[5] ? '<a class="btn" href="' + f + '" target="_blank" rel="noopener">' + esc(docLabel) + '</a> <a class="btn alt" href="' + f + '" download>' + esc(docDownload) + '</a> ' + shareBtn(f, d[0] + (d[1] ? ' ' + d[1] : '')) : '') +
         (extra ? ' <a class="btn alt" href="assets/' + extra.f + '" target="_blank" rel="noopener">' + esc(lang === 'ar' ? 'الاستمارة المجددة (PDF)' : 'Renewed registration (PDF)') + '</a>' : '') +
         '<dl class="ro-det">' + rows + '</dl>' + useNote + incomplete + eqOpBlock(d) + '</div>';
     }).join('');
