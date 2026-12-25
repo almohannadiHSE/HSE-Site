@@ -278,6 +278,7 @@
   }
   /* Equipment certificates & licences (Ali, 1 Dec): own section, RO-style search by plate number + All/Valid/Expiring soon/Expired chips. Expired machines stay listed and their PDFs stay on site until a replacement is uploaded (equipment rule, differs from RO). Dates ISO; status = nearest expiry of the dates a machine has. */
   var EQD = [
+    ['Road maintenance vehicle SINOTRUK HOHAN N5G (2020)', '135250', '2027-09-14', '2027-09-14', '', 'istimara-135250.jpg', '', { en: 'Registration renewed on 2026-09-20. Insurance expiry is as printed on the registration; no separate policy was supplied.', ar: 'جددت الاستمارة بتاريخ 2026-09-20. تاريخ انتهاء التأمين كما هو مطبوع على الاستمارة؛ لم ترفق وثيقة تأمين منفصلة.' }],
     ['Hand plate compactor (Husqvarna LFV100) | PLC-026 | HIM 29786-26-C11 | S/N 202527100339', '', '', '', '','fitness-compactor-plc026-c11.pdf', '', null, ['HIM 29786-26-C11', '2026-07-05', '2027-07-04'], null, 'PLC-026'],
     ['Double drum roller BOMAG BW 90 SL-5', '81211', '2027-10-17', '2027-10-17', '', 'istimara-81211-redacted.pdf', '', { en: 'The attached PDF is the registration only. The machine is not designated for travel on paved roads. Roller operation is covered by the third-party operator card below; the driving licence authorizes Excavator only.', ar: 'الملف المرفق هو الاستمارة فقط. المعدة غير مخصصة للسير على الطرق المعبدة. تشغيل الرولر مغطى ببطاقة المشغل الخارجية أدناه، ورخصة القيادة مصرحة للحفار فقط.' }, ['HIM 31124-26-C1', '2026-10-27', '2027-10-26']],
     ['Gasoline generator (Honda EZ 6500CXS) | HIM 31549-26-C9 | S/N GCBBH-1326915', '', '', '', '2027-11-25', 'fitness-him-31549-26-c9.pdf'],
@@ -431,6 +432,7 @@
         useNote += '<p class="note">' + esc(EQID[lang][2]) + '</p>';
       }
       var extra = d[11], docLabel = extra ? (lang === 'ar' ? 'تقرير الفحص (PDF)' : 'Inspection report (PDF)') : t.docOpen;
+      if (/^istimara-.*\.jpe?g$/i.test(d[5])) docLabel = lang === 'ar' ? 'عرض الاستمارة الأصلية' : 'View original registration';
       if (extra) useNote += '<p class="note">' + esc(extra[lang] || extra.en) + '</p>';
       var tpc = d[8], incomplete = '';
       if (tpc) {

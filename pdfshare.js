@@ -1,4 +1,4 @@
-/* Share a PDF as a file where the device allows it, else its link. */
+/* Share a document as a file where the device allows it, else its link. */
 (function () {
   var M = { en: ['Link copied', 'Could not share'], ar: ['\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637', '\u062a\u0639\u0630\u0631\u062a \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629'] };
   
@@ -19,7 +19,7 @@
     if (!(navigator.canShare && navigator.share && window.File)) { link(url, title); return; }
     b.disabled = true;
     fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (bl) {
-      var f = new File([bl], name, { type: 'application/pdf' });
+      var f = new File([bl], name, { type: /\.jpe?g$/i.test(name) ? 'image/jpeg' : 'application/pdf' });
       if (!navigator.canShare({ files: [f] })) throw 1;
       return navigator.share({ files: [f], title: title }).catch(function (er) { if (er && er.name === 'AbortError') return; throw er; });
     }).catch(function () { return link(url, title); }).then(function () { b.disabled = false; }, function () { b.disabled = false; });
