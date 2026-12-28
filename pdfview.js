@@ -1,4 +1,4 @@
-/* In-app PDF viewer (v289). A .pdf link is the phone's decision: the installed app (PWA), in-app browsers and
+/* In-app PDF viewer (v290). A .pdf link is the phone's decision: the installed app (PWA), in-app browsers and
    some phones download it instead of showing it. This opens the file inside the site, so a permit is read, not saved.
    pdf.js is loaded the first time a document is opened, never on page load. Pages are drawn as they scroll into
    view, so a long scan opens at page one instead of waiting for the whole file. Every open button keeps its href,
@@ -92,6 +92,14 @@
           box.appendChild(d);
           held.push(d);
         }
+        function upd() {
+          if (!cnt || !root) return;
+          var bt = box.getBoundingClientRect().top, k = 1;
+          for (var i = 0; i < held.length; i++) { if (held[i].getBoundingClientRect().top - bt <= 60) k = i + 1; else break; }
+          cnt.textContent = L().pg + ' ' + k + ' ' + L().of + ' ' + n;
+        }
+        var tmr = null;
+        box.addEventListener('scroll', function () { if (tmr) return; tmr = setTimeout(function () { tmr = null; upd(); }, 120); }, { passive: true });
         function paint(d) {
           if (!d || d.dataset.done || !root) return;
           d.dataset.done = '1';
@@ -104,7 +112,7 @@
               d.style.height = '';
               d.innerHTML = '';
               d.appendChild(c);
-              if (cnt) cnt.textContent = L().pg + ' ' + d.dataset.p + ' ' + L().of + ' ' + n;
+              upd();
             });
           }).catch(function () { d.dataset.done = ''; });
         }
