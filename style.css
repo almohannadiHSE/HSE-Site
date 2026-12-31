@@ -765,3 +765,19 @@ html.pdfv-on, html.pdfv-on body { overflow:hidden; }
 .pdfv-p { margin:0 auto 8px; max-width:1000px; }
 .pdfv-c { display:block; width:100%; height:auto; background:#fff; border-radius:4px; box-shadow:0 2px 10px rgba(0,0,0,.4); }
 @media (min-width:760px) { .pdfv-body { padding:14px; } .pdfv-p { margin-bottom:14px; } }
+
+/* v297 expired documents alert */
+.op-alert { margin:10px 14px 0; padding:10px 12px; border-radius:12px; background:#fdecea; border:1px solid #f3c2bc; color:#7f1d1d; font-size:13.5px; line-height:1.45; }
+.op-alert-row { display:flex; align-items:flex-start; gap:10px; }
+.op-alert-row p { margin:0; flex:1; }
+.op-alert-show { background:none; border:1px solid #e3b1aa; color:#7f1d1d; font:inherit; font-size:12.5px; font-weight:700; border-radius:999px; padding:5px 10px; cursor:pointer; white-space:nowrap; }
+.op-alert-x { background:none; border:0; color:#7f1d1d; font-size:20px; line-height:1; padding:0 2px; cursor:pointer; }
+.op-alert-list { margin:8px 0 0; padding:0; list-style:none; max-height:45vh; overflow:auto; border-top:1px solid #f3c2bc; }
+.op-alert-list li { margin:0; padding:6px 0; border-bottom:1px solid #f7d9d5; }
+.op-alert-list a { color:#7f1d1d; text-decoration:none; display:block; }
+.op-alert-list li:last-child { border-bottom:0; }
+html.dark .op-alert { background:#3a1f1d; border-color:#7f2f28; color:#ffb4ad; }
+html.dark .op-alert-show, html.dark .op-alert-x, html.dark .op-alert-list a { color:#ffb4ad; }
+html.dark .op-alert-show { border-color:#7f2f28; }
+html.dark .op-alert-list { border-top-color:#7f2f28; }
+html.dark .op-alert-list li { border-bottom-color:#5a2a25; }

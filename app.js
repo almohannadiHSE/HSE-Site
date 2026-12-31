@@ -185,7 +185,7 @@
     if (s[0] === '/equipment') {
       return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2]) + '</p>' +
         '<div id="eq-sec"><div id="eq-part"><label class="zsrch"><span>' + esc(EQL[lang] || EQL.en) + '</span><input type="search" id="eq-plate" autocomplete="off" placeholder="' + esc(EQPH[lang] || EQPH.en) + '"></label>' + eqChips() +
-        '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
+        '<h3 class="subh">' + esc(EQH[lang] || EQH.en) + expBadge(EQD.filter(function (d) { return eqDates(d).some(function (x) { return eqMs(x) < todayMs(); }); }).length) + '</h3><div id="eq-list">' + eqCards(t, '') + '</div></div><div id="op-part"><h3 class="subh subh-op">' + esc(OPH[lang] || OPH.en) + expBadge(opExpiredCount()) + '</h3><label class="zsrch"><span>' + esc(OPL[lang] || OPL.en) + '</span><input type="search" id="op-q" autocomplete="off" placeholder="' + esc(OPP[lang] || OPP.en) + '"></label>' + opChips() + '<div id="op-list">' + opCards(t, '') + '</div></div></div></section>';
     }
     if (s[0] === '/photos') return '<section class="blk"><p class="label">' + esc(t.team) + '</p><h2>' + esc(s[1]) + '</h2><p>' + esc(t.photosIntro) + '</p><div class="gal">' +
       S.slides.map(function (src, n) { return '<figure><img src="' + src + '?v=256" alt="' + esc(capOf(src) || (t.photoAlt + ' ' + (n + 1))) + '" loading="lazy" data-zoom="' + src + '?v=256">' + (capOf(src) ? '<figcaption>' + esc(capOf(src)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
@@ -529,6 +529,84 @@
     if (!need) return '';
     return need.indexOf(d[7]) > -1 ? 'ok' : 'bad';
   }
+
+  /* Expired documents alert (Ali, 31 Dec 2026): everything expired that stays on the site - equipment
+     certificates, istimaras, insurance, fitness, operator licences, operator cards and assessments. ROs are not
+     included: they are removed the day after expiry. One compact line at the top of every page with a list he can
+     open, driven by the same dates the sections use, so it clears itself when a renewal is filed. Dismissal is
+     remembered for that exact set of expiries only. */
+  var OPAW = {
+    ist: { en: 'istimara', ar: '\u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0629' },
+    ins: { en: 'insurance', ar: '\u0627\u0644\u062a\u0623\u0645\u064a\u0646' },
+    fit: { en: 'fitness certificate', ar: '\u0634\u0647\u0627\u062f\u0629 \u0627\u0644\u0644\u064a\u0627\u0642\u0629' },
+    card: { en: 'operator card', ar: '\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0634\u063a\u0644' },
+    lic: { en: 'driving licence', ar: '\u0631\u062e\u0635\u0629 \u0627\u0644\u0642\u064a\u0627\u062f\u0629' },
+    ass: { en: 'operator assessment', ar: '\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u0634\u063a\u0644' }
+  };
+  var OPA = {
+    en: { pre: 'Expired:', docs: function (n) { return n + (n === 1 ? ' document' : ' documents'); }, show: 'Show list', hide: 'Hide list', view: 'Open equipment', close: 'Dismiss alert' },
+    ar: { pre: '\u0645\u0646\u062a\u0647\u064a \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629:', docs: function (n) { return n + ' \u0645\u0633\u062a\u0646\u062f'; }, show: '\u0639\u0631\u0636 \u0627\u0644\u0642\u0627\u0626\u0645\u0629', hide: '\u0625\u062e\u0641\u0627\u0621 \u0627\u0644\u0642\u0627\u0626\u0645\u0629', view: '\u0641\u062a\u062d \u0627\u0644\u0645\u0639\u062f\u0627\u062a', close: '\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u062a\u0646\u0628\u064a\u0647' }
+  };
+  var EXPW = { en: 'expired', ar: '\u0645\u0646\u062a\u0647\u064a' };
+  function shortName(x) { return String(x).split('|')[0].trim(); }
+  function expBadge(n) { return n ? ' <span class="ro-bdg r">' + n + ' ' + esc(EXPW[lang] || EXPW.en) + '</span>' : ''; }
+  function expiredDocs() {
+    var out = [], seen = {};
+    function push(sec, n, w, d) { var k = sec + '|' + n + '|' + w.en + '|' + d; if (seen[k]) return; seen[k] = 1; out.push({ sec: sec, n: n, w: w, d: d }); }
+    EQD.forEach(function (d) {
+      [[2, OPAW.ist], [3, OPAW.ins], [4, OPAW.fit]].forEach(function (p) {
+        var v = d[p[0]];
+        if (v && eqMs(v) < todayMs()) push('eq', shortName(d[0]), p[1], v);
+      });
+    });
+    Object.keys(EQOP).forEach(function (k) {
+      var o = EQOP[k];
+      if (o.ce && eqMs(o.ce) < todayMs()) push('op', o.n, OPAW.card, o.ce);
+      if (o.le && eqMs(o.le) < todayMs()) push('op', o.n, OPAW.lic, o.le);
+    });
+    OPD.forEach(function (d) {
+      if (d[2] && eqMs(d[2]) < todayMs()) push('op', d[0], OPAW.lic, d[2]);
+      if (d[3] && eqMs(d[3]) < todayMs()) push('op', d[0], OPAW.ass, d[3]);
+      if (d[6] && d[6].expiry && eqMs(d[6].expiry) < todayMs()) push('op', d[0], OPAW.card, d[6].expiry);
+    });
+    out.sort(function (a, b) { return eqMs(b.d) - eqMs(a.d); });
+    return out;
+  }
+  function opExpiredCount() {
+    var seen = {}, n = 0;
+    expiredDocs().forEach(function (x) { if (x.sec === 'op' && !seen[x.n]) { seen[x.n] = 1; n++; } });
+    return n;
+  }
+  function opAlert() {
+    var L = expiredDocs(); if (!L.length) return '';
+    var sig = L.length + '|' + L[0].d + '|' + L[0].n;
+    var off = '';
+    try { off = localStorage.getItem('op-alert-off') || ''; } catch (err) { off = ''; }
+    if (off === sig) return '';
+    var t = OPA[lang] || OPA.en, f = L[0];
+    var txt = t.pre + ' ' + t.docs(L.length) + ' \u2014 ' + f.n + ', ' + (f.w[lang] || f.w.en) + ' ' + f.d;
+    var rows = L.map(function (x) { return '<li><a href="#/equipment">' + esc(x.n) + ' \u2014 ' + esc(x.w[lang] || x.w.en) + ' <bdi dir="ltr">' + esc(x.d) + '</bdi></a></li>'; }).join('');
+    return '<div class="op-alert" id="op-alert" role="status"><div class="op-alert-row"><p>' + esc(txt) + '</p>' +
+      '<button type="button" class="op-alert-show" id="op-alert-show" aria-expanded="false" aria-controls="op-alert-list">' + esc(t.show) + '</button>' +
+      '<button type="button" class="op-alert-x" id="op-alert-x" data-sig="' + esc(sig) + '" aria-label="' + esc(t.close) + '">&times;</button></div>' +
+      '<ul class="op-alert-list" id="op-alert-list" hidden>' + rows + '</ul></div>';
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest) return;
+    var sh = e.target.closest('#op-alert-show');
+    if (sh) {
+      var ul = document.getElementById('op-alert-list'); if (!ul) return;
+      var t = OPA[lang] || OPA.en, open = ul.hasAttribute('hidden');
+      if (open) ul.removeAttribute('hidden'); else ul.setAttribute('hidden', '');
+      sh.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sh.textContent = open ? t.hide : t.show;
+      return;
+    }
+    var x = e.target.closest('#op-alert-x');
+    if (!x) return;
+    var el = document.getElementById('op-alert'); if (el && el.parentNode) el.parentNode.removeChild(el);
+    try { localStorage.setItem('op-alert-off', x.getAttribute('data-sig') || '1'); } catch (err) {}
+  });
   
   function opDates(d) { return [d[2], d[3]].filter(Boolean); }
   function opNear(d) { return Math.min.apply(null, opDates(d).map(eqMs)); }
@@ -922,7 +1000,7 @@
     else if (r === '/quiz') body = window.HSEQuiz.page(lang);
     else if (sec) body = (r === '/tbt' ? tbt(t, sec) : section(t, sec));
     else body = home(t);
-    document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/reporting' || r === '/suggest' || r === '/contact' || r === '/maps' || r === '/quiz' || r === '/ro-reference' || sec))); app.innerHTML = body; var _fh = app.querySelector('h1,h2'); if (_fh) { _fh.setAttribute('tabindex', '-1'); _fh.focus({ preventScroll: true }); } var _sk = document.getElementById('skip'); if (_sk) _sk.textContent = ({ en: 'Skip to main content', ar: 'تخط إلى المحتوى الرئيسي' })[lang] || 'Skip to main content'; startShow(); if (r === '/quiz') window.HSEQuiz.mount(lang);
+    document.body.classList.toggle('is-home', body === undefined ? false : (!(r === '/report' || r === '/reporting' || r === '/suggest' || r === '/contact' || r === '/maps' || r === '/quiz' || r === '/ro-reference' || sec))); app.innerHTML = opAlert() + (body || ''); var _fh = app.querySelector('h1,h2'); if (_fh) { _fh.setAttribute('tabindex', '-1'); _fh.focus({ preventScroll: true }); } var _sk = document.getElementById('skip'); if (_sk) _sk.textContent = ({ en: 'Skip to main content', ar: 'تخط إلى المحتوى الرئيسي' })[lang] || 'Skip to main content'; startShow(); if (r === '/quiz') window.HSEQuiz.mount(lang);
     var ft = document.getElementById('foot'); ft.textContent = t.closing; var la = document.createElement('a'); la.href = S.linkedinUrl; la.target = '_blank'; la.rel = 'noopener'; la.setAttribute('aria-label', t.linkedin); la.title = t.linkedin; la.innerHTML = '<span class="fu">' + esc({ en: 'Follow us', ar: '\u062a\u0627\u0628\u0639\u0646\u0627' }[lang] || 'Follow us') + '</span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM11 9.6h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-3.9c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.2V18H11z"/></svg>'; la.className = 'foot-li'; ft.appendChild(la);
     var dq = document.getElementById('doc-q'); if (dq) dq.addEventListener('input', function () {
       var q = norm(dq.value).split(/\s+/).filter(Boolean), any = false;
