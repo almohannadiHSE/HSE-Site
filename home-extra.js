@@ -71,7 +71,9 @@
   }
   window.__homeExtra = function (lang) {
     var X = HX[lang] || HX.en; X.__lang = HX[lang] ? lang : 'en'; var svg = function (p) { return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
-    var hero = '<section class="hhero"><div class="hhero-in"><h2>' + esc(X.h) + '</h2><span class="hhero-bar"></span><p>' + esc(X.s) + '</p></div></section>';
+    /* v294 (Ali, 31 Dec 2026): the photo sits above the welcome text, so the title never covers the team's faces */
+    var ALT = lang === 'ar' ? '\u0641\u0631\u064a\u0642 MRTC AKTOR JV \u0639\u0646\u062f \u0645\u0644\u064a\u0648\u0646 \u0633\u0627\u0639\u0629 \u0639\u0645\u0644 \u0622\u0645\u0646\u0629' : 'The MRTC AKTOR JV team at the one million safe man-hours milestone';
+    var hero = '<section class="hhero"><img class="hhero-ph" src="assets/photo-million-manhours.jpg?v=294" alt="' + esc(ALT) + '" width="1280" height="720" decoding="async"><div class="hhero-in"><h2>' + esc(X.h) + '</h2><span class="hhero-bar"></span><p>' + esc(X.s) + '</p></div></section>';
     var com = '<section class="hsec"><h2 class="hsec-h">' + esc(X.ct) + '</h2><div class="hcom">' + X.c.map(function (c, i) { var tag = c[2] ? 'a' : 'div'; return '<' + tag + ' class="hc' + (i === 4 ? ' hc-emg' : '') + '"' + (c[2] ? ' href="#' + c[2] + '"' : '') + '><span class="hc-i">' + svg(IC[i]) + '</span><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span>' + (i === 4 ? tels(X) : '') + '</' + tag + '>'; }).join('') + '</div></section>';
     var pri = '<section class="hsec"><h2 class="hsec-h">' + esc(X.pt) + '</h2><div class="hpri">' + X.p.map(function (p, i) { return '<a class="hp" href="#/plan-principle-' + (i + 1) + '"><span class="hp-n" dir="ltr">' + (i + 1) + '</span><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></a>'; }).join('') + '</div></section>';
     /* v176: intro video section removed from home per Ali (12:06 1-Dec); video stays via header play button (app.js overlay) */

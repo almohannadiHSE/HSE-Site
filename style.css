@@ -390,9 +390,11 @@ html.dark .ban .label { color:#8fb3e0; }
 #splash h2 { animation:spUp .4s .25s ease forwards; }
 #splash p { animation:spUp .4s .45s ease forwards; }
 /* v93 home hero, commitments, principles */
-.hhero { position:relative; margin:0; background:linear-gradient(rgba(10,30,60,.45),rgba(10,30,60,.82)),url(assets/photo-million-manhours.jpg) center/cover no-repeat; color:#fff; text-align:center; padding:34px 18px 30px; }
-.hhero-in { max-width:560px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:10px; }
-.hhero h2 { margin:0; color:#fff; font-size:27px; line-height:1.25; text-transform:none; letter-spacing:0; }
+/* v294 (Ali, 31 Dec 2026): the welcome text sits under the photo instead of on it, so it never covers the team's faces */
+.hhero { position:relative; margin:0; background:#1b3f6e; color:#fff; text-align:center; padding:0; }
+.hhero-ph { display:block; width:100%; height:200px; object-fit:cover; object-position:center 65%; }
+.hhero-in { max-width:560px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 18px 18px; }
+.hhero h2 { margin:0; color:#fff; font-size:23px; line-height:1.25; text-transform:none; letter-spacing:0; }
 html.dark .hhero h2 { color:#fff; } /* color-only pairing so the 760px font-size:40px media rule still applies in dark; !important removed v169 */
 .hhero-bar { width:56px; height:4px; border-radius:2px; background:linear-gradient(90deg,#ff9a3c,#ffc83d); }
 .hhero p { margin:0; color:#e3eefc; font-size:15px; line-height:1.4; }
@@ -421,7 +423,7 @@ html[dir="rtl"] .hatt-go svg { transform:scaleX(-1); }
 .hp { position:relative; overflow:hidden; display:flex; flex-direction:column; gap:6px; padding:14px 12px; border-radius:14px; color:#e3eefc; font-size:14px; line-height:1.4; background:radial-gradient(120% 140% at 85% 0%,#2a5a96 0%,#1b3f6e 55%,#0f2748 100%); }
 .hp b { color:#fff; font-size:16px; }
 .hp-n { width:34px; height:34px; border-radius:50%; border:2px solid #ffb347; color:#ffc83d; display:flex; align-items:center; justify-content:center; font-weight:700; }
-@media (min-width:760px) { .hcom { grid-template-columns:repeat(5,1fr); } .hcom > :last-child:nth-child(odd) { grid-column:auto; } .hpri { grid-template-columns:repeat(4,1fr); } .hhero { padding:60px 24px 54px; } .hhero h2 { font-size:40px; } .hhero p { font-size:19px; } }
+@media (min-width:760px) { .hcom { grid-template-columns:repeat(5,1fr); } .hcom > :last-child:nth-child(odd) { grid-column:auto; } .hpri { grid-template-columns:repeat(4,1fr); } .hhero-ph { height:300px; object-position:center 32%; } .hhero-in { padding:22px 24px 26px; gap:12px; } .hhero h2 { font-size:34px; } .hhero p { font-size:18px; } }
 html.dark .hc { background:#1a2230; border-color:#2f3a4d; color:#aab4c3; } html.dark .hc b, html.dark .hsec-h { color:#cfe0f5; }
 html.dark .hp { background:#0c1a30; border:1px solid #2f3a4d; }
 /* v94 splash about 3s */
@@ -703,7 +705,7 @@ html.dark #emg-pop { background:#1a2230; color:#e8edf5; }
 * { box-shadow:none !important; text-shadow:none !important; }
 .hc, .dtile { border:1px solid var(--line) !important; }
 #emg-btn { border:1px solid rgba(0,0,0,.18); }
-.hhero { background:url(assets/hero-dark.jpg) center/cover no-repeat #1b3f6e !important; }
+.hhero { background:#1b3f6e !important; }
 .hhero-bar { background:#ff9a3c !important; }
 #splash { background:#1b3f6e !important; }
 .show-box .sl::before { filter:none !important; background:url(assets/blur/photo-million-manhours-dark.jpg) center/cover no-repeat !important; }
