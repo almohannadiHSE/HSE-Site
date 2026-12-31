@@ -781,3 +781,11 @@ html.dark .op-alert-show, html.dark .op-alert-x, html.dark .op-alert-list a { co
 html.dark .op-alert-show { border-color:#7f2f28; }
 html.dark .op-alert-list { border-top-color:#7f2f28; }
 html.dark .op-alert-list li { border-bottom-color:#5a2a25; }
+
+/* v298 alert row opens that exact card */
+.ro-doc.hit, .opbox.hit { outline:3px solid #c62828; outline-offset:2px; border-radius:10px; animation:hitPulse 2.6s ease-out; }
+@keyframes hitPulse { 0%,55% { outline-color:#c62828; } 100% { outline-color:rgba(198,40,40,0); } }
+html.dark .ro-doc.hit, html.dark .opbox.hit { outline-color:#ff8a80; }
+@keyframes hitPulseD { 0%,55% { outline-color:#ff8a80; } 100% { outline-color:rgba(255,138,128,0); } }
+html.dark .ro-doc.hit, html.dark .opbox.hit { animation-name:hitPulseD; }
+.ro-doc, .opbox { scroll-margin-top:calc(var(--stk,118px) + 10px); }

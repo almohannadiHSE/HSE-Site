@@ -552,22 +552,22 @@
   function expBadge(n) { return n ? ' <span class="ro-bdg r">' + n + ' ' + esc(EXPW[lang] || EXPW.en) + '</span>' : ''; }
   function expiredDocs() {
     var out = [], seen = {};
-    function push(sec, n, w, d) { var k = sec + '|' + n + '|' + w.en + '|' + d; if (seen[k]) return; seen[k] = 1; out.push({ sec: sec, n: n, w: w, d: d }); }
+    function push(sec, n, w, d, q) { var k = sec + '|' + n + '|' + w.en + '|' + d; if (seen[k]) return; seen[k] = 1; out.push({ sec: sec, n: n, w: w, d: d, q: q || '' }); }
     EQD.forEach(function (d) {
       [[2, OPAW.ist], [3, OPAW.ins], [4, OPAW.fit]].forEach(function (p) {
         var v = d[p[0]];
-        if (v && eqMs(v) < todayMs()) push('eq', shortName(d[0]), p[1], v);
+        if (v && eqMs(v) < todayMs()) push('eq', shortName(d[0]), p[1], v, 'eq-plate|' + (d[1] || d[0]));
       });
     });
     Object.keys(EQOP).forEach(function (k) {
       var o = EQOP[k];
-      if (o.ce && eqMs(o.ce) < todayMs()) push('op', o.n, OPAW.card, o.ce);
-      if (o.le && eqMs(o.le) < todayMs()) push('op', o.n, OPAW.lic, o.le);
+      if (o.ce && eqMs(o.ce) < todayMs()) push('op', o.n, OPAW.card, o.ce, 'eq-op|' + k);
+      if (o.le && eqMs(o.le) < todayMs()) push('op', o.n, OPAW.lic, o.le, 'eq-op|' + k);
     });
     OPD.forEach(function (d) {
-      if (d[2] && eqMs(d[2]) < todayMs()) push('op', d[0], OPAW.lic, d[2]);
-      if (d[3] && eqMs(d[3]) < todayMs()) push('op', d[0], OPAW.ass, d[3]);
-      if (d[6] && d[6].expiry && eqMs(d[6].expiry) < todayMs()) push('op', d[0], OPAW.card, d[6].expiry);
+      if (d[2] && eqMs(d[2]) < todayMs()) push('op', d[0], OPAW.lic, d[2], 'op-q|' + d[0]);
+      if (d[3] && eqMs(d[3]) < todayMs()) push('op', d[0], OPAW.ass, d[3], 'op-q|' + d[0]);
+      if (d[6] && d[6].expiry && eqMs(d[6].expiry) < todayMs()) push('op', d[0], OPAW.card, d[6].expiry, 'op-q|' + d[0]);
     });
     out.sort(function (a, b) { return eqMs(b.d) - eqMs(a.d); });
     return out;
@@ -585,7 +585,7 @@
     if (off === sig) return '';
     var t = OPA[lang] || OPA.en, f = L[0];
     var txt = t.pre + ' ' + t.docs(L.length) + ' \u2014 ' + f.n + ', ' + (f.w[lang] || f.w.en) + ' ' + f.d;
-    var rows = L.map(function (x) { return '<li><a href="#/equipment">' + esc(x.n) + ' \u2014 ' + esc(x.w[lang] || x.w.en) + ' <bdi dir="ltr">' + esc(x.d) + '</bdi></a></li>'; }).join('');
+    var rows = L.map(function (x) { return '<li><a href="#/equipment"' + (x.q ? ' data-q="' + esc(x.q) + '"' : '') + '>' + esc(x.n) + ' \u2014 ' + esc(x.w[lang] || x.w.en) + ' <bdi dir="ltr">' + esc(x.d) + '</bdi></a></li>'; }).join('');
     return '<div class="op-alert" id="op-alert" role="status"><div class="op-alert-row"><p>' + esc(txt) + '</p>' +
       '<button type="button" class="op-alert-show" id="op-alert-show" aria-expanded="false" aria-controls="op-alert-list">' + esc(t.show) + '</button>' +
       '<button type="button" class="op-alert-x" id="op-alert-x" data-sig="' + esc(sig) + '" aria-label="' + esc(t.close) + '">&times;</button></div>' +
@@ -593,6 +593,8 @@
   }
   document.addEventListener('click', function (e) {
     if (!e.target || !e.target.closest) return;
+    var ar = e.target.closest('#op-alert-list a[data-q]');
+    if (ar) { PRE = ar.getAttribute('data-q') || ''; eqF = 'all'; opF = 'all'; if (location.hash === '#/equipment') { render(); setTimeout(preApply, 0); } return; }
     var sh = e.target.closest('#op-alert-show');
     if (sh) {
       var ul = document.getElementById('op-alert-list'); if (!ul) return;
@@ -895,7 +897,22 @@
   }
   var srchEl = document.getElementById('srch'), srchIn = document.getElementById('srch-in'), srchRes = document.getElementById('srch-res'), srchBtn = document.getElementById('srch-btn');
   var PRE = '';
-  function preApply() { if (!PRE) return; var a = PRE.split('|'), el = document.getElementById(a[0]); PRE = ''; if (!el) return; el.value = a.slice(1).join('|'); el.dispatchEvent(new Event('input')); try { var tg = document.getElementById({ 'ro-zone': 'ro-list', 'eq-plate': 'eq-list', 'op-q': 'op-list', 'tdp-zone': 'tdp-list', 'doc-q': 'doc-groups' }[a[0]]) || el; tg.scrollIntoView({ block: 'start' }); } catch (e) {} }
+  function preApply() {
+    if (!PRE) return;
+    var a = PRE.split('|'), key = a[0], val = a.slice(1).join('|'); PRE = '';
+    var FIELD = { 'eq-op': 'eq-plate' }, LIST = { 'ro-zone': 'ro-list', 'eq-plate': 'eq-list', 'eq-op': 'eq-list', 'op-q': 'op-list', 'tdp-zone': 'tdp-list', 'doc-q': 'doc-groups' };
+    var el = document.getElementById(FIELD[key] || key); if (!el) return;
+    el.value = val; el.dispatchEvent(new Event('input'));
+    try {
+      var tg = document.getElementById(LIST[key]) || el;
+      var hit = key === 'eq-op' ? tg.querySelector('.opbox') : null, one = tg.querySelectorAll('.ro-doc');
+      if (!hit && one.length === 1) hit = one[0];
+      if (hit) hit.classList.add('hit');
+      var land = function () { try { (hit || tg).scrollIntoView({ block: 'start' }); } catch (e2) {} };
+      setTimeout(land, 80); setTimeout(land, 700);
+      if (hit) setTimeout(function () { hit.classList.remove('hit'); }, 2600);
+    } catch (e) {}
+  }
   var SHK = 'hse-sh', SHL = { en: ['Recent searches', 'Clear'], ar: ['\u0622\u062e\u0631 \u0639\u0645\u0644\u064a\u0627\u062a \u0627\u0644\u0628\u062d\u062b', '\u0645\u0633\u062d'] };
   function shGet() { try { var a = JSON.parse(localStorage.getItem(SHK) || '[]'); return Array.isArray(a) ? a.slice(0, 5) : []; } catch (e) { return []; } }
   function shAdd(v) {
