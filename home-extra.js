@@ -14,6 +14,23 @@
   var VT = {
     en: ['HSE introduction video', 'Close', ''], ar: ['\u0634\u0627\u0647\u062f: \u0627\u0644\u062a\u0639\u0631\u064a\u0641 \u0628\u0642\u0633\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629', '\u0625\u063a\u0644\u0627\u0642', '']
   };
+
+  /* v292 attendance check-in (Ali, 31 Dec 2026): one option on the home page that opens the Basma attendance system */
+  var ATT_URL = 'https://attendance.mlp-qa.com/new-flow';
+  var ATTL = {
+    en: ['Attendance', 'Basma attendance', 'Sign in with a selfie on the attendance system (opens in a new tab).', 'Open'],
+    ar: ['\u0627\u0644\u062d\u0636\u0648\u0631', '\u0628\u0635\u0645\u0629 \u0627\u0644\u062d\u0636\u0648\u0631', '\u0633\u062c\u0644 \u062d\u0636\u0648\u0631\u0643 \u0628\u0627\u0644\u0635\u0648\u0631\u0629 \u0639\u0644\u0649 \u0646\u0638\u0627\u0645 \u0627\u0644\u0628\u0635\u0645\u0629 (\u064a\u0641\u062a\u062d \u0641\u064a \u0646\u0627\u0641\u0630\u0629 \u062c\u062f\u064a\u062f\u0629).', '\u0627\u0641\u062a\u062d']
+  };
+  function attSection(lang) {
+    var A = ATTL[lang] || ATTL.en;
+    var face = '<path d="M4 8.5V6a2 2 0 012-2h2.5M15.5 4H18a2 2 0 012 2v2.5M20 15.5V18a2 2 0 01-2 2h-2.5M8.5 20H6a2 2 0 01-2-2v-2.5"/><circle cx="12" cy="10.8" r="2.9"/><path d="M6.8 18c.9-2.1 2.9-3.2 5.2-3.2s4.3 1.1 5.2 3.2"/>';
+    var arrow = '<path d="M5 12h13M13 7l5 5-5 5"/>';
+    return '<section class="hsec hatt" id="home-att"><h2 class="hsec-h">' + esc(A[0]) + '</h2>' +
+      '<a class="hatt-c" href="' + ATT_URL + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="hc-i"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + face + '</svg></span>' +
+      '<span class="hatt-tx"><b>' + esc(A[1]) + '</b><span>' + esc(A[2]) + '</span></span>' +
+      '<span class="hatt-go">' + esc(A[3]) + '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + arrow + '</svg></span></a></section>';
+  }
   
   window.__videoSection = function (lang) {
     var l = VT[lang] || VT.en, s = { v: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '.mp4?v=256', p: 'assets/video-' + (lang === 'ar' ? 'ar' : 'en') + '-poster.jpg?v=256' };
@@ -58,6 +75,6 @@
     var com = '<section class="hsec"><h2 class="hsec-h">' + esc(X.ct) + '</h2><div class="hcom">' + X.c.map(function (c, i) { var tag = c[2] ? 'a' : 'div'; return '<' + tag + ' class="hc' + (i === 4 ? ' hc-emg' : '') + '"' + (c[2] ? ' href="#' + c[2] + '"' : '') + '><span class="hc-i">' + svg(IC[i]) + '</span><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span>' + (i === 4 ? tels(X) : '') + '</' + tag + '>'; }).join('') + '</div></section>';
     var pri = '<section class="hsec"><h2 class="hsec-h">' + esc(X.pt) + '</h2><div class="hpri">' + X.p.map(function (p, i) { return '<a class="hp" href="#/plan-principle-' + (i + 1) + '"><span class="hp-n" dir="ltr">' + (i + 1) + '</span><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></a>'; }).join('') + '</div></section>';
     /* v176: intro video section removed from home per Ali (12:06 1-Dec); video stays via header play button (app.js overlay) */
-    return { hero: hero, dash: dashSection(lang), rest: com + pri };
+    return { hero: hero, dash: dashSection(lang), rest: attSection(lang) + com + pri };
   };
 })();
