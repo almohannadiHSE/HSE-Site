@@ -366,7 +366,7 @@
   
   var EQT = { en: ['Plate', 'Istimara', 'Insurance', 'Fitness', 'Inspection', 'Operator'], ar: ['\u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u062d\u0629', '\u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0629', '\u0627\u0644\u062a\u0623\u0645\u064a\u0646', '\u0627\u0644\u0644\u064a\u0627\u0642\u0629', '\u0627\u0644\u0641\u062d\u0635', '\u0627\u0644\u0645\u0634\u063a\u0644'] };
   /* equipment plate -> verified operator details. Record only confirmed assignments and fields; never infer a missing expiry. */
-  var EQOP = { '74831': { n: 'Masahid Kaleem Muslim Khan', training: { en: 'Roller Operator', ar: 'مشغل دكاك' }, c: 'TRG20A2025-12194', ce: '2026-12-24', le: '2030-10-06', ci: 'op-74831-card.jpg', li: 'op-74831-licence.jpg', x: [['op-74831-card-back.jpg', 'Operator card, back (image)', 'بطاقة المشغل - الخلف (صورة)'], ['op-74831-licence-back.jpg', 'Driving licence, back (image)', 'رخصة القيادة - الخلف (صورة)']] }, '69423': { n: 'Mohammad Sheikh Farid', le: '2031-05-03', note: { en: 'PTR (pneumatic tyre roller) operator assessment completed on 2026-12-26 under TÜV work order for ID 28705036386. The TÜV operator card has not been issued yet; it will be added when it arrives.', ar: 'تم تقييم مشغل PTR (دكاك الإطارات الهوائية) بتاريخ 2026-12-26 بموجب أمر عمل TÜV للرقم 28705036386. لم تصدر بطاقة المشغل من TÜV بعد، وستضاف عند وصولها.' }, li: 'op-69423-licence.jpg', x: [['op-69423-qid.jpg', 'Residency permit (QID), front (image)', 'بطاقة الإقامة - الوجه (صورة)'], ['op-69423-qid-back.jpg', 'Residency permit, back (image)', 'بطاقة الإقامة - الخلف (صورة)'], ['op-69423-licence-back.jpg', 'Driving licence, back (image)', 'رخصة القيادة - الخلف (صورة)'], ['op-69423-ptr-assessment.jpg', 'PTR operator assessment, TÜV work order 2026-12-26 (photo)', 'تقييم مشغل PTR، أمر عمل TÜV بتاريخ 2026-12-26 (صورة)']] }, '78547': { n: 'Nurul Haque M. Haque', training: { en: 'Asphalt Paver Operator', ar: 'مشغل فرادة الأسفلت' }, ce: '2027-11-25', le: '2028-06-26' }, '69754': { n: 'Nurul Haque M. Haque', training: { en: 'Roller Operator', ar: 'مشغل رولر' }, ce: '2027-11-25', le: '2028-06-26' }, '80520': { n: 'Gurmeet Singh C. Singh', training: { en: 'Roller Operator', ar: 'مشغل دكاك' }, ce: '2027-05-03', le: '2029-03-12', licenceClass: { en: 'Excavator', ar: 'حفار' }, licenceNote: { en: 'The licence shown is marked Excavator. It does not verify roller authorization.', ar: 'الفئة المحددة في الرخصة هي حفار. هذه الرخصة لا تثبت تصريح تشغيل الدكاك.' } }, '80777': { n: 'Alaudin Dhuniya', training: { en: 'Excavator Operator', ar: 'مشغل حفار' }, ce: '2027-05-03', le: '2028-10-07' }, '80327': { n: 'Abdul Auwal Musalman', ce: '2027-05-03', le: '2030-02-04', ci: 'op-80327-card-extract.jpg', li: 'op-80327-driving-extract.jpg' }, '81211': { n: 'Gurmeet Singh C. Singh', c: 'HIM 29068-26-C5', ce: '2027-05-03', le: '2029-03-12', ci: 'op-81211-card.jpg', li: 'op-81211-licence.jpg', x: [['op-81211-card-back.jpg', 'Operator card, back (image)', 'بطاقة المشغل - الخلف (صورة)'], ['op-81211-licence-back.jpg', 'Driving licence, back (image)', 'رخصة القيادة - الخلف (صورة)']] }, '103064': { n: 'Lalit Bahadur Shrestha', le: '2027-05-09', li: 'op-tma-103064-licence-extract.jpg' }, '188589': { n: 'Sher Bahader F. Khan', le: '2031-06-20', li: 'op-sher-licence.jpg', x: [['op-sher-residency.jpg', 'Residency permit (image)', '\u0631\u062e\u0635\u0629 \u0627\u0644\u0625\u0642\u0627\u0645\u0629 (\u0635\u0648\u0631\u0629)'], ['op-sher-passport.jpg', 'Residency permit, back (image)', '\u0627\u0644\u0625\u0642\u0627\u0645\u0629 - \u0627\u0644\u062e\u0644\u0641 (\u0635\u0648\u0631\u0629)']] }, '103048': { n: 'Ram Prasad Chaudhary', c: 'HIM 28848-26-C5', ce: '2027-04-15', le: '2028-10-25', ci: 'op-ram-prasad-card.jpg', li: 'op-ram-prasad-licence.jpg' } };
+  var EQOP = { '74831': { n: 'Masahid Kaleem Muslim Khan', training: { en: 'Roller Operator', ar: 'مشغل دكاك' }, licenceClass: { en: 'Loader', ar: 'شويل' }, licenceNote: { en: 'The licence is stamped Loader. Under the licence-category mapping, Loader does not cover Roller; roller authorization rests on the TÜV roller operator card TRG20A2025-12194.', ar: 'الرخصة مختومة بفئة شويل. وفق جدول فئات الرخصة، فئة شويل لا تغطي الدكاك؛ تصريح تشغيل الدكاك مستند إلى بطاقة مشغل الرولر من TÜV رقم TRG20A2025-12194.' }, c: 'TRG20A2025-12194', ce: '2026-12-24', le: '2030-10-06', ci: 'op-74831-card.jpg', li: 'op-74831-licence.jpg', x: [['op-74831-card-back.jpg', 'Operator card, back (image)', 'بطاقة المشغل - الخلف (صورة)'], ['op-74831-licence-back.jpg', 'Driving licence, back (image)', 'رخصة القيادة - الخلف (صورة)']] }, '69423': { n: 'Mohammad Sheikh Farid', le: '2031-05-03', note: { en: 'PTR (pneumatic tyre roller) operator assessment completed on 2026-12-26 under TÜV work order for ID 28705036386. The TÜV operator card has not been issued yet; it will be added when it arrives.', ar: 'تم تقييم مشغل PTR (دكاك الإطارات الهوائية) بتاريخ 2026-12-26 بموجب أمر عمل TÜV للرقم 28705036386. لم تصدر بطاقة المشغل من TÜV بعد، وستضاف عند وصولها.' }, li: 'op-69423-licence.jpg', x: [['op-69423-qid.jpg', 'Residency permit (QID), front (image)', 'بطاقة الإقامة - الوجه (صورة)'], ['op-69423-qid-back.jpg', 'Residency permit, back (image)', 'بطاقة الإقامة - الخلف (صورة)'], ['op-69423-licence-back.jpg', 'Driving licence, back (image)', 'رخصة القيادة - الخلف (صورة)'], ['op-69423-ptr-assessment.jpg', 'PTR operator assessment, TÜV work order 2026-12-26 (photo)', 'تقييم مشغل PTR، أمر عمل TÜV بتاريخ 2026-12-26 (صورة)']] }, '78547': { n: 'Nurul Haque M. Haque', training: { en: 'Asphalt Paver Operator', ar: 'مشغل فرادة الأسفلت' }, ce: '2027-11-25', le: '2028-06-26' }, '69754': { n: 'Nurul Haque M. Haque', training: { en: 'Roller Operator', ar: 'مشغل رولر' }, ce: '2027-11-25', le: '2028-06-26' }, '80520': { n: 'Gurmeet Singh C. Singh', training: { en: 'Roller Operator', ar: 'مشغل دكاك' }, ce: '2027-05-03', le: '2029-03-12', licenceClass: { en: 'Excavator', ar: 'حفار' }, licenceNote: { en: 'The licence is stamped Excavator. Under the licence-category mapping, Excavator covers Roller operation.', ar: 'الرخصة مختومة بفئة حفار. وفق جدول فئات الرخصة، فئة حفار تغطي تشغيل الدكاك.' } }, '80777': { n: 'Alaudin Dhuniya', training: { en: 'Excavator Operator', ar: 'مشغل حفار' }, ce: '2027-05-03', le: '2028-10-07' }, '80327': { n: 'Abdul Auwal Musalman', ce: '2027-05-03', le: '2030-02-04', ci: 'op-80327-card-extract.jpg', li: 'op-80327-driving-extract.jpg' }, '81211': { n: 'Gurmeet Singh C. Singh', c: 'HIM 29068-26-C5', ce: '2027-05-03', le: '2029-03-12', ci: 'op-81211-card.jpg', li: 'op-81211-licence.jpg', x: [['op-81211-card-back.jpg', 'Operator card, back (image)', 'بطاقة المشغل - الخلف (صورة)'], ['op-81211-licence-back.jpg', 'Driving licence, back (image)', 'رخصة القيادة - الخلف (صورة)']] }, '103064': { n: 'Lalit Bahadur Shrestha', le: '2027-05-09', li: 'op-tma-103064-licence-extract.jpg' }, '188589': { n: 'Sher Bahader F. Khan', le: '2031-06-20', li: 'op-sher-licence.jpg', x: [['op-sher-residency.jpg', 'Residency permit (image)', '\u0631\u062e\u0635\u0629 \u0627\u0644\u0625\u0642\u0627\u0645\u0629 (\u0635\u0648\u0631\u0629)'], ['op-sher-passport.jpg', 'Residency permit, back (image)', '\u0627\u0644\u0625\u0642\u0627\u0645\u0629 - \u0627\u0644\u062e\u0644\u0641 (\u0635\u0648\u0631\u0629)']] }, '103048': { n: 'Ram Prasad Chaudhary', c: 'HIM 28848-26-C5', ce: '2027-04-15', le: '2028-10-25', ci: 'op-ram-prasad-card.jpg', li: 'op-ram-prasad-licence.jpg' } };
   var EQOL = {"en": ["Operator card", "Card no.", "Card expiry", "Driving licence expiry", "Operator card (image)", "Driving licence (image)"], "ar": ["\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0634\u063a\u0644", "\u0631\u0642\u0645 \u0627\u0644\u0628\u0637\u0627\u0642\u0629", "\u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0628\u0637\u0627\u0642\u0629", "\u0627\u0646\u062a\u0647\u0627\u0621 \u0631\u062e\u0635\u0629 \u0627\u0644\u0642\u064a\u0627\u062f\u0629", "\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0634\u063a\u0644 (\u0635\u0648\u0631\u0629)", "\u0631\u062e\u0635\u0629 \u0627\u0644\u0642\u064a\u0627\u062f\u0629 (\u0635\u0648\u0631\u0629)"]};
   function eqOpD(d) { return (d[1] && EQOP[d[1]]) || null; }
   function eqOp(d) { var o = eqOpD(d); return o ? o.n : ''; }
@@ -466,7 +466,7 @@
     ['Mahipal Gavvala', 'roller', '2027-03-06', '2027-05-03'],
     ['Sivakumar Thangavadivel', 'roller', '2031-02-23', '2027-01-12'],
     ['Pradip Kumar Sah', 'roller', '2027-02-28', '2027-05-03'],
-    ['Gurmeet Singh C. Singh', 'roller', '2029-03-12', '2027-05-03'],
+    ['Gurmeet Singh C. Singh', 'roller', '2029-03-12', '2027-05-03', '', '', null, 'EXCAVATOR'],
     ['Mosaraf Hossan M. S. Ullah', 'roller', '2031-02-21', '2027-05-03'],
     ['Rashad Mahmud H. Hossain', 'roller', '2027-02-19', '2027-05-03'],
     ['Mohammed Mofizul Islam Abdul Kuddos', 'roller compactor', '2026-12-11', '2027-02-17'],
@@ -499,6 +499,36 @@
   var OPT = { en: ['Operator', 'Machine', 'Licence expiry', 'Assessment expiry'], ar: ['\u0627\u0644\u0645\u0634\u063a\u0644', '\u0627\u0644\u0645\u0639\u062f\u0629', '\u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0631\u062e\u0635\u0629', '\u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u062a\u0642\u064a\u064a\u0645'] };
   
   var OPNC = { en: 'No formal certificate (handwritten inspection sheet only)', ar: '\u0644\u0627 \u064a\u0648\u062c\u062f \u062a\u0642\u064a\u064a\u0645 \u0631\u0633\u0645\u064a (\u0648\u0631\u0642\u0629 \u0641\u062d\u0635 \u0645\u0643\u062a\u0648\u0628\u0629 \u0628\u062e\u0637 \u0627\u0644\u064a\u062f \u0641\u0642\u0637)' };
+
+  /* Licence categories (Ali's official mapping, 31 Dec 2026). A Qatari driving licence is stamped with
+     categories, and each category authorizes a set of machines. A machine is covered only when the operator's
+     licence carries a category that lists it. Grader is accepted under LOADER or OTHER. */
+  var OPT_CAT = { en: 'Licence category', ar: 'فئة الرخصة' };
+  var LICNC = { en: 'does not cover this machine', ar: 'لا تغطي هذه المعدة' };
+  var LICAT = [
+    ['crawler crane', ['EXCAVATOR']], ['excavator', ['EXCAVATOR']], ['roller', ['EXCAVATOR']],
+    ['compactor', ['EXCAVATOR']], ['milling', ['EXCAVATOR']], ['paver', ['EXCAVATOR']],
+    ['trencher', ['EXCAVATOR']], ['dozer', ['EXCAVATOR']],
+    ['concrete pump', ['CRANE']], ['man lift', ['CRANE']], ['crane', ['CRANE']],
+    ['bobcat', ['LOADER']], ['skid steer', ['LOADER']], ['backhoe', ['LOADER']],
+    ['wheel loader', ['LOADER']], ['tractor', ['LOADER']],
+    ['grader', ['LOADER', 'OTHER']],
+    ['forklift', ['FORKLIFT']],
+    ['pickup', ['CAR']], ['light vehicle', ['CAR']],
+    ['trailer', ['TRAILOR']], ['medium truck', ['MED. TRUCK', 'TRAILOR']],
+    ['bus', ['BUS', 'TRAILOR', 'MED. TRUCK']]
+  ];
+  function licCats(machine) {
+    var m = String(machine || '').toLowerCase();
+    for (var i = 0; i < LICAT.length; i++) if (m.indexOf(LICAT[i][0]) > -1) return LICAT[i][1];
+    return null;
+  }
+  function licOk(d) {
+    if (!d[7]) return '';
+    var need = licCats(d[1]);
+    if (!need) return '';
+    return need.indexOf(d[7]) > -1 ? 'ok' : 'bad';
+  }
   
   function opDates(d) { return [d[2], d[3]].filter(Boolean); }
   function opNear(d) { return Math.min.apply(null, opDates(d).map(eqMs)); }
@@ -521,7 +551,7 @@
   function opCards(t, q) {
     var ws = String(q).toLowerCase().split(/\s+/).filter(Boolean);
     var list = OPD.filter(function (d) {
-      var hay = (d[0] + ' ' + d[1] + (d[6] ? ' ' + d[6].en + ' ' + d[6].ar : '')).toLowerCase();
+      var hay = (d[0] + ' ' + d[1] + (d[6] ? ' ' + d[6].en + ' ' + d[6].ar : '') + (d[7] ? ' ' + d[7] : '')).toLowerCase();
       var ok = ws.every(function (w) { return hay.indexOf(w) > -1; });
       return ok && (opF === 'all' || opSt(d) === opF);
     });
@@ -532,6 +562,10 @@
       var training = d[6];
       if (training) badge = '';
       var rows = '<div><dt>' + esc(L[1]) + '</dt><dd>' + esc(training ? (EQOP['78547'].training[lang] || d[1]) : d[1]) + '</dd></div>';
+      if (d[7]) {
+        var lk = licOk(d);
+        rows += '<div><dt>' + esc(OPT_CAT[lang] || OPT_CAT.en) + '</dt><dd' + (lk === 'bad' ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + esc(d[7]) + '</bdi>' + (lk === 'bad' ? ' \u2014 ' + esc(LICNC[lang] || LICNC.en) : '') + '</dd></div>';
+      }
       rows += '<div><dt>' + esc(L[2]) + '</dt><dd' + (eqMs(d[2]) < todayMs() ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + d[2] + '</bdi></dd></div>';
       if (d[3]) rows += '<div><dt>' + esc(L[3]) + '</dt><dd' + (eqMs(d[3]) < todayMs() ? ' class="eq-x"' : '') + '><bdi dir="ltr">' + d[3] + '</bdi></dd></div>';
       if (training) {
