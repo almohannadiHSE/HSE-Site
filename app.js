@@ -1106,7 +1106,7 @@
   new MutationObserver(lab).observe(root, { attributes: true, attributeFilter: ['lang'] }); lab();
 })();
 /* v82 PWA: register the light shell cache (no notifications, no background work) */
-if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=301').catch(function () {}); }); }
 /* v83 install the app: native prompt on Android, steps popup on iPhone, hidden when already installed */
 (function () {
   var IT = {en: ['Install the app','Install on iPhone','Tap the Share button','then choose "Add to Home Screen"','then tap "Add"','Close'], ar: ['\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642','\u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0639\u0644\u0649 \u0627\u0644\u0622\u064a\u0641\u0648\u0646','\u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0632\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629','\u062b\u0645 \u0627\u062e\u062a\u0631 "\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"','\u062b\u0645 \u0627\u0636\u063a\u0637 "\u0625\u0636\u0627\u0641\u0629"','\u0625\u063a\u0644\u0627\u0642']};

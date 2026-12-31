@@ -1,9 +1,14 @@
 /* App-shell cache + saved PDFs. Network first: a new version always wins when online. Cache is only a fallback when offline.
    PDFs are never cached automatically: only files the user saves (cache hse-pdf, written by offline.js) are served when offline. No videos. */
-var CACHE = 'hse-shell', PDFC = 'hse-pdf';
+var CACHE = 'hse-shell-v301', PDFC = 'hse-pdf';
 function isShell(u) { return u.origin === location.origin && (/(^|\/)(index\.html|style\.css|app\.js|content\.js|quiz\.js|quiz-data\.js|nav\.js|notice\.js|notice\.json|counter\.js|home-extra\.js|pdfshare\.js|pdfview\.js|offline\.js|manifest\.webmanifest)$/.test(u.pathname) || /\/assets\/[^/]+\.(png|jpg|jpeg|svg|webp)$/.test(u.pathname) || /\/assets\/pdfjs\/[^/]+\.js$/.test(u.pathname) || /\/assets\/icons\/[^/]+\.png$/.test(u.pathname) || /\/HSE-Site\/$/.test(u.pathname)); }
 self.addEventListener('install', function () { self.skipWaiting(); });
-self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', function (e) {
+  /* drop every old app-shell cache so a returning visitor cannot be served stale app.js/style.css; saved PDFs are kept */
+  e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then(function (ks) {
+    return Promise.all(ks.map(function (k) { if (k !== CACHE && k !== PDFC) return caches.delete(k); }));
+  })]));
+});
 self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
