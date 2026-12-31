@@ -204,7 +204,7 @@
     var path = 'assets/ro-permit-' + d[0] + '.pdf';
     return html + '<div id="ro-ref-card"><h3><bdi dir="ltr">RO ' + esc(d[0]) + '</bdi></h3><p class="note">' + esc(L[2]) + '</p><dl class="ro-det"><div><dt>' + esc(t.roZone) + '</dt><dd><bdi dir="ltr">' + esc(d[1].join(', ')) + '</bdi></dd></div><div><dt>' + esc(L[1]) + '</dt><dd><bdi dir="ltr">' + esc(d[2]) + '</bdi></dd></div></dl><a class="btn" href="' + path + '" target="_blank" rel="noopener">' + esc(L[3]) + '</a></div></section>';
   }
-  var ROD = [['856835', [51, 52], '13-Feb-2027'], ['856844', [71], '07-Feb-2027'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
+  var ROD = [['856814', [31, 67], '09-Feb-2027'], ['856835', [51, 52], '13-Feb-2027'], ['856844', [71], '07-Feb-2027'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
   function shareBtn(f, title) { return '<button type="button" class="btn alt" data-share="' + esc(f) + '" data-t="' + esc(title) + '">' + esc(({ en: 'Share', ar: '\u0645\u0634\u0627\u0631\u0643\u0629' })[lang] || 'Share') + '</button>'; }
   var MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
   function dMs(x) { var p = x.split('-'); return Date.UTC(+p[2], MON[p[1]], +p[0]); }
@@ -713,7 +713,7 @@
     en: { search: 'Search', ph: 'Search RO, TDP, form, zone...', none: 'No results. Try another word.', go: 'Open', close: 'Close search', zlabel: 'Find the RO by zone number', zph: 'Zone number, e.g. 65', znone: 'No RO covers this zone.', zhint: 'Type a zone number above to see the RO that covers it.' }, ar: { search: 'بحث', ph: 'ابحث عن RO أو TDP أو نموذج أو منطقة...', none: 'لا توجد نتائج. جرّب كلمة أخرى.', go: 'فتح', close: 'إغلاق البحث', zlabel: 'ابحث عن RO برقم المنطقة', zph: 'رقم المنطقة، مثال 65', znone: 'لا يوجد RO يغطي هذه المنطقة.', zhint: 'اكتب رقم المنطقة أعلاه لعرض الـ RO الذي يغطيها.' }
   };
   
-  var SRO = [['856835', '51, 52', '', '13-Feb-2027', 'G-17 Corrective Maintenance for Outer Doha'], ['856844', '71', '', '07-Feb-2027', 'RF-002 Fast Track'], ['849819', '12, 20, 34, 35, 36, 37', '', '01-Jan-2027', 'G-11 Local Roads Maintenance Works'], ['852274', '60, 61, 63, 65, 66', '', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
+  var SRO = [['856814', '31, 67', '', '09-Feb-2027', 'G-13 Local Roads Maintenance Works Inner Doha'], ['856835', '51, 52', '', '13-Feb-2027', 'G-17 Corrective Maintenance for Outer Doha'], ['856844', '71', '', '07-Feb-2027', 'RF-002 Fast Track'], ['849819', '12, 20, 34, 35, 36, 37', '', '01-Jan-2027', 'G-11 Local Roads Maintenance Works'], ['852274', '60, 61, 63, 65, 66', '', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
   /* C-number queries in home search match the exact certificate token too, so C1 never surfaces C10 or C11. */
   function cTok(hay, digits) { var n = String(parseInt(digits, 10)); return hay.split(/[^a-z0-9]+/).some(function (tk) { return /^c\d+$/.test(tk) && String(parseInt(tk.slice(1), 10)) === n; }); }
   function norm(x) { return String(x).normalize('NFC').toLowerCase().replace(/\u093C/g, '').replace(/[\u2010-\u2015_]/g, ' ').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647'); }
