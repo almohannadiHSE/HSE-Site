@@ -204,7 +204,7 @@
     var path = 'assets/ro-permit-' + d[0] + '.pdf';
     return html + '<div id="ro-ref-card"><h3><bdi dir="ltr">RO ' + esc(d[0]) + '</bdi></h3><p class="note">' + esc(L[2]) + '</p><dl class="ro-det"><div><dt>' + esc(t.roZone) + '</dt><dd><bdi dir="ltr">' + esc(d[1].join(', ')) + '</bdi></dd></div><div><dt>' + esc(L[1]) + '</dt><dd><bdi dir="ltr">' + esc(d[2]) + '</bdi></dd></div></dl><a class="btn" href="' + path + '" target="_blank" rel="noopener">' + esc(L[3]) + '</a></div></section>';
   }
-  var ROD = [['856814', [31, 67], '09-Feb-2027'], ['856835', [51, 52], '13-Feb-2027'], ['856844', [71], '07-Feb-2027'], ['849819', [12, 20, 34, 35, 36, 37], '01-Jan-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
+  var ROD = [['856814', [31, 67], '09-Feb-2027'], ['856835', [51, 52], '13-Feb-2027'], ['856844', [71], '07-Feb-2027'], ['852274', [60, 61, 63, 65, 66], '14-Jan-2027']];
   function shareBtn(f, title) { return '<button type="button" class="btn alt" data-share="' + esc(f) + '" data-t="' + esc(title) + '">' + esc(({ en: 'Share', ar: '\u0645\u0634\u0627\u0631\u0643\u0629' })[lang] || 'Share') + '</button>'; }
   var MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
   function dMs(x) { var p = x.split('-'); return Date.UTC(+p[2], MON[p[1]], +p[0]); }
@@ -213,7 +213,7 @@
   window.__HSE_RO = { list: function () { return ROD; }, isExp: isExp };
   /* ROs whose PDFs were removed after expiry: [no, zones, end date]. Shown as an "expired" line until a new RO covers the zone. */
   var EXPRO = []; /* Ali, 1 Dec 2026 (2:27pm): an expired RO is removed from the site entirely - no chip count, no expired line, superseding the Nov 30 / Dec 1 8:23am orphan-zone rule. expLine machinery kept in case Ali reinstates it. Removed: 843066 (zones 13,22,23), 853657 (31), 857187 (35), all expired 30-Nov-2026. */
-  var BASERO = ['849819', '852274'];
+  var BASERO = ['852274'];
   var EXPL = { en: function (n, d) { return 'RO ' + n + ': Expired on ' + d; }, ar: function (n, d) { return 'RO ' + n + ': \u0627\u0646\u062a\u0647\u0649 \u0641\u064a ' + d; } };
   
   function expLine(d) { return '<p class="ro-exp" dir="' + ((lang === 'ar' || false) ? 'rtl' : 'ltr') + '">' + esc((EXPL[lang] || EXPL.en)(d[0], d[2])).replace('RO ' + d[0], '<bdi>RO ' + d[0] + '</bdi>').replace(d[2], '<bdi>' + d[2] + '</bdi>') + '</p>'; }
@@ -827,7 +827,7 @@
     en: { search: 'Search', ph: 'Search RO, TDP, form, zone...', none: 'No results. Try another word.', go: 'Open', close: 'Close search', zlabel: 'Find the RO by zone number', zph: 'Zone number, e.g. 65', znone: 'No RO covers this zone.', zhint: 'Type a zone number above to see the RO that covers it.' }, ar: { search: 'بحث', ph: 'ابحث عن RO أو TDP أو نموذج أو منطقة...', none: 'لا توجد نتائج. جرّب كلمة أخرى.', go: 'فتح', close: 'إغلاق البحث', zlabel: 'ابحث عن RO برقم المنطقة', zph: 'رقم المنطقة، مثال 65', znone: 'لا يوجد RO يغطي هذه المنطقة.', zhint: 'اكتب رقم المنطقة أعلاه لعرض الـ RO الذي يغطيها.' }
   };
   
-  var SRO = [['856814', '31, 67', '', '09-Feb-2027', 'G-13 Local Roads Maintenance Works Inner Doha'], ['856835', '51, 52', '', '13-Feb-2027', 'G-17 Corrective Maintenance for Outer Doha'], ['856844', '71', '', '07-Feb-2027', 'RF-002 Fast Track'], ['849819', '12, 20, 34, 35, 36, 37', '', '01-Jan-2027', 'G-11 Local Roads Maintenance Works'], ['852274', '60, 61, 63, 65, 66', '', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
+  var SRO = [['856814', '31, 67', '', '09-Feb-2027', 'G-13 Local Roads Maintenance Works Inner Doha'], ['856835', '51, 52', '', '13-Feb-2027', 'G-17 Corrective Maintenance for Outer Doha'], ['856844', '71', '', '07-Feb-2027', 'RF-002 Fast Track'], ['852274', '60, 61, 63, 65, 66', '', '14-Jan-2027', 'G-14 Local Roads Maintenance Works']];
   /* C-number queries in home search match the exact certificate token too, so C1 never surfaces C10 or C11. */
   function cTok(hay, digits) { var n = String(parseInt(digits, 10)); return hay.split(/[^a-z0-9]+/).some(function (tk) { return /^c\d+$/.test(tk) && String(parseInt(tk.slice(1), 10)) === n; }); }
   function norm(x) { return String(x).normalize('NFC').toLowerCase().replace(/\u093C/g, '').replace(/[\u2010-\u2015_]/g, ' ').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647'); }
@@ -1106,7 +1106,7 @@
   new MutationObserver(lab).observe(root, { attributes: true, attributeFilter: ['lang'] }); lab();
 })();
 /* v82 PWA: register the light shell cache (no notifications, no background work) */
-if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=301').catch(function () {}); }); }
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=302').catch(function () {}); }); }
 /* v83 install the app: native prompt on Android, steps popup on iPhone, hidden when already installed */
 (function () {
   var IT = {en: ['Install the app','Install on iPhone','Tap the Share button','then choose "Add to Home Screen"','then tap "Add"','Close'], ar: ['\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642','\u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0639\u0644\u0649 \u0627\u0644\u0622\u064a\u0641\u0648\u0646','\u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0632\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629','\u062b\u0645 \u0627\u062e\u062a\u0631 "\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"','\u062b\u0645 \u0627\u0636\u063a\u0637 "\u0625\u0636\u0627\u0641\u0629"','\u0625\u063a\u0644\u0627\u0642']};
