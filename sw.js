@@ -1,6 +1,6 @@
 /* App-shell cache + saved PDFs. Network first: a new version always wins when online. Cache is only a fallback when offline.
    PDFs are never cached automatically: only files the user saves (cache hse-pdf, written by offline.js) are served when offline. No videos. */
-var CACHE = 'hse-shell-v307', PDFC = 'hse-pdf';
+var CACHE = 'hse-shell-v308', PDFC = 'hse-pdf';
 function isShell(u) { return u.origin === location.origin && (/(^|\/)(index\.html|style\.css|app\.js|content\.js|quiz\.js|quiz-data\.js|nav\.js|notice\.js|notice\.json|counter\.js|home-extra\.js|pdfshare\.js|pdfview\.js|offline\.js|manifest\.webmanifest)$/.test(u.pathname) || /\/assets\/[^/]+\.(png|jpg|jpeg|svg|webp)$/.test(u.pathname) || /\/assets\/pdfjs\/[^/]+\.js$/.test(u.pathname) || /\/assets\/icons\/[^/]+\.png$/.test(u.pathname) || /\/HSE-Site\/$/.test(u.pathname)); }
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
